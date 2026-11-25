@@ -1211,11 +1211,16 @@ const seasonTier=()=>Math.min(SEASON_TIERS,Math.floor(((S.season&&S.season.xp)||
 function seasonReward(t,track,idx){
   if(track==='f'){
     if(t===10) return {item:['palette','ssn'+idx]};
-    if(t===30) return {coins:1500,boost:['up10',1]};
+    if(t===20) return {coins:500,boost:['regrow',2],box:1};
+    if(t===25) return {coins:400,item:['music',['chill','chiptune','lofi','dream','jazzcafe','cave'][idx%6]]};
+    if(t===30) return {coins:1500,boost:['up10',1],box:2};
     if(t%5===0) return {coins:300+t*10,boost:[['shield','slow','regrow'][(t/5)%3],2]};
     return {coins:40+t*5};
   }
   if(t===15) return {item:['topper','ssn'+idx]};
+  if(t===10) return {coins:500,box:2};
+  if(t===20) return {coins:800,box:3};
+  if(t===25) return {coins:500,item:['vscene',['aurora','sunset','desert','ocean','peaks','space'][idx%6]]};     // a season-themed 3D world
   if(t===30) return {coins:3000,box:3};
   if(t===27) return {box:2};
   if([3,9,17,23].includes(t)) return {box:1};
@@ -1329,6 +1334,7 @@ function itemArt(slot,id){
   if(slot==='style') return `<img alt="" src="${stylePic(id)}">`;
   if(slot==='fx') return `<img alt="" src="${fxPic(id)}">`;
   if(slot==='accent') return `<img alt="" src="${accentPic(id)}">`;
+  if(slot==='vscene') return `<img alt="" src="${scenePic(id)}">`;
   if(slot==='palette'){ const T=THEMES[S.theme], th=Object.assign({},T,SHOP.palette[id]); return `<div class="pal">${[0,1,2,3,4].map(k=>`<span style="background:${hsl(hue(th,k*3),th.s,th.l+(th.ls?th.ls*Math.sin(k*2.1):0))}"></span>`).join('')}</div>`; }
   return `<div class="ico big">${I(slot==='sfx'?'sound':'music')}</div>`;
 }
@@ -4250,6 +4256,7 @@ function evContinueNow(){ if(mode==='event' && state==='over' && evCont) evPayCo
 function evResumeSaved(){ const sv=evSaved(); if(sv){ closeEvent(); evPayContinue(sv,CFG.evResume); } }
 function evAfterRound(){
   const ev=activeEvent(), st=evState(ev); if(!st) return;
+  try{ seasonAddXp(25); }catch(e){}                                  // every event attempt also earns season XP
   const was=st.best; st.best=Math.max(st.best,score);
   const n=ev.chests.filter((c,i)=>was<evAt(ev,c,st) && st.best>=evAt(ev,c,st)).length;
   if(n) setTimeout(()=>toast(`${I('gem','ic-gold')} ${tr('Chest unlocked! Open it in the event.')}`,3200),900);

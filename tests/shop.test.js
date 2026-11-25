@@ -591,10 +591,10 @@ module.exports=[
   assert.equal(await p.evaluate(()=>!!__sr.claimTier(1,'f')),true); assert.equal(await p.evaluate(()=>__sr.S.coins),45,'tier 1 free pays 45'); assert.equal(await p.evaluate(()=>!!__sr.claimTier(1,'f')),false,'only once');
   assert.equal(await p.evaluate(()=>__sr.buyPremium()),false,'not enough coins'); await p.evaluate(()=>{ __sr.S.coins=8000; }); assert.equal(await p.evaluate(()=>[__sr.buyPremium(),__sr.S.coins,__sr.S.season.prem].join()),'true,0,true');
   assert.equal(await p.evaluate(()=>!!__sr.claimTier(1,'p')),true); assert.equal(await p.evaluate(()=>__sr.S.coins),108);
-  assert.deepEqual(await p.evaluate(()=>[__sr.seasonReward(10,'f',4),__sr.seasonReward(15,'p',4),__sr.seasonReward(30,'f',4),__sr.seasonReward(30,'p',4)]),[{item:['palette','ssn4']},{item:['topper','ssn4']},{coins:1500,boost:['up10',1]},{coins:3000,box:3}]);
+  assert.deepEqual(await p.evaluate(()=>[__sr.seasonReward(10,'f',4),__sr.seasonReward(15,'p',4),__sr.seasonReward(30,'f',4),__sr.seasonReward(30,'p',4)]),[{item:['palette','ssn4']},{item:['topper','ssn4']},{coins:1500,boost:['up10',1],box:2},{coins:3000,box:3}]);
   await p.evaluate(()=>{ __sr.seasonAddXp(99999); }); assert.equal(await p.evaluate(()=>__sr.seasonTier()),30,'30 tiers at most'); assert.equal(await p.evaluate(()=>__sr.S.season.xp),6000);
   assert.equal(await p.evaluate(()=>__sr.claimAllTiers()),58,'29 free + 29 premium left');
-  assert.equal(await p.evaluate(()=>__sr.S.shop.owned.includes('palette:ssn4')&&__sr.S.shop.owned.includes('topper:ssn4')),true,'the season palette and cat'); assert.equal(await p.evaluate(()=>__sr.S.boxes),9,'boxes on premium tiers 3, 9, 17, 23 (1 each), 27 (2) and 30 (3)');
+  assert.equal(await p.evaluate(()=>__sr.S.shop.owned.includes('palette:ssn4')&&__sr.S.shop.owned.includes('topper:ssn4')),true,'the season palette and cat'); assert.equal(await p.evaluate(()=>__sr.S.boxes),17,'boxes: premium 3, 9, 17, 23 (1 each), 10 (2), 20 (3), 27 (2), 30 (3) and free 20 (1), 30 (2)');
   /* a round earns XP; Zen does not */
   await p.evaluate(()=>{ __sr.S.season={id:'2026-4',xp:0,f:[],p:[],prem:false}; }); await p.evaluate(()=>document.getElementById('play').click()); await p.waitForTimeout(300); await L.perfects(p,3); await p.evaluate(()=>{ __sr.endNow(); }); await p.waitForTimeout(900);
   assert.ok(await p.evaluate(()=>__sr.S.season.xp)>=61,'a round earns season XP, with +50 for the first round of the day');
