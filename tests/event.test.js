@@ -223,31 +223,6 @@ module.exports=[
   assert.deepEqual(p.errs,[]); await L.close(p);
 }],
 
-['event TRIPLE OR NOTHING: after hatching, with more than 30,000 coins; pays 85% to enter (confirm tap), 24 attempts of its own on the regular hard map, no continues; reaching the goal pays 3x the coins you had; running out loses the stake', async(e,L)=>{
-  const p=await L.open(e); await base(p); await p.evaluate(()=>{ __sr.S.coins=20500; __sr.enterEvent(); const st=__sr.S.ev; st.hatched=1; st.best=1000; st.easy=1; if(!__sr.S.eggs.includes('aurora26')) __sr.S.eggs.push('aurora26'); __sr.S.coins=30000; });
-  await p.evaluate(()=>{ __sr.showMenu(); }); await p.click('#evCard'); await p.waitForTimeout(300); assert.equal(await p.locator('#evBody [data-ev=tri]').count(),0,'30,000 coins exactly: no offer');
-  await p.evaluate(()=>{ __sr.S.coins=100000; __sr.openEvent(); }); await p.waitForTimeout(300); assert.equal(await p.locator('#evBody [data-ev=tri]').count(),1,'over 30,000: the offer'); assert.match(await p.textContent('#evBody .evtri'),/TRIPLE YOUR COINS OR NOTHING/); assert.match(await p.textContent('#evBody .evtri'),/300,000/); assert.match(await p.textContent('#evBody .evtri'),/85,000/);
-  await p.evaluate(()=>document.querySelector('#evBody [data-ev=tri]').click()); await p.waitForTimeout(200); assert.equal(await p.evaluate(()=>__sr.S.coins),100000,'the first tap only asks'); assert.match(await p.textContent('#evBody .evtri'),/Tap again/);
-  await p.evaluate(()=>document.querySelector('#evBody [data-ev=tri]').click()); await p.waitForTimeout(250);
-  assert.deepEqual(await p.evaluate(()=>{ const t=__sr.S.ev.tri; return [__sr.S.coins,t.c0,t.stake,t.att,t.done]; }),[15000,100000,85000,0,0],'paid 85% of 100,000');
-  const ev0=await p.evaluate(()=>__sr.S.ev.attempts);
-  await p.evaluate(()=>document.querySelector('#evBody [data-ev=triplay]').click()); await p.waitForTimeout(300);
-  assert.deepEqual(await p.evaluate(()=>[__sr.state,__sr.mode,__sr.evTri,__sr.evMercy,__sr.S.ev.tri.att,__sr.S.ev.attempts]),['playing','event',true,false,1,ev0],'a TRIPLE attempt: no gentler map even with the easier map bought, its own counter, event attempts untouched');
-  assert.match(await p.textContent('#ghostD'),/TRIPLE · 23 attempts left/);
-  await L.perfects(p,2); await endIt(p,L); assert.equal(await p.isVisible('#evCont'),false,'no continue in a TRIPLE attempt'); assert.match(await p.textContent('#oNext'),/TRIPLE OR NOTHING/);
-  /* winning: reach the goal in a TRIPLE attempt */
-  await p.evaluate(()=>{ __sr.showMenu(); __sr.openEvent(); }); await p.waitForTimeout(200); await p.evaluate(()=>document.querySelector('#evBody [data-ev=triplay]').click()); await p.waitForTimeout(300);
-  const c1=await p.evaluate(()=>__sr.S.coins); await p.evaluate(()=>{ __sr.forceScore(1000); __sr.evTriCheck(); }); await p.waitForTimeout(1500);
-  assert.deepEqual(await p.evaluate(()=>[__sr.S.ev.tri.done,__sr.S.ev.tri.won]),[1,300000],'3x the coins you had (100,000)'); { const c2=await p.evaluate(()=>__sr.S.coins); assert.ok(c2>=c1+300000 && c2<c1+305000,'+300,000 on top of what you had left: '+c1+' -> '+c2); } assert.match(await p.textContent('#oNext'),/TRIPLE! \+300,000/);
-  await p.evaluate(()=>{ __sr.showMenu(); __sr.openEvent(); }); await p.waitForTimeout(200); assert.match(await p.textContent('#evBody'),/TRIPLE! \+300,000/); assert.equal(await p.locator('#evBody [data-ev=triplay]').count(),0,'one go only'); assert.equal(await p.locator('#evBody [data-ev=tri]').count(),0);
-  assert.deepEqual(p.errs,[]); await L.close(p);
-  /* losing: the 24th attempt ends below the goal */
-  const q=await L.open(e); await base(q); await q.evaluate(()=>{ __sr.S.coins=20500; __sr.enterEvent(); const st=__sr.S.ev; st.hatched=1; st.best=1000; __sr.S.coins=50000; st.tri={c0:50000,stake:42500,att:23,done:0,won:0}; __sr.S.coins=7500; __sr.showMenu(); });
-  await q.evaluate(()=>{ __sr.openEvent(); }); await q.waitForTimeout(200); await q.evaluate(()=>document.querySelector('#evBody [data-ev=triplay]').click()); await q.waitForTimeout(300); await L.perfects(q,2); await endIt(q,L);
-  assert.deepEqual(await q.evaluate(()=>[__sr.S.ev.tri.att,__sr.S.ev.tri.done]),[24,2],'24 attempts and no win: lost'); { const c=await q.evaluate(()=>__sr.S.coins); assert.ok(c>=7500 && c<15000,'the stake stays gone: '+c); } assert.match(await q.textContent('#oNext'),/lost/);
-  assert.deepEqual(q.errs,[]); await L.close(q);
-}],
-
 ['next event (Ember Throne): entry costs 35% of your coins (at least 20,000), the goal doubles only if you hatched the last egg, the map is harder, and the prizes include 100 Mystery Boxes', async(e,L)=>{
   const p=await L.open(e,{now:new Date(2027,0,20,12).getTime()}); await p.evaluate(()=>{ __sr.S.tutSeen=true; __sr.S.coins=100000; });
   const r=await p.evaluate(()=>{ const ev=__sr.activeEvent(), a=__sr.EVENTS[0]; return {id:ev&&ev.id,cost:__sr.evEntryCost(ev),goal:__sr.evGoalOf(ev,null),spd:ev.mod.speed,aspd:a.mod.speed,boxes:ev.reward.boxes,coins:ev.reward.coins,ch:ev.chests.map(c=>c.boxes)}; });
@@ -286,14 +261,13 @@ module.exports=[
   assert.deepEqual(p.errs,[]); await L.close(p);
 }],
 
-['TRIPLE reminder: a minimal popup on opening the app for players who hatched the egg (and have the offer), once per opening, with the win amount and the event name; never for others', async(e,L)=>{
+['TRIPLE OR NOTHING is switched off (a coin stake is too close to gambling for a game children play): no offer, no popup, and any stake already paid is refunded', async(e,L)=>{
   const p=await L.open(e,{tri:true}); await p.evaluate(()=>{ const s=__sr,S=s.S; S.tutSeen=true; s.setNow(new Date(2026,10,20,12).getTime()); S.coins=20500; s.enterEvent(); S.ev.hatched=1; S.ev.best=1000; S.coins=100000; s.showMenu(); });
-  await p.waitForSelector('#triPop:not(.hidden)',{timeout:6000}); const t=await p.textContent('#triPop');
-  assert.match(t,/WIN A CHANCE TO TRIPLE YOUR COINS/); assert.match(t,/\+300,000/); assert.match(t,/Press on Aurora Peak to learn more/); assert.match(t,/Close/);
-  await p.click('#triPopClose'); assert.equal(await p.isVisible('#triPop'),false); await p.evaluate(()=>{ __sr.showMenu(); }); await p.waitForTimeout(2800); assert.equal(await p.isVisible('#triPop'),false,'once per opening');
-  await p.reload(); await p.waitForFunction(()=>document.body.classList.contains('ready')); await p.waitForSelector('#triPop:not(.hidden)',{timeout:7000}); await p.evaluate(()=>history.back()).catch(()=>{}); await p.waitForTimeout(300); assert.equal(await p.isVisible('#triPop'),false,'Back closes it');
-  /* not for a player under 30,000 coins, one who has not hatched, or one already in it */
-  for(const f of [S=>{ S.coins=30000; },S=>{ S.ev.hatched=0; },S=>{ S.ev.tri={c0:1,stake:1,att:0,done:0,won:0}; }]){ await p.reload(); await p.waitForFunction(()=>document.body.classList.contains('ready')); await p.evaluate(src=>{ const s=__sr,S=s.S; s.setNow(new Date(2026,10,20,12).getTime()); S.coins=100000; S.ev.hatched=1; S.ev.tri=null; eval('('+src+')')(S); s.showMenu(); },f.toString()); await p.waitForTimeout(3000); assert.equal(await p.isVisible('#triPop'),false); }
+  assert.equal(await p.evaluate(()=>__sr.TRI_ON),false); await p.waitForTimeout(3000); assert.equal(await p.isVisible('#triPop'),false,'no popup'); await p.evaluate(()=>__sr.openEvent()); await p.waitForTimeout(300); assert.equal(await p.locator('#evBody [data-ev=tri],#evBody .evtri').count(),0,'no offer');
+  assert.doesNotMatch(await p.textContent('#evBody'),/TRIPLE/i);
+  /* stakes paid before it was switched off come back (lost or in progress); a win is left alone */
+  const r=await p.evaluate(()=>{ const S=__sr.S; S.coins=1000; S.ev.tri={c0:100000,stake:85000,att:5,done:0,won:0}; const a=__sr.triRefundAll(); const c1=S.coins; S.ev.tri={c0:50000,stake:42500,att:24,done:2,won:0}; const b=__sr.triRefundAll(); const c2=S.coins; S.ev.tri={c0:50000,stake:42500,att:3,done:1,won:150000}; const c=__sr.triRefundAll(); return {a,c1,b,c2,c,tri:!!S.ev.tri,c3:S.coins}; });
+  assert.deepEqual([r.a,r.c1,r.b,r.c2,r.c,r.tri,r.c3],[85000,86000,42500,128500,false,true,128500],'refunds: in progress, lost; a win is not touched');
   assert.deepEqual(p.errs,[]); await L.close(p);
 }],
 ];

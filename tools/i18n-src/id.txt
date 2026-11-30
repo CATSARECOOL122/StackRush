@@ -986,3 +986,5 @@
 986|Ketuk {name} untuk info lebih lanjut.
 987|Tiga kalikan koinmu
 988|MENANGKAN KESEMPATAN MELIPATGANDAKAN KOINMU TIGA KALI
+989|Kotak Misteri didapat, tidak pernah dibeli: dari Pass Musim dan acara khusus.
+990|{n} koinmu dari tantangan Tiga Kali Lipat atau Nol sudah dikembalikan.

@@ -986,3 +986,5 @@
 986|Appuie sur {name} pour en savoir plus.
 987|Triple tes pièces
 988|GAGNE LA CHANCE DE TRIPLER TES PIÈCES
+989|Les Coffres mystère se gagnent, ils ne s'achètent jamais : avec le Pass de saison et les événements spéciaux.
+990|Tes {n} pièces du défi Triple ou rien t'ont été remboursées.

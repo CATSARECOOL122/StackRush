@@ -986,3 +986,5 @@
 986|Daha fazlasını öğrenmek için {name} etkinliğine dokun.
 987|Jetonlarını üç katına çıkar
 988|JETONLARINI ÜÇ KATINA ÇIKARMA ŞANSI KAZAN
+989|Gizemli Kutular kazanılır, asla satın alınmaz: Sezon Geçidi ve özel etkinliklerden.
+990|Üç Kat ya da Hiç görevinden {n} jetonun iade edildi.

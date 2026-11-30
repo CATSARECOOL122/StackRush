@@ -1184,7 +1184,7 @@ const itemOk = (slot,id) => has(SHOP,slot) && (has(SHOP[slot],id) || (slot==='sc
 /* ================= Season pass and Mystery Boxes =================
    A season lasts two months. You earn season XP from every round (and daily missions); every 200 XP is a tier, 30 tiers. The free track pays everyone, the Premium track
    (8,000 coins) pays more, with boxes and a season-only cat. At the end of a season everything you earned is collected for you. Mystery Boxes give cosmetics only, with the odds shown. */
-const SEASON_TIERS=30, SEASON_XP=200, PREMIUM_COST=8000, BOX_COST=1500, BOX_COST5=6750, BOX_PITY=10;
+const SEASON_TIERS=30, SEASON_XP=200, PREMIUM_COST=8000, BOX_PITY=10;
 const SEASONS=[
   {name:'Frost Season',c:'#7fd8ff',pal:{name:'Snowfall',h0:195,hr:40,hs:.3,s:80,l:72},cat:{name:'Snowflake Cat',fur:'#eef8ff',belly:'#ffffff',tab:'#9fd8ff',eye:'#4aa8ff',glow:'#aee6ff'}},
   {name:'Blossom Season',c:'#ff9ad0',pal:{name:'Cherry Blossom',h0:330,hr:30,hs:.35,s:72,l:78},cat:{name:'Petal Cat',fur:'#ffe4ee',belly:'#ffffff',tab:'#ff9ac0',eye:'#e0388f',glow:'#ffb0d0'}},
@@ -1324,11 +1324,6 @@ function rollBox(rnd){
   const dupe=ownsItem(slot,id); let refund=0; if(dupe){ refund=BOX_REFUND[tier]; S.coins+=refund; } else S.shop.owned.push(slot+':'+id);
   save(); setCoins(); return {tier,slot,id,dupe,refund};
 }
-function buyBoxes(n){
-  const cost=n===5?BOX_COST5:BOX_COST; if(n!==1&&n!==5) return false;
-  if(S.coins<cost){ toast(tr('Need {n} {coin} — you have {m}',{n:nf(cost),coin:I('coin'),m:nf(S.coins)})); return false; }
-  S.coins-=cost; S.boxes=Math.min(9999,(S.boxes||0)+n); save(); setCoins(); sfx.up(); return true;
-}
 function itemArt(slot,id){
   if(slot==='topper') return `<img alt="" src="${topperPic(id)}">`;
   if(slot==='style') return `<img alt="" src="${stylePic(id)}">`;
@@ -1356,7 +1351,7 @@ function boxTab(){
   const n=S.boxes||0;
   let h=`<div class="boxhero" style="grid-column:1/-1"><i>${I('gift')}</i><div><b>${tr('MYSTERY BOX')}</b><span>${tr('Cosmetics only: one item in every box, never anything that helps you win.')}</span></div></div>`;
   h+=`<div class="boxrow" style="grid-column:1/-1"><button class="btn ${n?'primary':'off'}" data-act="boxopen" ${n?'':'disabled'}>${tr('Open a box ({n})',{n})}</button></div>`;
-  h+=`<div class="boxrow" style="grid-column:1/-1"><button class="btn ${S.coins>=BOX_COST?'gold':'off'}" data-act="boxbuy" data-n="1">${tr('Buy 1')} · ${I('coin')} ${nf(BOX_COST)}</button><button class="btn ${S.coins>=BOX_COST5?'gold':'off'}" data-act="boxbuy" data-n="5">${tr('Buy 5')} · ${I('coin')} ${nf(BOX_COST5)}</button></div>`;
+  h+=`<div class="sub" style="grid-column:1/-1;text-align:center">${tr('Mystery Boxes are earned, never bought: from the Season Pass and special events.')}</div>`;
   const P=boxPools();
   h+=`<div class="tabh">${tr('THE ODDS')}</div><div class="boxodds" style="grid-column:1/-1">`+BOX_TIERS.map(t=>`<div class="tier-${t[0]}"><i></i><b>${tr(t[2])}</b><span>${t[1]}%</span><small>${P[t[0]].length===1?tr('1 item'):tr('{n} items',{n:P[t[0]].length})} · ${tr('duplicate: +{n} coins',{n:nf(BOX_REFUND[t[0]])})}${BOX_COINS[t[0]]?`<br>${tr('Or a coin prize of {a} to {b} ({p}% of {t})',{a:nf(BOX_COINS[t[0]].lo),b:nf(BOX_COINS[t[0]].hi),p:Math.round(BOX_COINS[t[0]].p*100),t:tr(t[2])})}`:''}</small></div>`).join('')+`</div>`;
   h+=`<div class="sub" style="grid-column:1/-1">${tr('Every item in a rarity is equally likely. A Rare or better is guaranteed within {n} boxes.',{n:BOX_PITY-(S.boxPity||0)})}</div>`;
@@ -4266,7 +4261,10 @@ function evAfterRound(){
 }
 /* ===== TRIPLE OR NOTHING: for players who hatched the egg and have more than 30,000 coins. Pay 85% of your coins, beat the same hard map (no extra attempts, continues or easier map) in under 25 attempts, and win 3x the coins you had. ===== */
 let triAsk=false;
-const triOffer=st=>!!(st && st.hatched && !st.tri && S.coins>CFG.triMinCoins);
+const TRI_ON=false;                                                           // switched off: a coin stake on a double-or-nothing is too close to gambling for a game children play
+const triOffer=st=>TRI_ON && !!(st && st.hatched && !st.tri && S.coins>CFG.triMinCoins);
+/* anyone who paid a stake before it was switched off gets it back */
+function triRefundAll(){ const st=S.ev; if(!st || !st.tri || st.tri.done===1) return false; const n=st.tri.stake||0; st.tri=null; if(n>0){ S.coins=Math.min(1e9,S.coins+n); save(); setCoins(); setTimeout(()=>toast(`${I('coin','ic-gold')} ${tr('Your {n} coins from the Triple or Nothing challenge were refunded.',{n:nf(n)})}`,5200),1200); return n; } save(); return false; }
 const triStake=()=>Math.floor(S.coins*CFG.triStakePct);
 function triEnter(){
   const ev=activeEvent(), st=evState(ev); if(!ev||!triOffer(st)) return;
@@ -5206,7 +5204,6 @@ $('tGrid').addEventListener('click',e=>{
   const act=b.dataset.act, id=b.dataset.id, slot=b.dataset.slot||null;
   if(act==='preview'){ sfx.tap(); startPreview(id,slot); return; }
   if(act==='none') return;
-  if(act==='boxbuy'){ if(buyBoxes(+b.dataset.n)) renderThemes(); return; }
   if(act==='boxopen'){ openBoxFlow(); return; }
   if(act==='boost'){ boostAction(id,+b.dataset.n); return; }
   if(act==='pack'){ buyIap(id); return; }
@@ -5250,7 +5247,7 @@ function layoutInfo(){
 
 /* test hook: only with #debug in the URL */
 if(location.hash==='#debug' && ['','localhost','127.0.0.1'].includes(location.hostname)){
-  window.__sr={ triPopupCheck, evGoalOf, evEntryCost, evMul, triEnter, evTriCheck, get evMercy(){ return evMercy; }, get evTri(){ return evTri; }, fillTower(n){ const t0=stack[stack.length-1]; for(let k=0;k<n;k++){ stack.push({x:t0.x,w:t0.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); } cur=null; spawnCur(true); }, RUN_POW, get evResizes(){ return evResizes; }, get held(){ return held; }, get evEase(){ return evEase; }, get stackTopW(){ return stack[stack.length-1].w; }, evResumeSaved, evSaved, evContinueNow, get evCont(){ return evCont; }, SPLIT_T, get SPL(){ return SPL; }, startSplit, openSplitIntro, splitIntroCheck, splitQuit, splitPause, spCfg, GIFTS, giftSha, redeemGift, seasonInfo, seasonTier, seasonReward, seasonAddXp, claimTier, claimAllTiers, buyPremium, ensureSeason, openSeason, rollBox, boxPools, buyBoxes, openBoxFlow, BOX_TIERS, SEASONS, RUSH_X, RUSH_TOTAL, rushPay, set lowFx(v){ lowFx=!!v; }, SCENES3, view3On, PHOTO_FRAMES, openPhoto, startRush, get rush(){ return rush; }, rushBossDown, get look(){ return TH(); }, get petMood(){ return petMood; }, DAILY, dailyRecord, forceScore(v){ score=v; setScore(score); }, endNow(){ endRun('fail'); }, buyMore, buyEasy, evWarnCheck, evMod, evMax, itemActOf:itemAct, EVENTS, hat, activeEvent, openEvent, enterEvent, claimChest, startEvent, openHatch, setNow(v){ fakeNow=v; }, hatchBurst, evState, fmtLeft, HZ_LEVELS, bestGet, meltTest(){ const t=stack[stack.length-1]; stack.push({x:t.x,w:t.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); meltTwo(); }, get relicTaken(){ return relicTaken; }, get waterLeft(){ return waterLeft; }, async renderMusic(id,sec,level){                      // test/preview: render a music style offline to samples (no sound is played)
+  window.__sr={ triRefundAll, TRI_ON, triPopupCheck, evGoalOf, evEntryCost, evMul, triEnter, evTriCheck, get evMercy(){ return evMercy; }, get evTri(){ return evTri; }, fillTower(n){ const t0=stack[stack.length-1]; for(let k=0;k<n;k++){ stack.push({x:t0.x,w:t0.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); } cur=null; spawnCur(true); }, RUN_POW, get evResizes(){ return evResizes; }, get held(){ return held; }, get evEase(){ return evEase; }, get stackTopW(){ return stack[stack.length-1].w; }, evResumeSaved, evSaved, evContinueNow, get evCont(){ return evCont; }, SPLIT_T, get SPL(){ return SPL; }, startSplit, openSplitIntro, splitIntroCheck, splitQuit, splitPause, spCfg, GIFTS, giftSha, redeemGift, seasonInfo, seasonTier, seasonReward, seasonAddXp, claimTier, claimAllTiers, buyPremium, ensureSeason, openSeason, rollBox, boxPools, openBoxFlow, BOX_TIERS, SEASONS, RUSH_X, RUSH_TOTAL, rushPay, set lowFx(v){ lowFx=!!v; }, SCENES3, view3On, PHOTO_FRAMES, openPhoto, startRush, get rush(){ return rush; }, rushBossDown, get look(){ return TH(); }, get petMood(){ return petMood; }, DAILY, dailyRecord, forceScore(v){ score=v; setScore(score); }, endNow(){ endRun('fail'); }, buyMore, buyEasy, evWarnCheck, evMod, evMax, itemActOf:itemAct, EVENTS, hat, activeEvent, openEvent, enterEvent, claimChest, startEvent, openHatch, setNow(v){ fakeNow=v; }, hatchBurst, evState, fmtLeft, HZ_LEVELS, bestGet, meltTest(){ const t=stack[stack.length-1]; stack.push({x:t.x,w:t.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); meltTwo(); }, get relicTaken(){ return relicTaken; }, get waterLeft(){ return waterLeft; }, async renderMusic(id,sec,level){                      // test/preview: render a music style offline to samples (no sound is played)
     const sr=22050, oldAc=ac, oldG=mus.gain, oldStep=mus.step, oldNext=mus.next, oldLvl=musLvl, oldEq=S.shop.equip.music;
     try{ ac=new OfflineAudioContext(2,sr*sec,sr); mus.gain=ac.createGain(); mus.gain.gain.value=.45; mus.gain.connect(ac.destination); noiseBuf=null; musLvl=level||0; S.shop.equip.music=id;
       const M=MUSIC[id], eighth=M.lofi?60/M.bpm/4:60/M.bpm/2; let t=.05, st=0; const key=0;
@@ -5334,6 +5331,7 @@ function splitChildBoot(){
   });
   spPost({t:'ready'});
 }
+try{ if(!SPLIT) triRefundAll(); }catch(e){}
 loadLang(detectLang()).then(code=>{ lang=code; applyI18n(); if(SPLIT) splitChildBoot(); else showMenu(); setMuteIcon(); document.body.classList.add('ready'); if(inPlayApp()){ syncPurchases(false); loadPlayPrices(); } });
 })();
 </script>

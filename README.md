@@ -318,3 +318,8 @@ Modes → **Split screen** (a one-time introduction pops up the first time you o
 - **Next event (Ember Throne):** entry costs **35% of your coins** (never less than 20,000); the goal is **2,000 instead of 1,000 only if you hatched the Aurora Peak egg** (chests move with it); the map is harder; the chests also pay Mystery Boxes (10 / 20 / 30) and the egg pays 15,000 coins and **100 Mystery Boxes**.
 
 **Season pass additions:** bigger milestones (free: tier 20 a box + Regrow, tier 25 a song, tier 30 two boxes; premium: tier 10 two boxes, tier 20 three boxes, tier 25 a season-themed 3D world), and every special-event attempt earns 25 season XP.
+
+## Child-safety changes
+
+- **TRIPLE OR NOTHING is switched off** (a coin stake on a double-or-nothing is too close to gambling for a game children play). Nobody can enter it, the popup is gone, and anyone who had already paid a stake (in progress or lost) is refunded automatically.
+- **Mystery Boxes are earned, never bought.** There is no coin price any more; boxes come only from the Season Pass and special events. Contents are cosmetics only, the odds are shown, and a Rare or better is guaranteed within 10 boxes.

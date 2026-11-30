@@ -609,12 +609,11 @@ module.exports=[
   assert.deepEqual(p.errs,[]); await L.close(p);
 }],
 
-['mystery boxes: odds add up to 100, a Rare or better by the 10th box, duplicates pay coins back, 1 box 1,500 / 5 for 6,750, the odds and the opening show, cosmetics only', async(e,L)=>{
+['mystery boxes: earned, never bought; odds add up to 100, a Rare or better by the 10th box, duplicates pay coins back, the odds and the opening show, cosmetics only', async(e,L)=>{
   const p=await L.open(e);
   const o=await p.evaluate(()=>({tot:__sr.BOX_TIERS.reduce((a,t)=>a+t[1],0),pools:Object.fromEntries(Object.entries(__sr.boxPools()).map(([k,v])=>[k,v.length])),slots:[...new Set(Object.values(__sr.boxPools()).flat().map(x=>x[0]))].sort()}));
   assert.equal(o.tot,100); for(const k of Object.keys(o.pools)) assert.ok(o.pools[k]>0,'an item pool for '+k); assert.ok(o.slots.every(s=>['accent','fx','music','palette','sfx','style','topper'].includes(s)),'cosmetics only: '+o.slots);
-  await p.evaluate(()=>{ __sr.S.coins=1499; }); assert.equal(await p.evaluate(()=>__sr.buyBoxes(1)),false); await p.evaluate(()=>{ __sr.S.coins=1500; }); assert.equal(await p.evaluate(()=>[__sr.buyBoxes(1),__sr.S.coins,__sr.S.boxes].join()),'true,0,1');
-  await p.evaluate(()=>{ __sr.S.coins=6750; __sr.S.boxes=0; }); assert.equal(await p.evaluate(()=>[__sr.buyBoxes(5),__sr.S.coins,__sr.S.boxes].join()),'true,0,5'); assert.equal(await p.evaluate(()=>__sr.buyBoxes(3)),false,'only 1 or 5');
+  assert.equal(await p.evaluate(()=>typeof __sr.buyBoxes),'undefined','boxes cannot be bought with coins'); await p.evaluate(()=>{ __sr.S.boxes=5; });
   /* a seeded roll: the lowest number is a Common, the highest a Legendary */
   const r1=await p.evaluate(()=>{ __sr.S.boxPity=0; return __sr.rollBox(()=>0); }); assert.equal(r1.tier,'common'); assert.equal(r1.dupe,false);
   const r2=await p.evaluate(()=>{ __sr.S.boxPity=0; return __sr.rollBox(()=>0.995); }); assert.equal(r2.tier,'legend'); assert.equal(await p.evaluate(()=>__sr.S.shop.owned.includes('topper:cosmic')),true);
@@ -631,7 +630,7 @@ module.exports=[
   assert.ok(st.common>2000&&st.common<2400,'common ~55%: '+st.common); assert.ok(st.uncommon>950&&st.uncommon<1300,'uncommon ~28%: '+st.uncommon); assert.ok(st.legend<90,'legendary ~1%: '+st.legend);
   /* the shop tab and the opening */
   await p.evaluate(()=>{ __sr.S.boxes=2; __sr.S.coins=5000; __sr.S.shop.owned=[]; __sr.S.boxPity=0; }); await p.click('#openThemes'); await p.evaluate(()=>__sr.setTab('boxes')); await p.waitForTimeout(200);
-  assert.equal(await p.locator('#tGrid .boxodds > div').count(),5,'five rarities listed'); assert.match(await p.textContent('#tGrid .boxodds'),/55%[\s\S]*28%[\s\S]*11%[\s\S]*5%[\s\S]*1%/);
+  assert.equal(await p.locator('#tGrid [data-act=boxbuy]').count(),0,'no buy buttons'); assert.match(await p.textContent('#tGrid'),/earned, never bought/); assert.equal(await p.locator('#tGrid .boxodds > div').count(),5,'five rarities listed'); assert.match(await p.textContent('#tGrid .boxodds'),/55%[\s\S]*28%[\s\S]*11%[\s\S]*5%[\s\S]*1%/);
   await p.click('#tGrid [data-act=boxopen]'); await p.waitForTimeout(200); assert.equal(await p.isVisible('#boxSheet'),true); assert.equal(await p.evaluate(()=>__sr.S.boxes),1,'a box is used up when it is opened');
   await p.waitForTimeout(1700); assert.equal(await p.locator('#boxStage .boxcard').count(),1,'the reveal card'); assert.equal(await p.isVisible('#boxAgain'),true);
   await p.click('#boxAgain'); await p.waitForTimeout(1700); assert.equal(await p.evaluate(()=>__sr.S.boxes),0); assert.equal(await p.isVisible('#boxAgain'),false,'no boxes left'); await p.click('#boxDone'); assert.equal(await p.isVisible('#boxSheet'),false);

@@ -986,3 +986,5 @@
 986|Tocca {name} per saperne di più.
 987|Triplica le tue monete
 988|VINCI LA POSSIBILITÀ DI TRIPLICARE LE TUE MONETE
+989|Le Scatole misteriose si guadagnano, non si comprano mai: con il Pass stagionale e gli eventi speciali.
+990|Le tue {n} monete della sfida Triplo o niente ti sono state rimborsate.

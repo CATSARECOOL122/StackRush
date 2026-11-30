@@ -986,3 +986,5 @@
 986|Pulsa en {name} para saber más.
 987|Triplica tus monedas
 988|GANA LA OPORTUNIDAD DE TRIPLICAR TUS MONEDAS
+989|Las Cajas misteriosas se ganan, nunca se compran: con el Pase de temporada y los eventos especiales.
+990|Se te devolvieron {n} monedas del desafío Triple o nada.

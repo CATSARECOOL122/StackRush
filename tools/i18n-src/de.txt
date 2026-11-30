@@ -986,3 +986,5 @@
 986|Tippe auf {name}, um mehr zu erfahren.
 987|Verdreifache deine Münzen
 988|GEWINNE DIE CHANCE, DEINE MÜNZEN ZU VERDREIFACHEN
+989|Mystery-Boxen werden verdient, nie gekauft: mit dem Season-Pass und besonderen Events.
+990|Deine {n} Münzen aus der Dreifach-oder-nichts-Herausforderung wurden erstattet.
