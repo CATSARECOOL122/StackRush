@@ -776,6 +776,22 @@ body.calmmode .calmcard{background:linear-gradient(135deg,#ebcf9b1c,#ffffff06),#
 .th .btn.primary[data-act=equip]{background:linear-gradient(180deg,#ffffff22,#ffffff0c);color:#fff;border:1px solid #ffffff38;box-shadow:inset 0 1px 0 #ffffff2a,0 4px 12px #0004}
 .th .btn.primary[data-act=equip]:hover{border-color:var(--cta1,#ffb23d)}
 body:not(.tablet) .tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+/* iPad: the UI is scaled up, so the real screen height never triggers the short-screen rules; the scaled menu is about 780px tall, so use the same compact layout there */
+body.tablet #menu .sbody{gap:8px;padding-top:2px;padding-bottom:12px}
+body.tablet #menu .logo{font-size:56px}
+body.tablet #menu .tag{margin:0 0 2px;font-size:14px}
+body.tablet #menu .btn.playbtn{padding:11px 56px}
+body.tablet #menu .card{padding:10px 14px}
+body.tablet #menu .card.slim{padding:7px 12px;font-size:13px}
+body.tablet #menu.evon #nextCard{display:none}
+body.tablet .calmcard{padding:8px 12px;gap:10px} body.tablet .calmcard i{width:32px;height:32px;border-radius:10px} body.tablet .calmcard small{display:none}
+.mrow{display:flex;gap:8px;width:100%;max-width:340px;margin:0 auto;align-items:stretch}
+.mrow #openModes{flex:1 1 auto;min-width:0;margin:0;padding:10px 12px;line-height:1.15;white-space:normal}
+#menu .mrow .calmcard{flex:0 0 auto;width:auto;max-width:none;margin:0;padding:6px 10px;gap:8px;border-radius:16px}
+.mrow .calmcard i{width:30px;height:30px;border-radius:9px} .mrow .calmcard i .ic{width:18px;height:18px} .mrow .calmcard small{display:none} .mrow .calmcard b{font-size:15px;white-space:nowrap}
+.mrow .calmcard .sw{width:34px;height:20px} .mrow .calmcard .sw::after{top:3px;left:3px;width:14px;height:14px} .mrow .calmcard.on .sw::after{transform:translateX(14px)}
+body.calmmode #menu .mrow .calmcard{flex:1 1 auto;padding:10px 14px}
+body.calmmode .mrow .calmcard small{display:block}
 /* Calm: the same polish in its own colours */
 body.calmmode #pause .sbody{background:linear-gradient(180deg,#f7f0e414,#f7f0e405),#1c2538e0;border-color:#f7f0e430}
 body.calmmode #pause h2{font-weight:400;letter-spacing:.26em}
@@ -895,8 +911,10 @@ body.calmmode #hud .pill{background:linear-gradient(180deg,#f7f0e424,#f7f0e40a),
       <div class="modechip" role="group" aria-label="Game mode">
         <button id="modePrev" class="mc" aria-label="Previous mode"><svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg></button><span id="modeName" aria-live="polite"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg> Classic</span><button id="modeNext" class="mc" aria-label="Next mode"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
       </div>
+ <div class="mrow">
       <button id="openModes" class="btn">More game modes</button>
       <button id="calmCard" class="calmcard" aria-pressed="false"><i><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></i><span><b id="calmCardT">Calm mode</b><small id="calmCardS">Slow, quiet and no pressure</small></span><u class="sw"></u></button>
+      </div>
       <button id="evCard" class="evcard hidden" aria-label="Special event"></button>
       <div class="card" id="dailyCard"></div>
       <div class="card slim" id="nextCard"></div>
@@ -4755,7 +4773,7 @@ $('calmCard').onclick=()=>calmSetOn(!S.calm);
 function calmMenu(){
   const on=calmOn(), T=on?calmTowerInfo():null;
   $('calmCard').classList.toggle('on',on); $('calmCard').setAttribute('aria-pressed',on?'true':'false');
-  $('calmCardT').textContent=on?tr('Calm mode is on'):tr('Calm mode'); $('calmCardS').textContent=on?tr('Tap to go back to the normal game'):tr('Slow, quiet and no pressure');
+  $('calmCardT').textContent=on?tr('Calm mode is on'):tr('Calm'); $('calmCardS').textContent=on?tr('Tap to go back to the normal game'):tr('Slow, quiet and no pressure');
   $('play').querySelector('span').textContent=on?tr('BEGIN'):tr('PLAY');
   if(on) $('playSub').textContent=T?tr('Your tower: {n} blocks',{n:T.n}):tr('A quiet tower');
   document.querySelector('#menu .tag').textContent=on?tr('Take your time. Build something quiet.'):tr('Time it right. Build it high.');
