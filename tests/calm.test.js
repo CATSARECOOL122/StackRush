@@ -9,11 +9,11 @@ module.exports=[
 
 ['calm: a free toggle turns the whole menu quiet (serif, no coins, levels or events) and is remembered', async(e,L)=>{
   const p=await L.open(e); await quiet(p);
-  assert.equal(await p.evaluate(()=>document.body.classList.contains('calm')),false,'off at first');
+  assert.equal(await p.evaluate(()=>document.body.classList.contains('calmmode')),false,'off at first');
   const before=await p.evaluate(()=>[__sr.S.coins,getComputedStyle(document.body).fontFamily]);
   assert.ok(await p.isVisible('#calmCard'),'the Calm card is on the menu');
   await p.click('#calmCard'); await p.waitForTimeout(400);
-  assert.equal(await p.evaluate(()=>document.body.classList.contains('calm')),true);
+  assert.equal(await p.evaluate(()=>document.body.classList.contains('calmmode')),true);
   assert.match(await p.evaluate(()=>getComputedStyle(document.body).fontFamily),/Newsreader/,'serif type');
   for(const id of ['#openCampaign','#openAwards','#openSeason','#openThemes','#openModes','#dailyCard']) assert.equal(await p.isVisible(id),false,id+' is hidden in Calm');
   assert.equal(await p.isVisible('.mhead .coinpill'),false,'no coin pill'); assert.equal(await p.isVisible('.mhead .lvl'),false,'no level pill');
@@ -22,9 +22,9 @@ module.exports=[
   assert.equal(await p.evaluate(()=>__sr.S.coins),before[0],'turning it on costs nothing');
   assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('stackrush.v2')||'{}').calm),true,'saved');
   await p.reload(); await p.waitForFunction(()=>document.body.classList.contains('ready')); await p.waitForTimeout(300);
-  assert.equal(await p.evaluate(()=>document.body.classList.contains('calm')),true,'still on after a reload');
+  assert.equal(await p.evaluate(()=>document.body.classList.contains('calmmode')),true,'still on after a reload');
   await p.click('#calmCard'); await p.waitForTimeout(300);
-  assert.equal(await p.evaluate(()=>document.body.classList.contains('calm')),false,'off again'); assert.equal(await p.isVisible('#openCampaign'),true); assert.match(await p.textContent('#play span'),/PLAY/);
+  assert.equal(await p.evaluate(()=>document.body.classList.contains('calmmode')),false,'off again'); assert.equal(await p.isVisible('#openCampaign'),true); assert.match(await p.textContent('#play span'),/PLAY/);
   assert.deepEqual(p.errs,[]); await L.close(p);
 }],
 
