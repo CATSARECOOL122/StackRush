@@ -1042,3 +1042,13 @@
 1042|Masih naik, pelan-pelan
 1043|Menyentuh bintang
 1044|Angin
+1045|{x} jadi milikmu!
+1046|Paket baru setiap hari. Buka, lihat ketiga item, lalu pilih yang kamu mau dengan diskon {p}%. Tidak ada yang disembunyikan.
+1047|Pilih
+1048|Kembali besok untuk paket baru.
+1049|Buka paket hari ini
+1050|Pilih satu. Dua lainnya hilang saat kamu memilih.
+1051|PAKET HADIAH
+1052|Kurang {n} koin.
+1053|Kamu sudah punya semua isi paket. Luar biasa!
+1054|Milikmu!

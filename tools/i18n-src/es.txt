@@ -1042,3 +1042,13 @@
 1042|Sigue subiendo, suavemente
 1043|Tocando las estrellas
 1044|Viento
+1045|¡{x} es tuyo!
+1046|Un sobre nuevo cada día. Ábrelo, mira los tres objetos y elige el que quieras con un {p}% de descuento. Nada está oculto.
+1047|Elegir
+1048|Vuelve mañana para un sobre nuevo.
+1049|Abrir el sobre de hoy
+1050|Elige uno. Los otros dos desaparecen cuando eliges.
+1051|SOBRE DE PREMIOS
+1052|Te faltan {n} monedas.
+1053|Ya tienes todo lo que sale en los sobres. ¡Increíble!
+1054|¡Tuyo!

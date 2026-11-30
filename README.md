@@ -335,3 +335,7 @@ A free toggle on the main menu (the "Calm mode" card; remembered). It changes th
 - **Session timer (optional):** off, 5, 10 or 15 minutes. When it runs out the current block lands and the round ends gently; after 25+ minutes the end screen suggests a stretch and a glass of water.
 - **Sound:** three calm songs (Drift, Moonlit, Soft lofi rain), a wind-chime note for each landing, and optional nature sounds (rain, ocean, wind, a summer night) made from filtered noise.
 - **Nothing is earned:** no coins, XP, streaks, daily goals, awards or leaderboard entries come from Calm, and it never changes the normal mode. (`tests/calm.test.js` checks that the stats are identical before and after a round.)
+
+## Reward Packs (Shop > Boxes)
+
+One pack a day: three cosmetics you don't own yet (300 to 1,100 coins in the shop, three different kinds when possible). Opening it is free and shows all three items and their prices; you then choose one for 25% off, and the other two go away until tomorrow. Nothing is hidden before you pay and the day's lineup is fixed (it is chosen from the date), so there is nothing to re-roll: it is a normal purchase, not a gamble. (`tests/packs.test.js`)

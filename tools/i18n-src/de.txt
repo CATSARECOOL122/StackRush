@@ -1042,3 +1042,13 @@
 1042|Immer noch dabei, ganz sanft
 1043|Die Sterne berühren
 1044|Wind
+1045|{x} gehört dir!
+1046|Jeden Tag ein neues Paket. Öffne es, sieh dir alle drei Sachen an und wähle die, die du willst, {p}% günstiger. Nichts ist versteckt.
+1047|Wählen
+1048|Komm morgen für ein neues Paket wieder.
+1049|Heutiges Paket öffnen
+1050|Wähle eins. Die anderen zwei verschwinden, wenn du wählst.
+1051|BELOHNUNGSPAKET
+1052|Dir fehlen {n} Münzen.
+1053|Du hast schon alles aus den Paketen. Wahnsinn!
+1054|Deins!

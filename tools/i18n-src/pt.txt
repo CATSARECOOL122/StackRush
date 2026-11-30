@@ -1042,3 +1042,13 @@
 1042|Ainda subindo, com suavidade
 1043|Tocando as estrelas
 1044|Vento
+1045|{x} é seu!
+1046|Um pacote novo todo dia. Abra, veja os três itens e escolha o que quiser com {p}% de desconto. Nada fica escondido.
+1047|Escolher
+1048|Volte amanhã para um pacote novo.
+1049|Abrir o pacote de hoje
+1050|Escolha um. Os outros dois somem quando você escolhe.
+1051|PACOTE DE RECOMPENSA
+1052|Faltam {n} moedas.
+1053|Você já tem tudo o que vem nos pacotes. Incrível!
+1054|Seu!

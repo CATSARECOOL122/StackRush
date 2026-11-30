@@ -1042,3 +1042,13 @@
 1042|Si sale ancora, piano piano
 1043|A un passo dalle stelle
 1044|Vento
+1045|{x} è tuo!
+1046|Un nuovo pacchetto ogni giorno. Aprilo, guarda tutti e tre gli oggetti e scegli quello che vuoi con il {p}% di sconto. Niente è nascosto.
+1047|Scegli
+1048|Torna domani per un nuovo pacchetto.
+1049|Apri il pacchetto di oggi
+1050|Scegline uno. Gli altri due spariscono quando scegli.
+1051|PACCHETTO PREMIO
+1052|Ti mancano {n} monete.
+1053|Hai già tutto quello che c'è nei pacchetti. Incredibile!
+1054|Tuo!

@@ -783,6 +783,22 @@ body.calmmode #toast{background:linear-gradient(180deg,#2c3854f0,#1a2236f0);bord
 body.calmmode #hud .pill{background:linear-gradient(180deg,#f7f0e424,#f7f0e40a),#1a22368c;border-color:#f7f0e433}
 #calmSet #cmGo,#calmSet #cmBack,#calmEnd .btn{width:min(340px,100%)}
 #calmSet .lead{margin-bottom:0} #cmBody>.sub:first-child{text-align:center;opacity:.8;font-style:italic}
+.packhero{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:linear-gradient(135deg,#ffb23d33,#ff5fa222 55%,#1d1245);border:1px solid #ffc83d66} .packhero i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#ffd36b,#ff7a3d);color:#2a1200} .packhero i .ic{width:26px;height:26px} .packhero b{display:block;font-size:15px;letter-spacing:.06em} .packhero span{display:block;font-size:12px;opacity:.82;line-height:1.3;margin-top:2px}
+.packrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pcard{perspective:900px;min-height:206px;transition:opacity .4s,filter .4s}
+.pin{position:relative;width:100%;height:100%;min-height:206px;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.packrow.open .pin{transform:rotateY(180deg)}
+.packrow.anim .pin{animation:pflip .9s var(--d) both cubic-bezier(.3,1.35,.5,1)}
+@keyframes pflip{0%{transform:rotateY(0) scale(1)}45%{transform:rotateY(90deg) scale(1.06)}100%{transform:rotateY(180deg) scale(1)}}
+.pback,.pfront{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px;text-align:center}
+.pback{background:radial-gradient(circle at 30% 20%,#fff6,transparent 45%),linear-gradient(135deg,#ffcf5a,#ff7a3d 50%,#b14dff);border:1px solid #fff6;box-shadow:inset 0 1px 0 #fff8,0 10px 22px #0006;color:#fff;text-shadow:0 1px 3px #0005}
+.pback .ic{width:42px;height:42px} .pback small{font-size:10px;letter-spacing:.12em;font-weight:900}
+.pfront{transform:rotateY(180deg);background:linear-gradient(180deg,#ffffff1e,#ffffff08),#1d1245;border:1px solid #ffffff30;box-shadow:inset 0 1px 0 #ffffff22,0 10px 22px #0005}
+.pfront .part{width:64px;height:64px;display:grid;place-items:center} .pfront .part img{max-width:64px;max-height:64px} .pfront .part .ico.big{width:56px;height:56px} .pfront .part .pal{width:64px}
+.pfront b{font-size:13px;line-height:1.15} .pfront small{font-size:12px;white-space:nowrap} .pfront s{opacity:.55} .pfront em{font-style:normal;font-weight:900;color:#ffd54a}
+.pfront .btn{width:100%;min-height:44px;padding:6px;font-size:14px;margin-top:2px}
+.pgot{font-weight:900;color:#7dff9b;font-size:13px;min-height:44px;display:grid;place-items:center} .pgot.dim{color:var(--mute)}
+.pcard.gone{opacity:.32;filter:grayscale(.8)} .pcard.took .pfront{border-color:#ffd54a;box-shadow:0 0 26px #ffd54a55,inset 0 1px 0 #ffffff33}
 </style>
 </head>
 <body>
@@ -1460,13 +1476,54 @@ function openBoxFlow(){
 function closeBox(){ clearTimeout(boxTimer); if($('boxDone').disabled && boxLast) showBoxResult(); $('boxSheet').classList.add('hidden'); soon(syncBack); if(!$('themes').classList.contains('hidden')) renderThemes(); setCoins(); }
 function boxTab(){
   const n=S.boxes||0;
-  let h=`<div class="boxhero" style="grid-column:1/-1"><i>${I('gift')}</i><div><b>${tr('MYSTERY BOX')}</b><span>${tr('Cosmetics only: one item in every box, never anything that helps you win.')}</span></div></div>`;
+  let h=packSection()+`<div class="boxhero" style="grid-column:1/-1"><i>${I('gift')}</i><div><b>${tr('MYSTERY BOX')}</b><span>${tr('Cosmetics only: one item in every box, never anything that helps you win.')}</span></div></div>`;
   h+=`<div class="boxrow" style="grid-column:1/-1"><button class="btn ${n?'primary':'off'}" data-act="boxopen" ${n?'':'disabled'}>${tr('Open a box ({n})',{n})}</button></div>`;
   h+=`<div class="sub" style="grid-column:1/-1;text-align:center">${tr('Mystery Boxes are earned, never bought: from the Season Pass and special events.')}</div>`;
   const P=boxPools();
   h+=`<div class="tabh">${tr('THE ODDS')}</div><div class="boxodds" style="grid-column:1/-1">`+BOX_TIERS.map(t=>`<div class="tier-${t[0]}"><i></i><b>${tr(t[2])}</b><span>${t[1]}%</span><small>${P[t[0]].length===1?tr('1 item'):tr('{n} items',{n:P[t[0]].length})} · ${tr('duplicate: +{n} coins',{n:nf(BOX_REFUND[t[0]])})}${BOX_COINS[t[0]]?`<br>${tr('Or a coin prize of {a} to {b} ({p}% of {t})',{a:nf(BOX_COINS[t[0]].lo),b:nf(BOX_COINS[t[0]].hi),p:Math.round(BOX_COINS[t[0]].p*100),t:tr(t[2])})}`:''}</small></div>`).join('')+`</div>`;
   h+=`<div class="sub" style="grid-column:1/-1">${tr('Every item in a rarity is equally likely. A Rare or better is guaranteed within {n} boxes.',{n:BOX_PITY-(S.boxPity||0)})}</div>`;
   return h;
+}
+
+/* ===== Reward Pack: once a day, three cosmetics you can SEE before you pay. Pick one for 25% off. There is no chance in what you pay for:
+   the pack is opened (free) first, every item is shown, and you choose. The lineup is fixed for the day, so there is nothing to re-roll. ===== */
+const PACK_OFF=.25, PACK_MAX=1100;
+function packPool(){
+  const out=[]; for(const [sl,items] of Object.entries(SHOP)){ if(sl==='view'||sl==='vscene') continue;
+    for(const [id,it] of Object.entries(items)){ if(it.free||it.iap||it.evt||it.ach||it.season!=null||it.box||!it.coins||it.coins>PACK_MAX) continue; if(!ownsItem(sl,id)) out.push([sl,id]); } }
+  return out;
+}
+function packRand(str){ let h=2166136261; for(const c of str){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return ()=>{ h=Math.imul(h^(h>>>15),2246822507); h=Math.imul(h^(h>>>13),3266489909); h^=h>>>16; return (h>>>0)/4294967296; }; }
+function packToday(){
+  const d=today(); if(S.pack && S.pack.day===d) return S.pack;
+  const pool=packPool(), r=packRand('pack:'+d); for(let i=pool.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+  const pick=[], slots=new Set(); for(const q of pool) if(pick.length<3 && !slots.has(q[0])){ pick.push(q); slots.add(q[0]); }       // three different kinds of item when possible
+  for(const q of pool) if(pick.length<3 && !pick.includes(q)) pick.push(q);
+  S.pack={day:d,ids:pick.map(q=>q[0]+':'+q[1]),seen:false,took:null}; save(); return S.pack;
+}
+const packPrice=(slot,id)=>Math.round((((SHOP[slot]||{})[id]||{}).coins||0)*(1-PACK_OFF)/10)*10;
+let packAnim=false;
+function packSection(){
+  const P=packToday();
+  let h=`<div class="packhero" style="grid-column:1/-1"><i>${I('gift')}</i><div><b>${tr('REWARD PACK')}</b><span>${tr('A new pack every day. Open it, see all three items, then choose the one you want for {p}% off. Nothing is hidden.',{p:Math.round(PACK_OFF*100)})}</span></div></div>`;
+  if(!P.ids.length) return h+`<div class="sub" style="grid-column:1/-1;text-align:center">${tr('You own everything that comes in packs. Amazing!')}</div>`;
+  h+=`<div class="packrow${P.seen?' open':''}${packAnim?' anim':''}" style="grid-column:1/-1">`+P.ids.map((k,i)=>{
+    const [sl,id]=k.split(':'), it=(SHOP[sl]||{})[id]; if(!it) return '';
+    const pr=packPrice(sl,id), took=P.took===k, gone=!!P.took&&!took, own=ownsItem(sl,id);
+    return `<div class="pcard${took?' took':''}${gone?' gone':''}" style="--d:${(i*.16).toFixed(2)}s"><div class="pin"><div class="pback">${I('gift')}<small>${tr('REWARD PACK')}</small></div><div class="pfront"><div class="part">${itemArt(sl,id)}</div><b>${tr(itemName(sl,id))}</b><small><s>${nf(it.coins)}</s> ${I('coin')} <em>${nf(pr)}</em></small>${!P.seen?'':took?`<span class="pgot">${I('check')} ${tr('Yours!')}</span>`:(P.took||own)?`<span class="pgot dim">${own&&!P.took?tr('Owned'):''}</span>`:`<button class="btn ${S.coins>=pr?'gold':'off'}" data-act="packtake" data-id="${k}">${tr('Choose')}</button>`}</div></div></div>`;
+  }).join('')+`</div>`;
+  packAnim=false;
+  if(!P.seen) h+=`<div class="boxrow" style="grid-column:1/-1"><button class="btn primary" data-act="packflip">${tr("Open today's pack")}</button></div>`;
+  else h+=`<div class="sub" style="grid-column:1/-1;text-align:center">${P.took?tr('Come back tomorrow for a new pack.'):tr('Pick one. The other two go away when you choose.')}</div>`;
+  return h;
+}
+function packFlip(){ const P=packToday(); if(P.seen) return false; P.seen=true; packAnim=!reduceOn(); save(); renderThemes(); sfx.up(); vib([15,30,15]); return true; }
+function packTake(k){
+  const P=packToday(); if(!P.seen || P.took || !P.ids.includes(k)) return false;
+  const [sl,id]=k.split(':'); if(!(SHOP[sl]||{})[id] || ownsItem(sl,id)) return false; const pr=packPrice(sl,id); if(!(pr>0)) return false;
+  if(S.coins<pr){ toast(tr('You need {n} more coins.',{n:nf(pr-S.coins)})); return false; }
+  S.coins-=pr; S.shop.owned.push(k); P.took=k; save(); setCoins(); sfx.perfect(5); vib([20,30,20]); renderThemes();
+  toast(`${I('check','ic-green')} ${tr('{x} is yours!',{x:tr(itemName(sl,id))})}`,2400); return true;
 }
 
 /* ================= Modes ================= */
@@ -1621,7 +1678,7 @@ const ACH = [
 
 /* ================= Save data ================= */
 const DEF = {best:0,bests:{},ghosts:{},ach:{},camp:{},worldDone:{},twist:{day:'',done:false,best:0},twistDone:0,
-             coins:0,blocks:0,perfects:0,played:0,relics:0,untouch:0,ev:null,eggs:[],evSeen:'',top:[],rushBest:0,rushTime:0,rushCp:0,evSave:null,splitIntro:0,splitCfg:null,gifts:[],season:null,calm:false,calmCfg:{timer:0,nature:'off',track:'drift'},calmTower:null,calmBest:0,boxes:0,boxPity:0,boxN:0,evWarn:[],dm:{day:0,p:[0,0,0],paid:[0,0,0],all:0},hzLevel:'medium',hzBests:{beginner:0,advanced:0,ultra:0},friendWins:0,friendBig:0,lastChal:null,duels:[],duelPaid:[],revives:0,dodged:0,shields:0,bestCombo:0,maxHeight:0,
+             coins:0,blocks:0,perfects:0,played:0,relics:0,untouch:0,ev:null,eggs:[],evSeen:'',top:[],rushBest:0,rushTime:0,rushCp:0,evSave:null,splitIntro:0,splitCfg:null,gifts:[],season:null,pack:null,calm:false,calmCfg:{timer:0,nature:'off',track:'drift'},calmTower:null,calmBest:0,boxes:0,boxPity:0,boxN:0,evWarn:[],dm:{day:0,p:[0,0,0],paid:[0,0,0],all:0},hzLevel:'medium',hzBests:{beginner:0,advanced:0,ultra:0},friendWins:0,friendBig:0,lastChal:null,duels:[],duelPaid:[],revives:0,dodged:0,shields:0,bestCombo:0,maxHeight:0,
              owned:['sunset'],theme:'sunset',mute:false,music:true,haptics:true,reduce:false,reduceSet:false,assist:'auto',
              tutSeen:false,cb:false,bigText:false,oneHand:false,lastMode:'classic',lang:'auto',tips:{},ghostOutline:true,silentSound:true,fsHint:0,boostAuto:false,hintPow:0,
              shop:{owned:[],equip:Object.assign({},SHOP_DEFAULT),boosts:{shield:0,slow:0,regrow:0,time:0,up10:0,up20:0,up100:0,titan:0,magnet:0,freeze:0,windp:0,water:0},pick:[],gift:false,tokens:[]},boostBests:{},
@@ -1651,6 +1708,7 @@ function cleanSave(raw){
   if(raw.splitCfg && typeof raw.splitCfg==='object') out.splitCfg={layout:raw.splitCfg.layout==='lr'?'lr':'tb',rounds:[1,3,5].includes(raw.splitCfg.rounds)?raw.splitCfg.rounds:3};
   if(Array.isArray(raw.gifts)) out.gifts=[...new Set(raw.gifts.filter(v=>typeof v==='string'&&/^[0-9a-f]{64}$/.test(v)))].slice(0,20);
   for(const k of ['boxes','boxN']) if(own(raw,k)) out[k]=num(raw[k],k==='boxes'?9999:1e6); if(own(raw,'boxPity')) out.boxPity=num(raw.boxPity,9);
+  if(raw.pack && typeof raw.pack==='object' && dateOk(raw.pack.day) && Array.isArray(raw.pack.ids)){ const ids=raw.pack.ids.filter(k=>typeof k==='string' && /^[a-z0-9]+:[a-z0-9]+$/i.test(k)).slice(0,3); out.pack={day:raw.pack.day,ids,seen:!!raw.pack.seen,took:ids.includes(raw.pack.took)?raw.pack.took:null}; }
   if(own(raw,'calm')) out.calm=!!raw.calm;
   if(own(raw,'calmBest')) out.calmBest=num(raw.calmBest,1e6);
   if(raw.calmCfg && typeof raw.calmCfg==='object'){ const c=raw.calmCfg; if([0,5,10,15].includes(c.timer)) out.calmCfg.timer=c.timer; if(['off','rain','ocean','wind','night'].includes(c.nature)) out.calmCfg.nature=c.nature; if(['drift','moonlit','lofirain'].includes(c.track)) out.calmCfg.track=c.track; }
@@ -5509,6 +5567,8 @@ $('tGrid').addEventListener('click',e=>{
   if(act==='preview'){ sfx.tap(); startPreview(id,slot); return; }
   if(act==='none') return;
   if(act==='boxopen'){ openBoxFlow(); return; }
+  if(act==='packflip'){ packFlip(); return; }
+  if(act==='packtake'){ packTake(id); return; }
   if(act==='boost'){ boostAction(id,+b.dataset.n); return; }
   if(act==='pack'){ buyIap(id); return; }
   if(act==='restore'){ syncPurchases(true); return; }
@@ -5551,7 +5611,7 @@ function layoutInfo(){
 
 /* test hook: only with #debug in the URL */
 if(location.hash==='#debug' && ['','localhost','127.0.0.1'].includes(location.hostname)){
-  window.__sr={ CALM_TRACKS, CALM_NATURE, CALM_LINES, calmSetOn, calmBegin, calmFinish, openCalm, get calmSt(){ return calmSt; }, get nat(){ return nat; }, natureStart, natureStop, calmAudioSync, calmTowerInfo, CALM_TH, hourToPhase, calmPhase, get calmSky(){ return calmSky; }, triRefundAll, TRI_ON, triPopupCheck, evGoalOf, evEntryCost, evMul, triEnter, evTriCheck, get evMercy(){ return evMercy; }, get evTri(){ return evTri; }, fillTower(n){ const t0=stack[stack.length-1]; for(let k=0;k<n;k++){ stack.push({x:t0.x,w:t0.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); } cur=null; spawnCur(true); }, RUN_POW, get evResizes(){ return evResizes; }, get held(){ return held; }, get evEase(){ return evEase; }, get stackTopW(){ return stack[stack.length-1].w; }, evResumeSaved, evSaved, evContinueNow, get evCont(){ return evCont; }, SPLIT_T, get SPL(){ return SPL; }, startSplit, openSplitIntro, splitIntroCheck, splitQuit, splitPause, spCfg, GIFTS, giftSha, redeemGift, seasonInfo, seasonTier, seasonReward, seasonAddXp, claimTier, claimAllTiers, buyPremium, ensureSeason, openSeason, rollBox, boxPools, openBoxFlow, BOX_TIERS, SEASONS, RUSH_X, RUSH_TOTAL, rushPay, set lowFx(v){ lowFx=!!v; }, SCENES3, view3On, PHOTO_FRAMES, openPhoto, startRush, get rush(){ return rush; }, rushBossDown, get look(){ return TH(); }, get petMood(){ return petMood; }, DAILY, dailyRecord, forceScore(v){ score=v; setScore(score); }, endNow(){ endRun('fail'); }, buyMore, buyEasy, evWarnCheck, evMod, evMax, itemActOf:itemAct, EVENTS, hat, activeEvent, openEvent, enterEvent, claimChest, startEvent, openHatch, setNow(v){ fakeNow=v; }, hatchBurst, evState, fmtLeft, HZ_LEVELS, bestGet, meltTest(){ const t=stack[stack.length-1]; stack.push({x:t.x,w:t.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); meltTwo(); }, get relicTaken(){ return relicTaken; }, get waterLeft(){ return waterLeft; }, async renderMusic(id,sec,level){                      // test/preview: render a music style offline to samples (no sound is played)
+  window.__sr={ packToday, packPool, packFlip, packTake, packPrice, PACK_OFF, CALM_TRACKS, CALM_NATURE, CALM_LINES, calmSetOn, calmBegin, calmFinish, openCalm, get calmSt(){ return calmSt; }, get nat(){ return nat; }, natureStart, natureStop, calmAudioSync, calmTowerInfo, CALM_TH, hourToPhase, calmPhase, get calmSky(){ return calmSky; }, triRefundAll, TRI_ON, triPopupCheck, evGoalOf, evEntryCost, evMul, triEnter, evTriCheck, get evMercy(){ return evMercy; }, get evTri(){ return evTri; }, fillTower(n){ const t0=stack[stack.length-1]; for(let k=0;k<n;k++){ stack.push({x:t0.x,w:t0.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); } cur=null; spawnCur(true); }, RUN_POW, get evResizes(){ return evResizes; }, get held(){ return held; }, get evEase(){ return evEase; }, get stackTopW(){ return stack[stack.length-1].w; }, evResumeSaved, evSaved, evContinueNow, get evCont(){ return evCont; }, SPLIT_T, get SPL(){ return SPL; }, startSplit, openSplitIntro, splitIntroCheck, splitQuit, splitPause, spCfg, GIFTS, giftSha, redeemGift, seasonInfo, seasonTier, seasonReward, seasonAddXp, claimTier, claimAllTiers, buyPremium, ensureSeason, openSeason, rollBox, boxPools, openBoxFlow, BOX_TIERS, SEASONS, RUSH_X, RUSH_TOTAL, rushPay, set lowFx(v){ lowFx=!!v; }, SCENES3, view3On, PHOTO_FRAMES, openPhoto, startRush, get rush(){ return rush; }, rushBossDown, get look(){ return TH(); }, get petMood(){ return petMood; }, DAILY, dailyRecord, forceScore(v){ score=v; setScore(score); }, endNow(){ endRun('fail'); }, buyMore, buyEasy, evWarnCheck, evMod, evMax, itemActOf:itemAct, EVENTS, hat, activeEvent, openEvent, enterEvent, claimChest, startEvent, openHatch, setNow(v){ fakeNow=v; }, hatchBurst, evState, fmtLeft, HZ_LEVELS, bestGet, meltTest(){ const t=stack[stack.length-1]; stack.push({x:t.x,w:t.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); meltTwo(); }, get relicTaken(){ return relicTaken; }, get waterLeft(){ return waterLeft; }, async renderMusic(id,sec,level){                      // test/preview: render a music style offline to samples (no sound is played)
     const sr=22050, oldAc=ac, oldG=mus.gain, oldStep=mus.step, oldNext=mus.next, oldLvl=musLvl, oldEq=S.shop.equip.music;
     try{ ac=new OfflineAudioContext(2,sr*sec,sr); mus.gain=ac.createGain(); mus.gain.gain.value=.45; mus.gain.connect(ac.destination); noiseBuf=null; musLvl=level||0; S.shop.equip.music=id;
       const M=MUSIC[id], eighth=M.lofi?60/M.bpm/4:60/M.bpm/2; let t=.05, st=0; const key=0;

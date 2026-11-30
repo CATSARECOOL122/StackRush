@@ -1042,3 +1042,13 @@
 1042|Yavaşça yükselmeye devam
 1043|Yıldızlara dokunuyor
 1044|Rüzgâr
+1045|{x} artık senin!
+1046|Her gün yeni bir paket. Aç, üç eşyanın hepsini gör, sonra istediğini %{p} indirimle seç. Hiçbir şey gizli değil.
+1047|Seç
+1048|Yeni paket için yarın gel.
+1049|Bugünün paketini aç
+1050|Birini seç. Seçince diğer ikisi kaybolur.
+1051|ÖDÜL PAKETİ
+1052|{n} jeton daha lazım.
+1053|Paketlerdeki her şeye zaten sahipsin. Harika!
+1054|Senin!
