@@ -988,3 +988,57 @@
 988|JETONLARINI ÜÇ KATINA ÇIKARMA ŞANSI KAZAN
 989|Gizemli Kutular kazanılır, asla satın alınmaz: Sezon Geçidi ve özel etkinliklerden.
 990|Üç Kat ya da Hiç görevinden {n} jetonun iade edildi.
+991|{n} dk
+992|toplam {n} dk
+993|bu sefer {n} dk
+994|{t} kaldı
+995|Güzel, sakin bir zaman
+996|Sakin bir kule
+997|BAŞLA
+998|blok yüksekliğinde
+999|blok yüksekliğinde
+1000|Sakin
+1001|SAKİN
+1002|Sakin mod kapalı.
+1003|Sakin mod açık. Her şey daha yavaş ve sessiz.
+1004|Sakin mod
+1005|Sakin mod açık
+1006|Bugünlük yeter
+1007|Yapmaya devam et
+1008|DEVAM ET
+1009|Doğa sesleri
+1010|Puan yok, oyun sonu yok. Sadece kendi hızında yapılan sakin bir kule.
+1011|Puan yok, oyun sonu yok. Sakin bir kule yap.
+1012|Zamanlayıcı yok
+1013|Dinlen
+1014|İyi dinlen
+1015|Oturum
+1016|Yavaş, sessiz ve baskısız
+1017|Yenisini başlat
+1018|Yeni kule başlat
+1019|Acele etme. Sakin bir şey inşa et.
+1020|Baştan başlamak için tekrar dokun
+1021|Normal oyuna dönmek için dokun
+1022|İstediğin zaman dokun. Acele yok ve kaybedemezsin.
+1023|Dinlenme zamanı. Bu bloğu yerleştir, sonra bir nefes al.
+1024|Bir süredir inşa ediyorsun. Biraz gerinmek ve bir bardak su iyi gelebilir.
+1025|Kayıtlı kulen değiştirilecek.
+1026|En yüksek kulen: {n}
+1027|Kulen
+1028|Kulen her bloktan sonra kaydedilir, her zaman geri dönebilirsin.
+1029|Kulen: {n} blok
+1030|Sessiz bir dev
+1031|Sabır kulesi
+1032|Ağaçların üstünde
+1033|Bulutların arasında
+1034|Sürüklen
+1035|Kuşlardan yüksekte
+1036|Ay ışığı
+1037|Sakin ve düzenli
+1038|Gece
+1039|Yüz, çok sakin
+1040|Yağmur
+1041|Yumuşak yağmurlu lofi
+1042|Yavaşça yükselmeye devam
+1043|Yıldızlara dokunuyor
+1044|Rüzgâr

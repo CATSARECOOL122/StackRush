@@ -988,3 +988,57 @@
 988|VINCI LA POSSIBILITÀ DI TRIPLICARE LE TUE MONETE
 989|Le Scatole misteriose si guadagnano, non si comprano mai: con il Pass stagionale e gli eventi speciali.
 990|Le tue {n} monete della sfida Triplo o niente ti sono state rimborsate.
+991|{n} min
+992|{n} min in tutto
+993|{n} min stavolta
+994|ancora {t}
+995|Un bel momento di calma
+996|Una torre tranquilla
+997|INIZIA
+998|blocco di altezza
+999|blocchi di altezza
+1000|Calma
+1001|CALMA
+1002|Calma disattivata.
+1003|Calma attivata. Tutto è più lento e più silenzioso.
+1004|Modalità Calma
+1005|Modalità Calma attiva
+1006|Per oggi basta
+1007|Continua a costruire
+1008|CONTINUA
+1009|Suoni della natura
+1010|Niente punteggio e niente game over. Solo una torre tranquilla, ai tuoi tempi.
+1011|Niente punteggio, niente game over. Costruisci una torre tranquilla.
+1012|Nessun timer
+1013|Riposa
+1014|Riposa bene
+1015|Sessione
+1016|Lenta, silenziosa e senza pressione
+1017|Iniziane una nuova
+1018|Inizia una nuova torre
+1019|Prenditi il tuo tempo. Costruisci qualcosa di tranquillo.
+1020|Tocca ancora per ricominciare
+1021|Tocca per tornare al gioco normale
+1022|Tocca quando vuoi. Nessuna fretta, e non puoi perdere.
+1023|È ora di riposare. Posa questo blocco, poi respira.
+1024|Costruisci da un po'. Una stiracchiata e un bicchiere d'acqua ti farebbero bene.
+1025|La tua torre salvata sarà sostituita.
+1026|La tua torre più alta: {n}
+1027|La tua torre
+1028|La tua torre viene salvata dopo ogni blocco, così puoi sempre tornarci.
+1029|La tua torre: {n} blocchi
+1030|Un gigante tranquillo
+1031|Una torre di pazienza
+1032|Sopra gli alberi
+1033|Tra le nuvole
+1034|Deriva
+1035|Più in alto degli uccelli
+1036|Chiaro di luna
+1037|Calmo e costante
+1038|Notte
+1039|Cento, così tranquilli
+1040|Pioggia
+1041|Lofi dolce con pioggia
+1042|Si sale ancora, piano piano
+1043|A un passo dalle stelle
+1044|Vento

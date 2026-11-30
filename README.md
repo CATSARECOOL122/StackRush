@@ -323,3 +323,15 @@ Modes → **Split screen** (a one-time introduction pops up the first time you o
 
 - **TRIPLE OR NOTHING is switched off** (a coin stake on a double-or-nothing is too close to gambling for a game children play). Nobody can enter it, the popup is gone, and anyone who had already paid a stake (in progress or lost) is refunded automatically.
 - **Mystery Boxes are earned, never bought.** There is no coin price any more; boxes come only from the Season Pass and special events. Contents are cosmetics only, the odds are shown, and a Rare or better is guaranteed within 10 boxes.
+
+## Calm mode
+
+A free toggle on the main menu (the "Calm mode" card; remembered). It changes the whole app, and is **not** unlocked or paid for with coins.
+
+- **Look:** serif type (Newsreader, a free open-licence font bundled in `fonts/`, licence in `fonts/OFL-Newsreader.txt`; Latin letters only, other scripts fall back to the phone's own serif), a soft dusk palette, pastel blocks. The menu hides coins, level, boosts, events, daily bonus, campaign, awards, season and shop.
+- **Sky:** dawn, day, dusk and night, starting at the player's real time of day and moving on as the tower climbs. Sun or moon, clouds, stars and fireflies at night.
+- **Round:** blocks move slowly (x0.42), a near drop gently snaps on, a missed block just slips away. No score, combo, lives, bombs or game over: the big number is the tower's height. A Rest button ends the round.
+- **Saved tower:** saved after every block (up to 2,000), continued next time or replaced after a second tap.
+- **Session timer (optional):** off, 5, 10 or 15 minutes. When it runs out the current block lands and the round ends gently; after 25+ minutes the end screen suggests a stretch and a glass of water.
+- **Sound:** three calm songs (Drift, Moonlit, Soft lofi rain), a wind-chime note for each landing, and optional nature sounds (rain, ocean, wind, a summer night) made from filtered noise.
+- **Nothing is earned:** no coins, XP, streaks, daily goals, awards or leaderboard entries come from Calm, and it never changes the normal mode. (`tests/calm.test.js` checks that the stats are identical before and after a round.)

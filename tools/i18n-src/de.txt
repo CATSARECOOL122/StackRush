@@ -988,3 +988,57 @@
 988|GEWINNE DIE CHANCE, DEINE MÜNZEN ZU VERDREIFACHEN
 989|Mystery-Boxen werden verdient, nie gekauft: mit dem Season-Pass und besonderen Events.
 990|Deine {n} Münzen aus der Dreifach-oder-nichts-Herausforderung wurden erstattet.
+991|{n} Min.
+992|{n} Min. insgesamt
+993|{n} Min. diesmal
+994|noch {t}
+995|Eine gute, ruhige Weile
+996|Ein ruhiger Turm
+997|START
+998|Block hoch
+999|Blöcke hoch
+1000|Ruhe
+1001|RUHE
+1002|Ruhe ist aus.
+1003|Ruhe ist an. Alles ist langsamer und leiser.
+1004|Ruhe-Modus
+1005|Ruhe-Modus ist an
+1006|Für heute genug
+1007|Weiterbauen
+1008|WEITERBAUEN
+1009|Naturgeräusche
+1010|Keine Punkte und kein Game Over. Nur ein ruhiger Turm in deinem Tempo.
+1011|Keine Punkte, kein Game Over. Baue einen ruhigen Turm.
+1012|Kein Timer
+1013|Ausruhen
+1014|Ruh dich gut aus
+1015|Sitzung
+1016|Langsam, leise und ohne Druck
+1017|Einen neuen beginnen
+1018|Neuen Turm beginnen
+1019|Nimm dir Zeit. Baue etwas Ruhiges.
+1020|Nochmal tippen, um neu zu starten
+1021|Tippen, um zum normalen Spiel zurückzukehren
+1022|Tippe, wann du magst. Es eilt nicht, und du kannst nicht verlieren.
+1023|Zeit für eine Pause. Setze diesen Block ab und atme durch.
+1024|Du baust schon eine Weile. Ein Strecken und ein Glas Wasser würden guttun.
+1025|Dein gespeicherter Turm wird ersetzt.
+1026|Dein höchster Turm: {n}
+1027|Dein Turm
+1028|Dein Turm wird nach jedem Block gespeichert, du kannst also jederzeit zurückkehren.
+1029|Dein Turm: {n} Blöcke
+1030|Ein stiller Riese
+1031|Ein Turm der Geduld
+1032|Über den Bäumen
+1033|Zwischen den Wolken
+1034|Treiben
+1035|Höher als die Vögel
+1036|Mondschein
+1037|Schön gleichmäßig
+1038|Nacht
+1039|Hundert, so ruhig
+1040|Regen
+1041|Sanfter Lofi-Regen
+1042|Immer noch dabei, ganz sanft
+1043|Die Sterne berühren
+1044|Wind

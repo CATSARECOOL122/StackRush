@@ -988,3 +988,57 @@
 988|GAGNE LA CHANCE DE TRIPLER TES PIÈCES
 989|Les Coffres mystère se gagnent, ils ne s'achètent jamais : avec le Pass de saison et les événements spéciaux.
 990|Tes {n} pièces du défi Triple ou rien t'ont été remboursées.
+991|{n} min
+992|{n} min au total
+993|{n} min cette fois
+994|il reste {t}
+995|Un bon moment de calme
+996|Une tour paisible
+997|COMMENCER
+998|bloc de haut
+999|blocs de haut
+1000|Calme
+1001|CALME
+1002|Le mode Calme est désactivé.
+1003|Le mode Calme est activé. Tout est plus lent et plus doux.
+1004|Mode Calme
+1005|Mode Calme activé
+1006|C'est assez pour aujourd'hui
+1007|Continuer à construire
+1008|CONTINUER
+1009|Sons de la nature
+1010|Pas de score, pas de défaite. Juste une tour paisible, à ton rythme.
+1011|Pas de score, pas de défaite. Construis une tour paisible.
+1012|Pas de minuteur
+1013|Se reposer
+1014|Repose-toi bien
+1015|Séance
+1016|Lent, calme et sans pression
+1017|En commencer une nouvelle
+1018|Commencer une nouvelle tour
+1019|Prends ton temps. Construis quelque chose de paisible.
+1020|Touche encore pour recommencer
+1021|Touche pour revenir au jeu normal
+1022|Touche quand tu veux. Rien ne presse et tu ne peux pas perdre.
+1023|C'est l'heure de se reposer. Pose ce bloc, puis respire.
+1024|Tu construis depuis un moment. S'étirer et boire un verre d'eau fera du bien.
+1025|Ta tour enregistrée sera remplacée.
+1026|Ta plus haute tour : {n}
+1027|Ta tour
+1028|Ta tour est enregistrée après chaque bloc, tu peux toujours y revenir.
+1029|Ta tour : {n} blocs
+1030|Un géant tranquille
+1031|Une tour de patience
+1032|Au-dessus des arbres
+1033|Parmi les nuages
+1034|Dérive
+1035|Plus haut que les oiseaux
+1036|Clair de lune
+1037|Calme et régulier
+1038|Nuit
+1039|Cent, si paisibles
+1040|Pluie
+1041|Lofi doux sous la pluie
+1042|Toujours là, tout doucement
+1043|À toucher les étoiles
+1044|Vent

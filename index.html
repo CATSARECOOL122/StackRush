@@ -550,7 +550,7 @@ button{position:relative;overflow:hidden;touch-action:manipulation}
 
 /* bigger touch targets (all at least 48px) */
 .iconbtn{width:50px;height:50px;padding:0;display:grid;place-items:center;border-radius:50%;font-size:23px}
-#endZen{grid-column:1 / -1;grid-row:2;justify-self:end;min-height:44px;padding:0 20px}      /* under the pause and sound buttons, not beside them (it used to sit behind the score) */
+#endZen,#endCalm{grid-column:1 / -1;grid-row:2;justify-self:end;min-height:44px;padding:0 20px}      /* under the pause and sound buttons, not beside them (it used to sit behind the score) */
 .back{width:50px;height:50px;font-size:24px}
 .topbar h2{margin:0 58px 0 0}
 .mc{width:50px;height:50px}
@@ -691,6 +691,54 @@ body.tablet #ui{inset:auto;left:0;top:0;width:calc(100% / var(--z));height:calc(
 /* reduce motion (OS setting or in-app toggle) */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
 .calm *,.calm *::before,.calm *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+/* ===== Calm: serif type, a soft dusk palette, a quieter menu ===== */
+@font-face{font-family:Newsreader;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/newsreader-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Newsreader;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/newsreader-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:Newsreader;font-style:normal;font-weight:600 900;font-display:swap;src:url(fonts/newsreader-latin-600-normal.woff2) format('woff2')}
+html.calm,body.calm{background-color:#1b2336;background-image:radial-gradient(ellipse at 50% 12%,#3b4b6d 0,#222c45 55%,#121827 100%)}
+body.calm{--ink:#f7f0e4;--mute:#f7f0e4b0;--glass:#1d2639d9;--line:#f7f0e433;--gold:#ebcf9b;--pink:#e9aebd;--violet:#a4b4e4;font-family:Newsreader,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif",serif;font-size:105%;letter-spacing:.005em}
+body.calm button,body.calm input,body.calm textarea,body.calm select{font-family:inherit}
+body.calm h1,body.calm h2,body.calm h3,body.calm .btn,body.calm .pill,body.calm .nb{font-weight:600}
+body.calm .logo span{font-weight:400;letter-spacing:.18em}
+body.calm .tag{font-style:italic;opacity:.9}
+body.calm .btn.primary{background:linear-gradient(180deg,#f8e2c0,#e8b992)!important;color:#3a2a22!important;box-shadow:inset 0 2px 0 #fff8,0 5px 0 #b88c6a,0 16px 30px #0006!important}
+body.calm .btn:not(.primary){background:#f7f0e40f;border-color:#f7f0e42e}
+body.calm .mhead .coinpill,body.calm .mhead .lvl,body.calm .mhead .boostpill,body.calm #evCard,body.calm #dailyCard,body.calm #nextCard,body.calm .modechip,body.calm #openModes,
+body.calm #openCampaign,body.calm #openAwards,body.calm #openSeason,body.calm #openThemes,
+body.calm #coins,body.calm #powerBtn,body.calm #combo,body.calm #aux,body.calm #ghostD,body.calm #speedB{display:none!important}
+body.calm .navbar{justify-content:center}
+body.calm #hud{justify-content:flex-end}
+body.calm .logo span:nth-child(2){background:none;-webkit-text-fill-color:#e8b992;color:#e8b992;text-shadow:0 0 24px #e8b99244}
+body.calm #score{font-weight:400;font-style:italic;font-size:62px;text-shadow:0 2px 16px #0006}
+#calmT{display:none;font-size:15px;font-style:italic;opacity:.85;margin-top:2px;text-shadow:0 1px 8px #0008}
+body.calm #calmT{display:block}
+.calmcard{display:none;width:100%;max-width:340px;margin:0 auto;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;border:1.5px solid #ffffff2a;background:linear-gradient(135deg,#ffffff12,#ffffff06);color:var(--ink);text-align:left;cursor:pointer;font-family:inherit;touch-action:manipulation}
+#menu .calmcard{display:flex}
+.calmcard i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#7fd1b9,#6fa3e0);color:#102430}
+.calmcard i .ic{width:22px;height:22px}
+.calmcard span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.calmcard b{font-size:15px}
+.calmcard small{font-size:12px;opacity:.75;line-height:1.25}
+.calmcard .sw{flex:none;width:42px;height:24px;border-radius:99px;background:#ffffff2a;position:relative;transition:background .25s}
+.calmcard .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .25s var(--ease)}
+.calmcard.on{border-color:#ebcf9b88;background:linear-gradient(135deg,#ebcf9b22,#ffffff08)}
+.calmcard.on .sw{background:#e8b992} .calmcard.on .sw::after{transform:translateX(18px)}
+.cmmoon{font-size:44px;color:var(--gold);line-height:1} .cmmoon .ic{width:1em;height:1em}
+.cmh{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:14px 0 6px;text-align:left;width:100%}
+.cmrow{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.cchip{flex:1 1 auto;min-width:0;padding:10px 10px;border-radius:14px;border:1.5px solid var(--line);background:#ffffff0d;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation}
+.cchip.on{border-color:#ebcf9b;background:#ebcf9b26;box-shadow:0 0 18px #ebcf9b22}
+.cmtower{display:flex;align-items:baseline;gap:10px;width:100%;margin-bottom:8px}
+.cmtower b{font-size:44px;font-weight:400;font-style:italic}
+.cmtower span{opacity:.8}
+#cmBody{width:100%;max-width:360px;margin:6px auto 14px}
+#cmBody .sub{margin:8px 0 0;text-align:left}
+.cebig{display:flex;flex-direction:column;align-items:center;gap:0;margin:4px 0 8px}
+.cebig b{font-size:84px;font-weight:400;font-style:italic;line-height:1}
+.cebig span{opacity:.75;font-size:15px;letter-spacing:.08em}
+#calmEnd .lead i{opacity:.8}
+#calmSet .btn.big,#calmEnd .btn.big{max-width:100%;padding:14px 24px;font-size:22px;letter-spacing:.08em}
+#calmSet .sbody,#calmEnd .sbody{padding-left:16px;padding-right:16px}
 </style>
 </head>
 <body>
@@ -757,9 +805,9 @@ body.tablet #ui{inset:auto;left:0;top:0;width:calc(100% / var(--z));height:calc(
 <div id="ui">
   <div id="hud" class="hidden">
     <div id="coins" class="pill"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg> <span id="coinN">0</span></div>
-    <div id="hudR"><button id="endZen" class="pill hidden">Finish</button><button id="pauseBtn" class="pill iconbtn hidden" aria-label="Pause"><span class="pico"><i></i><i></i></span></button><button id="mute" class="pill iconbtn" aria-label="Toggle sound"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg></button></div>
+    <div id="hudR"><button id="endZen" class="pill hidden">Finish</button><button id="endCalm" class="pill hidden">Rest</button><button id="pauseBtn" class="pill iconbtn hidden" aria-label="Pause"><span class="pico"><i></i><i></i></span></button><button id="mute" class="pill iconbtn" aria-label="Toggle sound"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg></button></div>
   </div>
-  <div id="scoreWrap" class="hidden"><div id="score" aria-hidden="true">0</div><div id="combo"></div><div id="aux"></div><div id="ghostD"></div></div>
+  <div id="scoreWrap" class="hidden"><div id="score" aria-hidden="true">0</div><div id="calmT"></div><div id="combo"></div><div id="aux"></div><div id="ghostD"></div></div>
   <div id="speedB" class="hidden" aria-hidden="true"></div>
   <button id="powerBtn" class="pill hidden" aria-label="Boosts"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg><b id="powerN">0</b><span id="powerLab" class="hidden">Swipe up for boosts</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
   <div id="tip" class="hidden">TAP TO DROP</div>
@@ -788,6 +836,7 @@ body.tablet #ui{inset:auto;left:0;top:0;width:calc(100% / var(--z));height:calc(
         <button id="modePrev" class="mc" aria-label="Previous mode"><svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg></button><span id="modeName" aria-live="polite"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg> Classic</span><button id="modeNext" class="mc" aria-label="Next mode"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
       </div>
       <button id="openModes" class="btn">More game modes</button>
+      <button id="calmCard" class="calmcard" aria-pressed="false"><i><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></i><span><b id="calmCardT">Calm mode</b><small id="calmCardS">Slow, quiet and no pressure</small></span><u class="sw"></u></button>
       <button id="evCard" class="evcard hidden" aria-label="Special event"></button>
       <div class="card" id="dailyCard"></div>
       <div class="card slim" id="nextCard"></div>
@@ -800,6 +849,24 @@ body.tablet #ui{inset:auto;left:0;top:0;width:calc(100% / var(--z));height:calc(
       <button id="openSettings" class="nb"><i><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></i>Settings</button>
     </nav>
   </section>
+
+  <section id="calmSet" class="screen hidden" aria-label="Calm"><div class="sbody">
+    <div class="cmmoon"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></div>
+    <h2>CALM</h2>
+    <p class="lead">No score and no game over. Just a quiet tower, built at your own pace.</p>
+    <div id="cmBody"></div>
+    <button id="cmGo" class="btn primary big">BEGIN</button>
+    <button id="cmBack" class="btn">Back</button>
+  </div></section>
+  <section id="calmEnd" class="screen hidden" aria-label="Rest"><div class="sbody">
+    <div class="cmmoon"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></div>
+    <h2 id="ceTitle"></h2>
+    <div class="cebig"><b id="ceBig">0</b><span id="ceUnit"></span></div>
+    <p class="lead" id="ceSub"></p>
+    <button id="ceKeep" class="btn primary big">KEEP BUILDING</button>
+    <button id="ceNew" class="btn">Start a new tower</button>
+    <button id="ceHome" class="btn">Done for now</button>
+  </div></section>
 
   <section id="tutOffer" class="screen hidden" aria-label="Practice offer"><div class="sbody">
     <div style="font-size:56px;color:var(--gold)"><svg class="ic" aria-hidden="true"><use href="#i-grad"/></svg></div>
@@ -1510,7 +1577,7 @@ const ACH = [
 
 /* ================= Save data ================= */
 const DEF = {best:0,bests:{},ghosts:{},ach:{},camp:{},worldDone:{},twist:{day:'',done:false,best:0},twistDone:0,
-             coins:0,blocks:0,perfects:0,played:0,relics:0,untouch:0,ev:null,eggs:[],evSeen:'',top:[],rushBest:0,rushTime:0,rushCp:0,evSave:null,splitIntro:0,splitCfg:null,gifts:[],season:null,boxes:0,boxPity:0,boxN:0,evWarn:[],dm:{day:0,p:[0,0,0],paid:[0,0,0],all:0},hzLevel:'medium',hzBests:{beginner:0,advanced:0,ultra:0},friendWins:0,friendBig:0,lastChal:null,duels:[],duelPaid:[],revives:0,dodged:0,shields:0,bestCombo:0,maxHeight:0,
+             coins:0,blocks:0,perfects:0,played:0,relics:0,untouch:0,ev:null,eggs:[],evSeen:'',top:[],rushBest:0,rushTime:0,rushCp:0,evSave:null,splitIntro:0,splitCfg:null,gifts:[],season:null,calm:false,calmCfg:{timer:0,nature:'off',track:'drift'},calmTower:null,calmBest:0,boxes:0,boxPity:0,boxN:0,evWarn:[],dm:{day:0,p:[0,0,0],paid:[0,0,0],all:0},hzLevel:'medium',hzBests:{beginner:0,advanced:0,ultra:0},friendWins:0,friendBig:0,lastChal:null,duels:[],duelPaid:[],revives:0,dodged:0,shields:0,bestCombo:0,maxHeight:0,
              owned:['sunset'],theme:'sunset',mute:false,music:true,haptics:true,reduce:false,reduceSet:false,assist:'auto',
              tutSeen:false,cb:false,bigText:false,oneHand:false,lastMode:'classic',lang:'auto',tips:{},ghostOutline:true,silentSound:true,fsHint:0,boostAuto:false,hintPow:0,
              shop:{owned:[],equip:Object.assign({},SHOP_DEFAULT),boosts:{shield:0,slow:0,regrow:0,time:0,up10:0,up20:0,up100:0,titan:0,magnet:0,freeze:0,windp:0,water:0},pick:[],gift:false,tokens:[]},boostBests:{},
@@ -1540,6 +1607,10 @@ function cleanSave(raw){
   if(raw.splitCfg && typeof raw.splitCfg==='object') out.splitCfg={layout:raw.splitCfg.layout==='lr'?'lr':'tb',rounds:[1,3,5].includes(raw.splitCfg.rounds)?raw.splitCfg.rounds:3};
   if(Array.isArray(raw.gifts)) out.gifts=[...new Set(raw.gifts.filter(v=>typeof v==='string'&&/^[0-9a-f]{64}$/.test(v)))].slice(0,20);
   for(const k of ['boxes','boxN']) if(own(raw,k)) out[k]=num(raw[k],k==='boxes'?9999:1e6); if(own(raw,'boxPity')) out.boxPity=num(raw.boxPity,9);
+  if(own(raw,'calm')) out.calm=!!raw.calm;
+  if(own(raw,'calmBest')) out.calmBest=num(raw.calmBest,1e6);
+  if(raw.calmCfg && typeof raw.calmCfg==='object'){ const c=raw.calmCfg; if([0,5,10,15].includes(c.timer)) out.calmCfg.timer=c.timer; if(['off','rain','ocean','wind','night'].includes(c.nature)) out.calmCfg.nature=c.nature; if(['drift','moonlit','lofirain'].includes(c.track)) out.calmCfg.track=c.track; }
+  if(raw.calmTower && Array.isArray(raw.calmTower.b)){ const b=raw.calmTower.b.slice(0,2000).filter(q=>Array.isArray(q) && q.length===2 && q[0]>=0 && q[0]<=1 && q[1]>0 && q[1]<=1).map(q=>[+q[0],+q[1]]); if(b.length>=2) out.calmTower={b,secs:num(raw.calmTower.secs,1e7)}; }
   if(own(raw,'rushBest')) out.rushBest=num(raw.rushBest,37); if(own(raw,'rushCp')) out.rushCp=num(raw.rushCp,30); if(own(raw,'rushTime')) out.rushTime=num(raw.rushTime,1e7);
   if(Array.isArray(raw.evWarn)) out.evWarn=raw.evWarn.filter(v=>typeof v==='string'&&/^[a-z0-9]{3,20}:(10|5|3|last)$/.test(v)).slice(-40);
   if(typeof raw.evSeen==='string' && /^[a-z0-9]{0,20}$/.test(raw.evSeen)) out.evSeen=raw.evSeen;
@@ -1710,6 +1781,7 @@ function buildLook0(theme,style,pal,scene){
   return L;
 }
 function TH(){
+  if(calmLook()) return CALM_TH;
   let theme=S.theme, style=S.shop.equip.style, pal=S.shop.equip.palette, scene=S.shop.equip.scene;
   if(previewId){
     if(!previewSlot){ theme=previewId; style=pal=scene='auto'; }                     // a whole theme replaces the tweaks
@@ -1760,7 +1832,7 @@ async function loadLang(code){
   }catch(e){ dict={}; return 'en'; }
 }
 /* containers whose content is generated by JS (already passed through tr()) */
-const I18N_SKIP='#split,#spBody,#seasonBody,#boxStage,#evCard,#evBody,#evTitle,#hatchMsg,#hatchRw,#unlockRows small,#csEarn,#csBuy,#powerList,#mList,#chScore,#chText,#wkBox,#boostNote,#boostList,#boostN,#mGrid,#sGrid,#tGrid,#tTabs,#lGrid,#aList,#aStats,#aCount,#sInfo,#tInfo,#dailyCard,#nextCard,#oLabel,#oScore,#oBest,#oCoins,#oLevel,#oNext,#aux,#combo,#toast,#coachText,#ghostD,#speedB,#count,#live,#playSub,#modeName,#peekName,#peekSub,#peekAct,#revive,#tip,#score,#again,[data-set=sound],[data-set=music],[data-set=silent],[data-set=haptics],[data-set=reduce],[data-set=ghost],[data-set=assist],[data-set=language]';
+const I18N_SKIP='#cmBody,#ceTitle,#ceBig,#ceUnit,#ceSub,#calmT,#calmCardT,#calmCardS,#split,#spBody,#seasonBody,#boxStage,#evCard,#evBody,#evTitle,#hatchMsg,#hatchRw,#unlockRows small,#csEarn,#csBuy,#powerList,#mList,#chScore,#chText,#wkBox,#boostNote,#boostList,#boostN,#mGrid,#sGrid,#tGrid,#tTabs,#lGrid,#aList,#aStats,#aCount,#sInfo,#tInfo,#dailyCard,#nextCard,#oLabel,#oScore,#oBest,#oCoins,#oLevel,#oNext,#aux,#combo,#toast,#coachText,#ghostD,#speedB,#count,#live,#playSub,#modeName,#peekName,#peekSub,#peekAct,#revive,#tip,#score,#again,[data-set=sound],[data-set=music],[data-set=silent],[data-set=haptics],[data-set=reduce],[data-set=ghost],[data-set=assist],[data-set=language]';
 const origText=new WeakMap(), origAttr=new WeakMap();
 function staticTextNodes(root){
   const out=[];
@@ -1996,9 +2068,9 @@ let musLvl=0;
 function musicTick(){
   if(!ac || !mus.gain) return;
   if(ac.state!=='running' || !(S.music && !S.mute && !paused && !document.hidden)){ mus.next=0; return; }
-  const goal=(state==='playing' && !paused) ? clamp(combo/18,0,1) : 0; musLvl+=(goal-musLvl)*(goal>musLvl?.25:.12); if(musLvl<.01) musLvl=0;
+  const goal=(state==='playing' && !paused) ? clamp(combo/18,0,mode==='calm'?.3:1) : 0; musLvl+=(goal-musLvl)*(goal>musLvl?.25:.12); if(musLvl<.01) musLvl=0;
   const now=ac.currentTime; if(mus.next<now) mus.next=now+.05;
-  const M=MUSIC[(mode==='campaign' && state==='playing' && stage>=37)?'magma':eqv('music')]||MUSIC.classic, eighth=M.lofi?60/M.bpm/4:60/M.bpm/2, key=KEYS[Object.keys(THEMES).indexOf(S.theme)%KEYS.length];
+  const M=MUSIC[calmLook()?S.calmCfg.track:(mode==='campaign' && state==='playing' && stage>=37)?'magma':eqv('music')]||MUSIC.classic, eighth=M.lofi?60/M.bpm/4:60/M.bpm/2, key=KEYS[Object.keys(THEMES).indexOf(S.theme)%KEYS.length];
   const f=semi=>220*Math.pow(2,semi/12);
   while(mus.next<now+.35){
     if(M.lofi){ (M.band==='magma'?magmaStep:M.band==='synth'?synthStep:lofiStep)(M,mus.step++,mus.next,eighth,key%12>6?key-12:key); mus.next+=eighth; continue; }
@@ -2199,6 +2271,7 @@ function rampOf(n){
 }
 function speed(){
   if(state==='menu') return W*CFG.baseSpeed*.55;
+  if(mode==='calm') return W*CFG.baseSpeed*.42;
   const M=MODES[mode];
   let m = M.ramp===false ? 1 : rampOf(placedN());
   if(mode==='timed') m*=1.12;
@@ -2294,7 +2367,7 @@ const hzKey=m=>(m==='hazard' && S.hzLevel!=='medium' && !friendRun && !challenge
 const bestGet=m=>{ const k=hzKey(m); return k?(S.hzBests[k]||0):(S.bests[m]||0); };
 function startMode(id){
   rollDay();
-  mode=id; if(id!=='campaign' && id!=='practice') S.lastMode=id; save();
+  mode=id; if(id!=='campaign' && id!=='practice' && id!=='calm') S.lastMode=id; save();
   if(id==='daily'){ const tw=todaysTwist(); mod=Object.assign({lives:3},tw); }
   else if(id==='hazard' && !challenge && !friendStart && !passPlay && HZ_LEVELS[S.hzLevel]) mod=Object.assign({},HZ_LEVELS[S.hzLevel].mod);
   else mod={};
@@ -2388,7 +2461,7 @@ function newRun(){
   state='playing'; setBase(); spawnCur(); showUpdateIfIdle();
   $('hud').classList.remove('hidden'); $('scoreWrap').classList.remove('hidden');
   hideAll();
-  $('endZen').classList.toggle('hidden', mode!=='zen');
+  $('endZen').classList.toggle('hidden', mode!=='zen'); $('endCalm').classList.toggle('hidden', mode!=='calm');
   $('pauseBtn').classList.remove('hidden');
   const prac = mode==='practice';
   $('tip').textContent = mode==='timed' ? tr('TAP TO START THE CLOCK') : tr('TAP TO DROP');
@@ -2724,7 +2797,7 @@ function drop(){
     }
     miss(); return;
   }
-  if(magnetLeft>0 && Math.abs(cur.x-topX)<cur.w*.35){ cur.x=topX; }                       // Magnet: a near drop snaps onto the tower
+  if((magnetLeft>0 && Math.abs(cur.x-topX)<cur.w*.35) || (mode==='calm' && Math.abs(cur.x-topX)<cur.w*.2)){ cur.x=topX; }                       // Magnet: a near drop snaps onto the tower
   const dx=cur.x-topX;
   const perfect=Math.abs(dx)<=CFG.perfectPx*u*tolFactor();
   const prac=mode==='practice';
@@ -2738,15 +2811,15 @@ function drop(){
     const cx=x+w/2, ty=cur.y+BH;
     rings.push({x,y:ty,w,life:1});
     burst(cx,ty,hue(TH(),cur.i),14+Math.min(combo,10)*2,260*u);
-    floatText(cx,ty+8,combo>1?tr('PERFECT x{n}',{n:combo}):tr('PERFECT'),22*u,'#ffe27a');
-    flash=Math.min(.22,.06+combo*.02);
+    if(mode!=='calm') floatText(cx,ty+8,combo>1?tr('PERFECT x{n}',{n:combo}):tr('PERFECT'),22*u,'#ffe27a');
+    flash=mode==='calm'?0:Math.min(.22,.06+combo*.02);
     sfx.perfect(combo); vib(combo>2?[12,20,12]:12);
     say(combo>1?tr('Perfect, combo {n}',{n:combo}):tr('Perfect'));
     if(mode==='timed'){ timeLeft=Math.min(CFG.timedCap,timeLeft+CFG.timedBonus); texts.push({x:W/2,y:ty+50,vy:70,text:tr('+{n}s',{n:CFG.timedBonus}),size:26*u,color:'#7dff9b',life:1}); }
     if(!soft() && combo%CFG.shieldEvery===0 && !shield){
       shield=true; setAux(true); toast(I('shield','ic-cyan')+' '+tr('Shield earned — it blocks your next miss'),2400); sfx.shield();
     }
-    if(!prac && !S.daily.done){
+    if(!prac && mode!=='calm' && !S.daily.done){
       S.daily.perfects++;
       if(S.daily.perfects>=CFG.dailyGoal){ S.daily.done=true; S.coins+=CFG.dailyBonus; setCoins(); sfx.up(); toast(tr('Daily challenge complete! +{n} {coin}',{n:CFG.dailyBonus,coin:I('coin')})); }
       save();
@@ -2761,7 +2834,7 @@ function drop(){
       const px = dx<0 ? cur.x : right;
       pieces.push({x:px,y:cur.y,w:cut,vx:(dx<0?-1:1)*rand(30,80)*u,vy:60,rot:0,vr:(dx<0?-1:1)*rand(1,3),i:cur.i,a:1});
     }
-    score+=1; shake=Math.max(shake,3*u); sfx.land(); vib(8);
+    score+=1; if(mode!=='calm') shake=Math.max(shake,3*u); sfx.land(); vib(8);
   }
   if(armed.regrow && regrowUsed<2 && nb.w<baseW*.55 && !soft()){                          // Regrow boost: back to the full starting width
     const cxn=nb.x+nb.w/2; nb.w=baseW; nb.x=clamp(cxn-baseW/2,0,W-baseW); regrowUsed++; useBoost('regrow');
@@ -2786,12 +2859,13 @@ function drop(){
     slowLeft=6; useBoost('slow'); texts.length=0; texts.push({x:W/2,y:stack.length*BH+BH*2,vy:80,text:tr('SLOW-MO!'),size:26*u,color:'#7fe8ff',life:1}); sfx.speed();
   }
   setAux();
-  if(!prac && (stack.length-1)%CFG.milestone===0){
+  if(!prac && mode!=='calm' && (stack.length-1)%CFG.milestone===0){
     banner={text:tr('{n} HIGH!',{n:stack.length-1}),life:1}; sfx.up(); vib([20,30,20]);
     burst(W/2,cur.y+BH*2,hue(TH(),cur.i),40,420*u,500);
   }
-  checkAch();
+  if(mode!=='calm') checkAch();
   checkGoal();
+  if(mode==='calm') calmAfterDrop();
   tutAfterDrop(perfect);
   if(state==='playing') spawnCur();
 }
@@ -2918,6 +2992,7 @@ function useShield(what){
 }
 function miss(){
   addPiece(cur,dir); cur=null; combo=0; setCombo(0); petMood={k:'oops',t0:t};
+  if(mode==='calm'){ sfx.land(); spawnCur(); return; }                       // Calm: a missed block just slips away, gently
   if(shield && !soft()){ useShield(tr('SHIELD SAVED YOU!')); spawnCur(true); return; }
   shake=Math.max(shake,10*u); sfx.fail(); vib(60);
   if(soft()){ tutAfterDrop(false); spawnCur(); return; }
@@ -2957,6 +3032,7 @@ function applyXp(blocks){
 function endRun(reason){
   if(state!=='playing') return;
   if(cur){ addPiece(cur,dir); cur=null; }
+  if(mode==='calm' && !SPLIT){ calmFinish(reason); return; }
   if(mode==='event' && !evTri) evKeep(true);
   if(SPLIT){ state='over'; $('tip').classList.add('hidden'); if(reason==='fail') shake=Math.max(shake,14*u); spPost({t:'over',score,blocks:Math.max(0,stack.length-1)}); return; }
   state='over'; $('tip').classList.add('hidden'); syncPower();
@@ -3016,7 +3092,7 @@ function winStage(){
 function showOver(r){
   if(state!=='over') return;
   const M=MODES[mode], camp=mode==='campaign';
-  $('hud').classList.add('hidden'); $('scoreWrap').classList.add('hidden'); $('tip').classList.add('hidden'); $('endZen').classList.add('hidden'); $('pauseBtn').classList.add('hidden'); $('speedB').classList.add('hidden');
+  $('hud').classList.add('hidden'); $('scoreWrap').classList.add('hidden'); $('tip').classList.add('hidden'); $('endZen').classList.add('hidden'); $('endCalm').classList.add('hidden'); $('pauseBtn').classList.add('hidden'); $('speedB').classList.add('hidden');
   if(passPlay===1){ if(challengeOk()){ const ch=parseChallenge(challengeCode()); if(ch){ passPlay=2; openChallenge(ch); return; } } passPlay=0; }          // Player 1 is done: hand the phone over
   const g=camp?stageDef():null;
   $('oLabel').textContent = r.win ? (r.boss ? tr('BOSS DEFEATED!') : tr('STAGE {n} CLEAR',{n:stage})) : camp ? tr('STAGE {n} FAILED',{n:stage}) : r.reason==='time' ? tr("TIME'S UP") : (mode==='zen' ? tr('ZEN SESSION') : ucase(tr(M.name)));
@@ -3166,7 +3242,7 @@ function setGhostD(){
 
 /* ================= Update ================= */
 function update(dt){
-  t+=dt;
+  t+=dt; if(mode==='calm') calmTick(dt);
   if(state==='playing' && challenge && ghost && ghost.live && !paused && ghost.live.sc[friendNow()]!==lastFs) setGhostD();
   const live = grace<=0; if(grace>0) grace-=dt;
   if(freezeT>0 && !paused) freezeT=Math.max(0,freezeT-dt);
@@ -3224,7 +3300,7 @@ function update(dt){
 /* ================= Draw ================= */
 function rr(x,y,w,h,r,g=ctx){ r=Math.min(r,w/2,h/2); g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
 function text(s,x,y,size,color,alpha=1){
-  ctx.save(); ctx.globalAlpha=alpha; ctx.font=`900 ${size}px ui-rounded,"SF Pro Rounded",system-ui,sans-serif`;
+  ctx.save(); ctx.globalAlpha=alpha; ctx.font=calmLook()?`600 ${size}px Newsreader,Georgia,"Iowan Old Style",serif`:`900 ${size}px ui-rounded,"SF Pro Rounded",system-ui,sans-serif`;
   ctx.textAlign='center'; ctx.lineJoin='round'; ctx.lineWidth=size*.2; ctx.strokeStyle='rgba(0,0,0,.5)';
   ctx.strokeText(s,x,y); ctx.fillStyle=color; ctx.fillText(s,x,y); ctx.restore();
 }
@@ -3538,7 +3614,7 @@ function drawShieldAura(){
    The rules and the taps stay exactly the same; only the drawing changes. Every block becomes a solid box with a lit top and shaded sides,
    seen by a camera that looks down at the tower from an angle, drifts slowly around it and shrinks the blocks as they get further away. */
 const V3={K:.8,cy:1,sy:0,cp:1,sp:0,C:900,ox:0,oy:0,cam:0};
-const view3On=()=>eqv('view')==='deep' || (previewSlot==='vscene' && previewId && previewId!=='grid');
+const view3On=()=>!calmLook() && eqv('view')==='deep' || (previewSlot==='vscene' && previewId && previewId!=='grid');
 const D3=()=>BH*4.4;                                                 // how deep every block is
 const L3=[-.45,.75,-.5];                                             // where the light comes from (left, above, in front)
 function v3Frame(){
@@ -3913,7 +3989,7 @@ function draw(){
   ctx.save();
   if(shake>0) ctx.translate(rand(-shake,shake),rand(-shake,shake));
   if(upAng){ ctx.translate(W/2,H/2); ctx.rotate(upAng); ctx.translate(-W/2,-H/2); }
-  if(v3 && view3Scene()) scene3D(); else drawBG();
+  if(calmLook()) drawCalmSky(); else if(v3 && view3Scene()) scene3D(); else drawBG();
   if(mode==='campaign' && mod.boss && state==='playing'){ const g=ctx.createRadialGradient(W/2,H/2,H*.32,W/2,H/2,H*.78); g.addColorStop(0,'rgba(255,60,40,0)'); g.addColorStop(1,'rgba(255,60,40,.17)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H); }
   drawGhost();
   drawGoalLine();
@@ -3954,7 +4030,7 @@ function draw(){
     const k=1-speedCue.life; text(tr('SPEED UP'),W/2,H*.44-k*26,(30+Math.sin(k*3.1)*10)*u,'#ff9a5c',clamp(speedCue.life*2.2,0,1));
   }
   ctx.restore();
-  if(state==='playing' && combo>=3 && !reduceOn()){                             // the screen edges glow with the combo, pulsing in the theme's colour
+  if(state==='playing' && mode!=='calm' && combo>=3 && !reduceOn()){                             // the screen edges glow with the combo, pulsing in the theme's colour
     const hh=hue(TH(),stack.length), a=Math.min(.26,.03+combo*.012)*(.75+.25*Math.sin(t*7)), eg=ctx.createRadialGradient(W/2,H*.5,Math.min(W,H)*.35,W/2,H*.5,Math.max(W,H)*.75);
     eg.addColorStop(0,'rgba(0,0,0,0)'); eg.addColorStop(1,hsl(hh,95,60,a)); ctx.fillStyle=eg; ctx.fillRect(0,0,W,H);
   }
@@ -4060,7 +4136,7 @@ async function shareScore(){
 }
 
 /* ================= Menu / UI ================= */
-const SCREENS=['menu','over','themes','modes','awards','settings','stages','tutOffer','langs','boosts','chal','museum','power','udlg','coinsSheet','fsheet','hzsheet','evsheet','hatch','photoSheet','seasonSheet','boxSheet','splitIntro','splitSetup','triPop'];
+const SCREENS=['menu','over','themes','modes','awards','settings','stages','tutOffer','langs','boosts','chal','museum','power','udlg','coinsSheet','fsheet','hzsheet','evsheet','hatch','photoSheet','seasonSheet','boxSheet','splitIntro','splitSetup','triPop','calmSet','calmEnd'];
 function hideAll(){ for(const id of SCREENS) $(id).classList.add('hidden'); soon(syncBack); soon(syncReach); try{ hideEvToast(); }catch(e){} }
 function nextUnlock(){
   const lvl=levelOf(S.blocks); let best=null;
@@ -4404,17 +4480,199 @@ function claimDaily(){
   if(gift) S.shop.boosts[gift]=Math.min(999,(S.shop.boosts[gift]||0)+1);
   save(); sfx.coin(); toast(tr('+{n} {coin} · {s}-day streak!',{n:reward,coin:I('coin'),s:S.streak})+(gift?` · ${I(BOOSTS[gift].icon,'ic-cyan')} ${tr('+1 {name}',{name:tr(BOOSTS[gift].name)})}`:'')); renderMenu(); setCoins(); checkAch();
 }
+/* ================= CALM: a quiet way to play =================
+   A whole-app toggle (S.calm, free, no coins): serif type, a soft sky that follows the real time of day, slow blocks that gently
+   snap in, no score or game over, a tower that is saved between visits, an optional session timer, calm music and nature sounds.
+   Nothing here earns coins, XP, streaks or awards. */
+MODES.calm={name:'Calm',icon:'leaf',desc:'No score, no game over. Build a quiet tower.',lives:99,ramp:false,coins:false,soft:true,ghost:false,noBest:true,calm:true};
+MUSIC.drift={bpm:52,prog:[0,-3,-5,-7],pent:[0,2,4,7,9],pad:'sine',pluck:'sine',padV:.05,pluckV:.03,act:[.2,.4],ch:[0,7,12,16]};
+MUSIC.moonlit={bpm:46,prog:[0,-4,-2,-7],pent:[0,3,5,7,10],pad:'sine',pluck:'triangle',padV:.05,pluckV:.024,act:[.16,.32],ch:[0,7,10,15],echo:.5};
+const CALM_TRACKS=[['drift','Drift'],['moonlit','Moonlit'],['lofirain','Soft lofi rain']];
+const CALM_NATURE=[['off','Off'],['rain','Rain'],['ocean','Ocean'],['wind','Wind'],['night','Night']];
+const CALM_LINES={10:'Nice and steady',25:'Above the trees',50:'Among the clouds',75:'Touching the stars',100:'One hundred, so calm',150:'A quiet giant',200:'Higher than the birds',300:'Still going, softly',500:'A tower of patience'};
+const calmOn=()=>!SPLIT && !!S.calm;
+const calmLook=()=>!SPLIT && !!S.calm && (state==='menu' || mode==='calm');                 // the quiet look is on (the menu, and a Calm round)
+let calmSt={sec:0,s0:0,ending:false}, calmChoice='cont', calmNewArm=0;
+const calmTowerInfo=()=>{ const T=S.calmTower; return (T && T.b && T.b.length>=2) ? {n:T.b.length-1,min:Math.round((T.secs||0)/60)} : null; };
+function applyCalm(){ const on=calmOn(); document.documentElement.classList.toggle('calm',on); document.body.classList.toggle('calm',on); }
+function calmSetOn(on){
+  S.calm=!!on; save(); applyCalm(); if(typeof renderMenu==='function') renderMenu(); sfx.tap(); calmAudioSync();
+  toast(on?tr('Calm is on. Everything is slower and quieter.'):tr('Calm is off.'),2400);
+}
+/* ---- the sky: dawn, day, dusk and night, starting at your real time of day and moving on as the tower climbs ---- */
+const CALM_SKY=[[[107,123,181],[232,169,184],[251,217,176]],[[127,178,224],[169,211,238],[230,242,240]],[[75,74,140],[184,111,154],[242,164,124]],[[15,21,48],[35,42,92],[59,63,122]]];
+const CALM_TH={name:'Calm',bg:['#7fb2e0','#a9d3ee','#e6f2f0'],sun:'rgba(255,236,200,.5)',hill:['#7d9a8f','#5f7f78'],ground:'#4b6a64',stars:1,h0:150,hr:200,hs:.28,s:44,l:76,ls:4,style:'classic',glow:false,pixel:false};
+function hourToPhase(h){ const k=[5,9,17,20,29]; if(h<5) h+=24; for(let i=0;i<4;i++) if(h>=k[i] && h<k[i+1]) return i+(h-k[i])/(k[i+1]-k[i]); return 0; }
+const calmPhase=()=>{ const d=new Date(evNow()), c=(hourToPhase(d.getHours()+d.getMinutes()/60)+Math.max(0,cam/BH)/14)%4; return c; };
+let calmSky={c:0,night:0,rgb:null};
+function drawCalmSky(){
+  const c=calmPhase(), i=c|0, f=smooth(c-i), A=CALM_SKY[i], B=CALM_SKY[(i+1)%4];
+  const cs=[0,1,2].map(k=>A[k].map((v,j)=>Math.round(v+(B[k][j]-v)*f))), nw=i===2?f:i===3?1-f:0;
+  calmSky={c,night:nw,rgb:cs};
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,`rgb(${cs[0]})`); g.addColorStop(.55,`rgb(${cs[1]})`); g.addColorStop(1,`rgb(${cs[2]})`); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  if(nw>0){                                                                                // stars come out at night
+    for(const s of stars){ const yy=((s.y*H*1.3-cam*s.k*.12)%(H*1.3)+H*1.3)%(H*1.3); if(yy>H*.85) continue; ctx.globalAlpha=clamp(nw*(.45+.45*Math.sin(t*1.3+s.p)),0,1); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(s.x*W,yy,s.r*u,0,6.283); ctx.fill(); }
+    ctx.globalAlpha=1;
+  }
+  const ph=c<2?c/2:(c-2)/2, ox=W*(.14+.72*ph), oy=H*(.5-.36*Math.sin(Math.PI*ph))-cam*.02, moon=c>=2, R=(moon?26:34)*u;      // the sun by day, the moon by night
+  const og=ctx.createRadialGradient(ox,oy,R*.3,ox,oy,R*4.2); og.addColorStop(0,moon?'rgba(225,232,255,.42)':'rgba(255,238,200,.5)'); og.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=og; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=moon?'#eef1ff':'#fff4d6'; ctx.beginPath(); ctx.arc(ox,oy,R,0,6.283); ctx.fill();
+  if(moon){ ctx.fillStyle='rgba(120,130,190,.25)'; for(const [dx,dy,r] of [[-.3,-.2,.22],[.25,.15,.17],[-.05,.35,.12]]){ ctx.beginPath(); ctx.arc(ox+dx*R,oy+dy*R,r*R,0,6.283); ctx.fill(); } }
+  const ca=.2+.2*(1-nw);                                                                   // slow soft clouds
+  ctx.fillStyle=`rgba(255,255,255,${ca})`;
+  for(let k=0;k<6;k++){
+    const cx=(((k*.31+t*(.004+k*.0012))%1.5)-.25)*W, cy=((.1+.13*(k%4))*H+((cam*(.1+.03*k))%(H*.6)))%(H*.9), s=(46+k%3*22)*u;
+    for(const [dx,dy,r] of [[0,0,1],[.8,.1,.75],[-.8,.12,.7],[.2,-.3,.7]]){ ctx.beginPath(); ctx.ellipse(cx+dx*s,cy+dy*s,r*s,r*s*.52,0,0,6.283); ctx.fill(); }
+  }
+  for(let L=0;L<2;L++){                                                                    // two soft hills in the colour of the horizon
+    const yb=baseLine+(L?18:-14)*u+cam*(L?.55:.35); if(yb>H+80) continue;
+    const dk=L?.5:.64; ctx.fillStyle=`rgb(${cs[2].map(v=>Math.round(v*dk)).join(',')})`; ctx.beginPath(); ctx.moveTo(0,H+10);
+    for(let x=0;x<=W+20;x+=16) ctx.lineTo(x,yb-(Math.sin(x*.009+L*2)*22+Math.sin(x*.023+L)*9)*u);
+    ctx.lineTo(W,H+10); ctx.closePath(); ctx.fill();
+  }
+  const gy=Y(0); if(gy<H){ ctx.fillStyle=`rgb(${cs[2].map(v=>Math.round(v*.4)).join(',')})`; ctx.fillRect(0,gy,W,H-gy+4); ctx.fillStyle='rgba(255,255,255,.1)'; ctx.fillRect(0,gy,W,2*u); }
+  if(nw>.3 && !reduceOn()){                                                                // fireflies drift near the ground at night
+    ctx.fillStyle='#ffe9a8'; for(let k=0;k<9;k++){ const fx=(.08+((k*.113+t*.01*(1+k%3))%.84))*W+Math.sin(t*.8+k)*14*u, fy=Math.min(H-8*u,Math.max(gy,H*.55)+((k*37)%60)*u+Math.sin(t*.6+k*2)*10*u); ctx.globalAlpha=nw*(.35+.55*Math.abs(Math.sin(t*1.1+k*1.7))); ctx.beginPath(); ctx.arc(fx,fy,2.2*u,0,6.283); ctx.fill(); }
+    ctx.globalAlpha=1;
+  }
+}
+/* ---- nature sounds: rain, ocean, wind, a summer night. Soft noise through filters, slowly moving; nothing repeats audibly ---- */
+let nat=null, natBuf=null;
+function natNoise(a){
+  if(natBuf && natBuf.sampleRate===a.sampleRate) return natBuf;
+  const n=a.sampleRate*6, buf=a.createBuffer(1,n,a.sampleRate), d=buf.getChannelData(0); let b0=0,b1=0,b2=0;
+  for(let i=0;i<n;i++){ const w=Math.random()*2-1; b0=.99765*b0+w*.0990460; b1=.963*b1+w*.2965164; b2=.57*b2+w*1.0526913; d[i]=(b0+b1+b2+w*.1848)*.2; }   // pink-ish noise, six seconds
+  const x=a.sampleRate*.5; for(let i=0;i<x;i++){ const k=i/x; d[i]=d[i]*k+d[n-x+i]*(1-k); }                                    // a crossfade so the loop has no seam
+  return natBuf=buf;
+}
+function natureStop(){
+  if(!nat) return; const n=nat; nat=null;
+  try{ n.g.gain.cancelScheduledValues(0); n.g.gain.setTargetAtTime(0,n.a.currentTime,.35); }catch(e){}
+  clearInterval(n.iv); setTimeout(()=>{ try{ for(const s of n.src) s.stop(); n.g.disconnect(); }catch(e){} },1600);
+}
+function natureStart(kind){
+  const a=audio(); if(!a || a.state!=='running' || !master) return false;
+  const g=a.createGain(); g.gain.value=0; g.connect(master); const src=[];
+  const noise=()=>{ const s=a.createBufferSource(); s.buffer=natNoise(a); s.loop=true; s.start(0,Math.random()*3); src.push(s); return s; };
+  const filt=(type,f,q)=>{ const x=a.createBiquadFilter(); x.type=type; x.frequency.value=f; if(q) x.Q.value=q; return x; };
+  const lfo=(hz,depth,param)=>{ const o=a.createOscillator(), d=a.createGain(); o.frequency.value=hz; d.gain.value=depth; o.connect(d); d.connect(param); o.start(); src.push(o); };
+  let level=.2, iv=null;
+  const drop=()=>{ if(!nat || a.state!=='running') return; const t0=a.currentTime, o=a.createOscillator(), og=a.createGain(); o.type='sine'; o.frequency.setValueAtTime(1500+Math.random()*2600,t0); og.gain.setValueAtTime(0,t0); og.gain.linearRampToValueAtTime(.011,t0+.004); og.gain.exponentialRampToValueAtTime(.0001,t0+.06); o.connect(og); og.connect(master); o.start(t0); o.stop(t0+.08); };
+  const chirp=()=>{ if(!nat || a.state!=='running' || Math.random()<.35) return; const t0=a.currentTime, f=4100+Math.random()*500; for(let k=0;k<3;k++){ const o=a.createOscillator(), og=a.createGain(), s=t0+k*.085; o.type='sine'; o.frequency.value=f; og.gain.setValueAtTime(0,s); og.gain.linearRampToValueAtTime(.007,s+.012); og.gain.exponentialRampToValueAtTime(.0001,s+.06); o.connect(og); og.connect(master); o.start(s); o.stop(s+.08); } };
+  if(kind==='rain'){ const s=noise(), hp=filt('highpass',650), lp=filt('lowpass',9500); s.connect(hp); hp.connect(lp); lp.connect(g); level=.2; iv=setInterval(drop,160); }
+  else if(kind==='ocean'){ const s=noise(), lp=filt('lowpass',700,.4), w=a.createGain(); w.gain.value=.55; lfo(.085,.42,w.gain); s.connect(lp); lp.connect(w); w.connect(g);
+    const s2=noise(), bp=filt('bandpass',2400,.5), w2=a.createGain(); w2.gain.value=.05; lfo(.085,.05,w2.gain); s2.connect(bp); bp.connect(w2); w2.connect(g); level=.5; }
+  else if(kind==='wind'){ const s=noise(), bp=filt('bandpass',420,.9), w=a.createGain(); w.gain.value=.7; lfo(.055,220,bp.frequency); lfo(.07,.3,w.gain); s.connect(bp); bp.connect(w); w.connect(g); level=.5; }
+  else if(kind==='night'){ const s=noise(), bp=filt('bandpass',320,.8); lfo(.04,90,bp.frequency); s.connect(bp); bp.connect(g); level=.2; iv=setInterval(chirp,520); }
+  else return false;
+  g.gain.setTargetAtTime(level*(S.mute?0:1),a.currentTime,1.4);
+  nat={kind,g,a,src,iv}; return true;
+}
+function calmAudioSync(){
+  const want=(calmOn() && !S.mute && !document.hidden && (state==='menu' || mode==='calm') && S.calmCfg.nature!=='off') ? S.calmCfg.nature : '';
+  if(want===(nat?nat.kind:'')) return;
+  natureStop(); if(want) natureStart(want);                                               // (before the first tap the browser keeps audio asleep: the next sync, on a tap, starts it)
+}
+setInterval(()=>{ try{ calmAudioSync(); }catch(e){} },1500);
+document.addEventListener('visibilitychange',()=>{ try{ calmAudioSync(); }catch(e){} });
+for(const type of ['pointerup','touchend','keydown']) addEventListener(type,()=>{ try{ if(calmOn() && !nat) setTimeout(calmAudioSync,60); }catch(e){} },{capture:true,passive:true});
+/* ---- soft sounds: a wind chime for every landing instead of the game's beeps ---- */
+const CALM_NOTES=[0,2,4,7,9,12,14,16,19];
+const calmSfx={
+  perfect(c){ const f=261.63*Math.pow(2,CALM_NOTES[(Math.random()*5|0)+(Math.min(c,4)%4)]/12); tone(f,2,'sine',.15); tone(f*2,1.3,'sine',.045,0,.02); tone(f*1.5,1.7,'sine',.035,0,.07); },
+  land(){ tone(196,.55,'sine',.09,-30); },
+  tap(){ tone(587,.22,'sine',.055); }
+};
+if(!SPLIT) for(const k of Object.keys(calmSfx)){ const o=sfx[k]; sfx[k]=(...a)=>calmLook()?calmSfx[k](...a):o(...a); }
+/* ---- a Calm round ---- */
+function calmFmt(s){ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function calmSaveTower(){
+  S.calmTower={b:stack.slice(0,2000).map(b=>[+(b.x/W).toFixed(4),+(b.w/W).toFixed(4)]),secs:Math.round(calmSt.sec)}; save();
+}
+function calmBegin(cont){
+  if(!cont) S.calmTower=null;
+  const T=cont?S.calmTower:null;
+  calmSt={sec:T?(T.secs||0):0,s0:0,ending:false}; calmSt.s0=calmSt.sec;
+  startMode('calm');
+  if(T && T.b && T.b.length>=2){
+    stack=T.b.map((p,i)=>({x:p[0]*W,w:p[1]*W,y:i*BH,i,sq:0}));
+    cur=null; spawnCur(true); score=stack.length-1; setScore(score);
+  }
+  $('calmT').textContent=''; calmAudioSync();
+  if(!S.tips.calm){ S.tips.calm=1; save(); toast(tr('Tap whenever you like. There is no hurry, and you cannot lose.'),4200); }
+}
+function calmTick(dt){
+  if(state!=='playing' || paused || mode!=='calm') return;
+  calmSt.sec+=dt; const lim=(S.calmCfg.timer||0)*60;
+  let txt=''; if(lim){ const left=lim-(calmSt.sec-calmSt.s0); txt=tr('{t} left',{t:calmFmt(left)}); if(left<=0 && !calmSt.ending){ calmSt.ending=true; toast(tr('Time for a rest. Land this block, then take a breath.'),4200); } }
+  if(calmSt.txt!==txt){ calmSt.txt=txt; $('calmT').textContent=txt; }
+}
+function calmAfterDrop(){
+  const h=stack.length-1; score=h; setScore(score); calmSaveTower();
+  if(h>(S.calmBest||0)) S.calmBest=h;
+  const line=CALM_LINES[h]; if(line){ banner={text:tr(line),life:1}; sfx.up(); burst(W/2,cur?cur.y+BH*2:stack.length*BH,hue(TH(),h),24,260*u,500); }
+  if(calmSt.ending){ calmSt.ending=false; setTimeout(()=>{ if(state==='playing' && mode==='calm') endRun('time'); },900); }
+}
+function calmFinish(reason){
+  state='over'; $('tip').classList.add('hidden'); calmSaveTower();
+  const h=stack.length-1, mins=Math.max(1,Math.round((calmSt.sec-calmSt.s0)/60)), total=Math.round(calmSt.sec/60);
+  S.calmBest=Math.max(S.calmBest||0,h); save();
+  for(const id of ['hud','scoreWrap','pauseBtn','endCalm','endZen','speedB']) $(id).classList.add('hidden');
+  $('ceTitle').textContent=reason==='time'?tr('A good, quiet while'):tr('Rest well');
+  $('ceBig').textContent=h; $('ceUnit').textContent=h===1?tr('block tall'):tr('blocks tall');
+  $('ceSub').innerHTML=tr('{n} min this time',{n:mins})+(total>mins?' · '+tr('{n} min in all',{n:total}):'')+'<br>'+tr('Your tallest tower: {n}',{n:S.calmBest||h})+(mins>=25?'<br><i>'+tr('You have been building for a while. A stretch and a glass of water might feel nice.')+'</i>':'');
+  $('ceNew').textContent=tr('Start a new tower'); calmNewArm=0;
+  setTimeout(()=>{ if(state==='over' && mode==='calm'){ hideAll(); $('calmEnd').classList.remove('hidden'); } },900);
+}
+function openCalm(){ calmChoice=calmTowerInfo()?'cont':'new'; hideAll(); $('calmSet').classList.remove('hidden'); renderCalmSet(); }
+function renderCalmSet(){
+  const c=S.calmCfg, T=calmTowerInfo(), chip=(g,v,l,on)=>`<button class="cchip${on!==undefined?(on?' on':''):(String(c[g])===String(v)?' on':'')}" data-cm="${g}:${v}">${l}</button>`;
+  $('cmBody').innerHTML=
+    (T?`<div class="cmh">${tr('Your tower')}</div><div class="cmtower"><b>${T.n}</b><span>${tr('blocks tall')}${T.min>0?' · '+tr('{n} min',{n:T.min}):''}</span></div><div class="cmrow">${chip('start','cont',tr('Keep building'),calmChoice==='cont')}${chip('start','new',tr('Start a new one'),calmChoice==='new')}</div>${calmChoice==='new'?`<div class="sub">${tr('Your saved tower will be replaced.')}</div>`:''}`
+      :`<div class="sub">${tr('Your tower is saved after every block, so you can always come back to it.')}</div>`)+
+    `<div class="cmh">${tr('Session')}</div><div class="cmrow">${chip('timer',0,tr('No timer'))}${[5,10,15].map(n=>chip('timer',n,tr('{n} min',{n}))).join('')}</div>`+
+    `<div class="cmh">${tr('Music')}</div><div class="cmrow">${CALM_TRACKS.map(([id,n])=>chip('track',id,tr(n),S.music && c.track===id)).join('')}${chip('track','off',tr('Off'),!S.music)}</div>`+
+    `<div class="cmh">${tr('Nature sounds')}</div><div class="cmrow">${CALM_NATURE.map(([id,n])=>chip('nature',id,tr(n))).join('')}</div>`;
+}
+$('cmBody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-cm]'); if(!b) return; const [g,v]=b.dataset.cm.split(':'); sfx.tap();
+  if(g==='timer') S.calmCfg.timer=+v;
+  else if(g==='nature'){ S.calmCfg.nature=v; calmAudioSync(); }
+  else if(g==='track'){ if(v==='off') S.music=false; else { S.music=true; S.calmCfg.track=v; } }
+  else if(g==='start') calmChoice=v;
+  save(); renderCalmSet();
+});
+$('cmGo').onclick=()=>{ sfx.tap(); calmBegin(!!calmTowerInfo() && calmChoice==='cont'); };
+$('cmBack').onclick=()=>{ sfx.tap(); showMenu(); };
+$('endCalm').onclick=()=>{ if(state==='playing' && mode==='calm') endRun('rest'); };
+$('ceKeep').onclick=()=>{ sfx.tap(); calmBegin(true); };
+$('ceNew').onclick=()=>{ sfx.tap(); if(!calmNewArm){ calmNewArm=1; $('ceNew').textContent=tr('Tap again to start over'); setTimeout(()=>{ if(calmNewArm===1){ calmNewArm=0; $('ceNew').textContent=tr('Start a new tower'); } },3200); return; } calmBegin(false); };
+$('ceHome').onclick=()=>{ sfx.tap(); showMenu(); };
+$('calmCard').onclick=()=>calmSetOn(!S.calm);
+function calmMenu(){
+  const on=calmOn(), T=on?calmTowerInfo():null;
+  $('calmCard').classList.toggle('on',on); $('calmCard').setAttribute('aria-pressed',on?'true':'false');
+  $('calmCardT').textContent=on?tr('Calm mode is on'):tr('Calm mode'); $('calmCardS').textContent=on?tr('Tap to go back to the normal game'):tr('Slow, quiet and no pressure');
+  $('play').querySelector('span').textContent=on?tr('BEGIN'):tr('PLAY');
+  if(on) $('playSub').textContent=T?tr('Your tower: {n} blocks',{n:T.n}):tr('A quiet tower');
+  document.querySelector('#menu .tag').textContent=on?tr('Take your time. Build something quiet.'):tr('Time it right. Build it high.');
+  const lg=document.querySelectorAll('#menu .logo span'); if(lg[1]) lg[1].textContent=on?ucase(tr('Calm')):'RUSH';
+}
+{ const r0=renderMenu; renderMenu=function(){ r0(); calmMenu(); }; }
+applyCalm();
+
 function showMenu(){
   if(SPL){ while(spTimers.length) clearTimeout(spTimers.pop()); SPL=null; $('split').classList.add('hidden'); $('split').innerHTML=''; document.body.classList.remove('splitting'); }
   if(mode==='event' && state==='playing' && !evTri) evKeep(false);
   evCont=null; evTri=false; rollDay(); endPreview(true); clearCount();
   if(!S.shop.gift && S.played>=1){ S.shop.gift=true; for(const b of Object.keys(BOOSTS)) if(!BOOSTS[b].lift && !BOOSTS[b].camp) S.shop.boosts[b]=Math.min(999,(S.shop.boosts[b]||0)+1); save(); setTimeout(()=>toast(`${I('gem','ic-cyan')} ${tr('Welcome gift: one of each boost. Pick them with the bolt button.')}`,3400),500); }
   passPlay=0; friendRun=false; rush=null; state='menu'; setBase(); paused=false; tut.on=false; $('pause').classList.add('hidden'); demoStack(); hideAll(); $('menu').classList.remove('hidden'); held=[]; syncPower();
-  $('hud').classList.add('hidden'); $('scoreWrap').classList.add('hidden'); $('tip').classList.add('hidden'); $('endZen').classList.add('hidden'); $('pauseBtn').classList.add('hidden'); $('speedB').classList.add('hidden');
+  $('hud').classList.add('hidden'); $('scoreWrap').classList.add('hidden'); $('tip').classList.add('hidden'); $('endZen').classList.add('hidden'); $('endCalm').classList.add('hidden'); $('pauseBtn').classList.add('hidden'); $('speedB').classList.add('hidden');
   $('hand').classList.add('hidden'); $('coach').classList.add('hidden'); $('skipTut').classList.add('hidden');
   challenge=null;
   setCoins(); renderMenu(); setGhostD(); showUpdateIfIdle(); checkForUpdate(); stagger('#menu .sbody>*');
-  if(incoming){ const ch=incoming; incoming=null; openChallenge(ch); }
+  if(incoming){ const ch=incoming; incoming=null; if(S.calm){ S.calm=false; save(); applyCalm(); renderMenu(); } openChallenge(ch); }
   else if(unlockedNow){ unlockedNow=false; openUnlockDlg('done',unlockedKey); }
   setTimeout(()=>{ try{ if(!offered && $('udlg').classList.contains('hidden')) evWarnCheck(); }catch(e){} },900);
   setTimeout(()=>{ try{ splitIntroCheck(); }catch(e){} },1500);
@@ -5023,6 +5281,8 @@ function handleBack(){
   if(open('fsheet')){ closeFriend(); return; }
   if(open('hatch')){ if(hat.phase==='hold') closeHatch(); return; }
   if(SPL){ splitBack(); return; }
+  if(open('calmSet')){ $('cmBack').click(); return; }
+  if(open('calmEnd')){ $('ceHome').click(); return; }
   if(open('triPop')){ closeTriPop(); return; }
   if(open('splitSetup')){ closeSplitSetup(); return; }
   if(open('splitIntro')){ closeSplitIntro(); return; }
@@ -5076,7 +5336,7 @@ addEventListener('pagehide',pause);
 addEventListener('resize',resize);
 try{ new ResizeObserver(()=>resize()).observe($('stage')); }catch(e){}
 
-function quickPlay(){ sfx.tap(); if(!S.tutSeen){ showTutOffer(); return; } if(S.lastMode==='hazard'){ openHz(); return; } startMode(S.lastMode); }          // Hazard always asks for its difficulty first
+function quickPlay(){ sfx.tap(); if(calmOn()){ openCalm(); return; } if(!S.tutSeen){ showTutOffer(); return; } if(S.lastMode==='hazard'){ openHz(); return; } startMode(S.lastMode); }          // Hazard always asks for its difficulty first
 $('play').onclick=quickPlay;
 $('openModes').onclick=()=>{ sfx.tap(); showModes(); };
 $('tutGo').onclick=()=>{ sfx.tap(); startPractice(); };
@@ -5247,7 +5507,7 @@ function layoutInfo(){
 
 /* test hook: only with #debug in the URL */
 if(location.hash==='#debug' && ['','localhost','127.0.0.1'].includes(location.hostname)){
-  window.__sr={ triRefundAll, TRI_ON, triPopupCheck, evGoalOf, evEntryCost, evMul, triEnter, evTriCheck, get evMercy(){ return evMercy; }, get evTri(){ return evTri; }, fillTower(n){ const t0=stack[stack.length-1]; for(let k=0;k<n;k++){ stack.push({x:t0.x,w:t0.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); } cur=null; spawnCur(true); }, RUN_POW, get evResizes(){ return evResizes; }, get held(){ return held; }, get evEase(){ return evEase; }, get stackTopW(){ return stack[stack.length-1].w; }, evResumeSaved, evSaved, evContinueNow, get evCont(){ return evCont; }, SPLIT_T, get SPL(){ return SPL; }, startSplit, openSplitIntro, splitIntroCheck, splitQuit, splitPause, spCfg, GIFTS, giftSha, redeemGift, seasonInfo, seasonTier, seasonReward, seasonAddXp, claimTier, claimAllTiers, buyPremium, ensureSeason, openSeason, rollBox, boxPools, openBoxFlow, BOX_TIERS, SEASONS, RUSH_X, RUSH_TOTAL, rushPay, set lowFx(v){ lowFx=!!v; }, SCENES3, view3On, PHOTO_FRAMES, openPhoto, startRush, get rush(){ return rush; }, rushBossDown, get look(){ return TH(); }, get petMood(){ return petMood; }, DAILY, dailyRecord, forceScore(v){ score=v; setScore(score); }, endNow(){ endRun('fail'); }, buyMore, buyEasy, evWarnCheck, evMod, evMax, itemActOf:itemAct, EVENTS, hat, activeEvent, openEvent, enterEvent, claimChest, startEvent, openHatch, setNow(v){ fakeNow=v; }, hatchBurst, evState, fmtLeft, HZ_LEVELS, bestGet, meltTest(){ const t=stack[stack.length-1]; stack.push({x:t.x,w:t.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); meltTwo(); }, get relicTaken(){ return relicTaken; }, get waterLeft(){ return waterLeft; }, async renderMusic(id,sec,level){                      // test/preview: render a music style offline to samples (no sound is played)
+  window.__sr={ CALM_TRACKS, CALM_NATURE, CALM_LINES, calmSetOn, calmBegin, calmFinish, openCalm, get calmSt(){ return calmSt; }, get nat(){ return nat; }, natureStart, natureStop, calmAudioSync, calmTowerInfo, CALM_TH, hourToPhase, calmPhase, get calmSky(){ return calmSky; }, triRefundAll, TRI_ON, triPopupCheck, evGoalOf, evEntryCost, evMul, triEnter, evTriCheck, get evMercy(){ return evMercy; }, get evTri(){ return evTri; }, fillTower(n){ const t0=stack[stack.length-1]; for(let k=0;k<n;k++){ stack.push({x:t0.x,w:t0.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); } cur=null; spawnCur(true); }, RUN_POW, get evResizes(){ return evResizes; }, get held(){ return held; }, get evEase(){ return evEase; }, get stackTopW(){ return stack[stack.length-1].w; }, evResumeSaved, evSaved, evContinueNow, get evCont(){ return evCont; }, SPLIT_T, get SPL(){ return SPL; }, startSplit, openSplitIntro, splitIntroCheck, splitQuit, splitPause, spCfg, GIFTS, giftSha, redeemGift, seasonInfo, seasonTier, seasonReward, seasonAddXp, claimTier, claimAllTiers, buyPremium, ensureSeason, openSeason, rollBox, boxPools, openBoxFlow, BOX_TIERS, SEASONS, RUSH_X, RUSH_TOTAL, rushPay, set lowFx(v){ lowFx=!!v; }, SCENES3, view3On, PHOTO_FRAMES, openPhoto, startRush, get rush(){ return rush; }, rushBossDown, get look(){ return TH(); }, get petMood(){ return petMood; }, DAILY, dailyRecord, forceScore(v){ score=v; setScore(score); }, endNow(){ endRun('fail'); }, buyMore, buyEasy, evWarnCheck, evMod, evMax, itemActOf:itemAct, EVENTS, hat, activeEvent, openEvent, enterEvent, claimChest, startEvent, openHatch, setNow(v){ fakeNow=v; }, hatchBurst, evState, fmtLeft, HZ_LEVELS, bestGet, meltTest(){ const t=stack[stack.length-1]; stack.push({x:t.x,w:t.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); meltTwo(); }, get relicTaken(){ return relicTaken; }, get waterLeft(){ return waterLeft; }, async renderMusic(id,sec,level){                      // test/preview: render a music style offline to samples (no sound is played)
     const sr=22050, oldAc=ac, oldG=mus.gain, oldStep=mus.step, oldNext=mus.next, oldLvl=musLvl, oldEq=S.shop.equip.music;
     try{ ac=new OfflineAudioContext(2,sr*sec,sr); mus.gain=ac.createGain(); mus.gain.gain.value=.45; mus.gain.connect(ac.destination); noiseBuf=null; musLvl=level||0; S.shop.equip.music=id;
       const M=MUSIC[id], eighth=M.lofi?60/M.bpm/4:60/M.bpm/2; let t=.05, st=0; const key=0;

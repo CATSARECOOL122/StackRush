@@ -988,3 +988,57 @@
 988|MENANGKAN KESEMPATAN MELIPATGANDAKAN KOINMU TIGA KALI
 989|Kotak Misteri didapat, tidak pernah dibeli: dari Pass Musim dan acara khusus.
 990|{n} koinmu dari tantangan Tiga Kali Lipat atau Nol sudah dikembalikan.
+991|{n} mnt
+992|total {n} mnt
+993|{n} mnt kali ini
+994|sisa {t}
+995|Waktu yang tenang dan menyenangkan
+996|Menara yang tenang
+997|MULAI
+998|blok tinggi
+999|blok tinggi
+1000|Tenang
+1001|TENANG
+1002|Mode Tenang mati.
+1003|Mode Tenang aktif. Semuanya lebih lambat dan lebih sunyi.
+1004|Mode Tenang
+1005|Mode Tenang aktif
+1006|Cukup untuk hari ini
+1007|Lanjut membangun
+1008|LANJUT
+1009|Suara alam
+1010|Tanpa skor dan tanpa game over. Hanya menara tenang, sesuai kecepatanmu.
+1011|Tanpa skor, tanpa game over. Bangun menara yang tenang.
+1012|Tanpa timer
+1013|Istirahat
+1014|Istirahat yang nyenyak
+1015|Sesi
+1016|Pelan, tenang, dan tanpa tekanan
+1017|Mulai yang baru
+1018|Mulai menara baru
+1019|Santai saja. Bangun sesuatu yang tenang.
+1020|Ketuk lagi untuk mulai dari awal
+1021|Ketuk untuk kembali ke permainan biasa
+1022|Ketuk kapan saja. Tidak perlu terburu-buru dan kamu tidak bisa kalah.
+1023|Waktunya istirahat. Letakkan blok ini, lalu tarik napas.
+1024|Kamu sudah membangun cukup lama. Peregangan dan segelas air pasti terasa enak.
+1025|Menara tersimpanmu akan diganti.
+1026|Menara tertinggimu: {n}
+1027|Menaramu
+1028|Menaramu disimpan setiap blok, jadi kamu selalu bisa kembali.
+1029|Menaramu: {n} blok
+1030|Raksasa yang tenang
+1031|Menara kesabaran
+1032|Di atas pepohonan
+1033|Di antara awan
+1034|Hanyut
+1035|Lebih tinggi dari burung
+1036|Cahaya bulan
+1037|Tenang dan stabil
+1038|Malam
+1039|Seratus, begitu tenang
+1040|Hujan
+1041|Lofi lembut dengan hujan
+1042|Masih naik, pelan-pelan
+1043|Menyentuh bintang
+1044|Angin

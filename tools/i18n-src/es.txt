@@ -988,3 +988,57 @@
 988|GANA LA OPORTUNIDAD DE TRIPLICAR TUS MONEDAS
 989|Las Cajas misteriosas se ganan, nunca se compran: con el Pase de temporada y los eventos especiales.
 990|Se te devolvieron {n} monedas del desafío Triple o nada.
+991|{n} min
+992|{n} min en total
+993|{n} min esta vez
+994|quedan {t}
+995|Un buen rato de calma
+996|Una torre tranquila
+997|EMPEZAR
+998|bloque de altura
+999|bloques de altura
+1000|Calma
+1001|CALMA
+1002|Calma desactivada.
+1003|Calma activada. Todo es más lento y más tranquilo.
+1004|Modo Calma
+1005|Modo Calma activado
+1006|Por hoy basta
+1007|Seguir construyendo
+1008|SEGUIR CONSTRUYENDO
+1009|Sonidos de la naturaleza
+1010|Sin puntos y sin fin de partida. Solo una torre tranquila, a tu ritmo.
+1011|Sin puntos ni fin de partida. Construye una torre tranquila.
+1012|Sin temporizador
+1013|Descansar
+1014|Descansa bien
+1015|Sesión
+1016|Lento, tranquilo y sin presión
+1017|Empezar una nueva
+1018|Empezar una torre nueva
+1019|Tómate tu tiempo. Construye algo tranquilo.
+1020|Toca otra vez para empezar de cero
+1021|Toca para volver al juego normal
+1022|Toca cuando quieras. No hay prisa y no puedes perder.
+1023|Hora de descansar. Coloca este bloque y respira hondo.
+1024|Llevas un rato construyendo. Estirarte y tomar un vaso de agua te sentará bien.
+1025|Tu torre guardada será reemplazada.
+1026|Tu torre más alta: {n}
+1027|Tu torre
+1028|Tu torre se guarda después de cada bloque, así que siempre puedes volver a ella.
+1029|Tu torre: {n} bloques
+1030|Un gigante tranquilo
+1031|Una torre de paciencia
+1032|Sobre los árboles
+1033|Entre las nubes
+1034|Deriva
+1035|Más alto que los pájaros
+1036|Luz de luna
+1037|Tranquilo y constante
+1038|Noche
+1039|Cien, tan tranquilos
+1040|Lluvia
+1041|Lofi suave con lluvia
+1042|Sigue subiendo, suavemente
+1043|Tocando las estrellas
+1044|Viento
