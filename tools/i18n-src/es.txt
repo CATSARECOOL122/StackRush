@@ -1052,3 +1052,6 @@
 1052|Te faltan {n} monedas.
 1053|Ya tienes todo lo que sale en los sobres. ¡Increíble!
 1054|¡Tuyo!
+1055|Ágil
+1056|Lento
+1057|Velocidad

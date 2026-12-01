@@ -1052,3 +1052,6 @@
 1052|Il te manque {n} pièces.
 1053|Tu as déjà tout ce qu'il y a dans les packs. Incroyable !
 1054|À toi !
+1055|Vif
+1056|Lent
+1057|Vitesse

@@ -43,7 +43,7 @@ const {serve}=require('./serve');
     for(const s of sr.SEASONS) out.add(s.name);                                                                        // season names
     for(const b of Object.values(sr.RUN_POW)){ out.add(b.name); out.add(b.desc); }                                  // run-only power-ups
     for(const t of sr.BOX_TIERS) out.add(t[2]);
-    for(const t of sr.CALM_TRACKS) out.add(t[1]); for(const t of sr.CALM_NATURE) out.add(t[1]); for(const k of Object.keys(sr.CALM_LINES)) out.add(sr.CALM_LINES[k]);      // Calm: music, nature sounds, milestone lines                                                                      // box rarities
+    for(const t of sr.CALM_TRACKS) out.add(t[1]); for(const t of sr.CALM_SPEED_NAMES) out.add(t[1]); for(const t of sr.CALM_NATURE) out.add(t[1]); for(const k of Object.keys(sr.CALM_LINES)) out.add(sr.CALM_LINES[k]);      // Calm: music, nature sounds, milestone lines                                                                      // box rarities
     for(const l of Object.values(sr.HZ_LEVELS)){ out.add(l.name); out.add(l.desc); }                              // Hazard difficulty levels
     for(const m of sr.WEEKLY) out.add(m.text);                                      // weekly mission texts
     return [...out];

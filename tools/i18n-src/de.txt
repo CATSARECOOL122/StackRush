@@ -1052,3 +1052,6 @@
 1052|Dir fehlen {n} Münzen.
 1053|Du hast schon alles aus den Paketen. Wahnsinn!
 1054|Deins!
+1055|Flott
+1056|Langsam
+1057|Tempo

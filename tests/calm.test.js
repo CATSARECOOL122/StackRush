@@ -36,7 +36,9 @@ module.exports=[
   const stats=await p.evaluate(()=>{ const s=__sr; return JSON.stringify([s.S.coins,s.S.played,s.S.blocks,s.S.perfects,s.S.daily.perfects,s.S.bestCombo,s.S.maxHeight,Object.keys(s.S.ach).length,s.S.top.length]); });
   await p.click('#play'); await p.waitForTimeout(300); await p.click('#cmGo'); await p.waitForTimeout(600);
   assert.equal(await p.evaluate(()=>[__sr.state,__sr.mode].join()),'playing,calm');
-  const sp=await p.evaluate(()=>__sr.speed()); assert.ok(sp<base*.6,`blocks are slow (${sp.toFixed(0)} vs ${base.toFixed(0)})`);
+  const sp=await p.evaluate(()=>__sr.speed()); assert.ok(sp<base*.7,`blocks are slower than the normal game (${sp.toFixed(0)} vs ${base.toFixed(0)})`);
+  const vs={}; for(const k of ['slow','brisk','medium']){ await p.evaluate(k=>{ __sr.S.calmCfg.speed=k; },k); vs[k]=await p.evaluate(()=>__sr.speed()); }
+  assert.ok(Math.abs(vs.slow/vs.medium-.7)<.01 && Math.abs(vs.brisk/vs.medium-.8/.6)<.01 && vs.brisk<base,'Slow < Medium < Brisk, all slower than the normal game '+JSON.stringify(vs));
   for(const id of ['#score']) assert.equal(await p.isVisible(id),true);
   for(const id of ['#coins','#combo','#aux','#speedB','#powerBtn']) assert.equal(await p.isVisible(id),false,id+' hidden');
   assert.equal(await p.isVisible('#endCalm'),true,'a Rest button');

@@ -1052,3 +1052,6 @@
 1052|Faltam {n} moedas.
 1053|Você já tem tudo o que vem nos pacotes. Incrível!
 1054|Seu!
+1055|Ágil
+1056|Lento
+1057|Velocidade

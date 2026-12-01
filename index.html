@@ -1697,7 +1697,7 @@ const ACH = [
 
 /* ================= Save data ================= */
 const DEF = {best:0,bests:{},ghosts:{},ach:{},camp:{},worldDone:{},twist:{day:'',done:false,best:0},twistDone:0,
-             coins:0,blocks:0,perfects:0,played:0,relics:0,untouch:0,ev:null,eggs:[],evSeen:'',top:[],rushBest:0,rushTime:0,rushCp:0,evSave:null,splitIntro:0,splitCfg:null,gifts:[],season:null,pack:null,calm:false,calmCfg:{timer:0,nature:'off',track:'drift'},calmTower:null,calmBest:0,boxes:0,boxPity:0,boxN:0,evWarn:[],dm:{day:0,p:[0,0,0],paid:[0,0,0],all:0},hzLevel:'medium',hzBests:{beginner:0,advanced:0,ultra:0},friendWins:0,friendBig:0,lastChal:null,duels:[],duelPaid:[],revives:0,dodged:0,shields:0,bestCombo:0,maxHeight:0,
+             coins:0,blocks:0,perfects:0,played:0,relics:0,untouch:0,ev:null,eggs:[],evSeen:'',top:[],rushBest:0,rushTime:0,rushCp:0,evSave:null,splitIntro:0,splitCfg:null,gifts:[],season:null,pack:null,calm:false,calmCfg:{timer:0,nature:'off',track:'drift',speed:'medium'},calmTower:null,calmBest:0,boxes:0,boxPity:0,boxN:0,evWarn:[],dm:{day:0,p:[0,0,0],paid:[0,0,0],all:0},hzLevel:'medium',hzBests:{beginner:0,advanced:0,ultra:0},friendWins:0,friendBig:0,lastChal:null,duels:[],duelPaid:[],revives:0,dodged:0,shields:0,bestCombo:0,maxHeight:0,
              owned:['sunset'],theme:'sunset',mute:false,music:true,haptics:true,reduce:false,reduceSet:false,assist:'auto',
              tutSeen:false,cb:false,bigText:false,oneHand:false,lastMode:'classic',lang:'auto',tips:{},ghostOutline:true,silentSound:true,fsHint:0,boostAuto:false,hintPow:0,
              shop:{owned:[],equip:Object.assign({},SHOP_DEFAULT),boosts:{shield:0,slow:0,regrow:0,time:0,up10:0,up20:0,up100:0,titan:0,magnet:0,freeze:0,windp:0,water:0},pick:[],gift:false,tokens:[]},boostBests:{},
@@ -1730,7 +1730,7 @@ function cleanSave(raw){
   if(raw.pack && typeof raw.pack==='object' && dateOk(raw.pack.day) && Array.isArray(raw.pack.ids)){ const ids=raw.pack.ids.filter(k=>typeof k==='string' && /^[a-z0-9]+:[a-z0-9]+$/i.test(k)).slice(0,3); out.pack={day:raw.pack.day,ids,seen:!!raw.pack.seen,took:ids.includes(raw.pack.took)?raw.pack.took:null}; }
   if(own(raw,'calm')) out.calm=!!raw.calm;
   if(own(raw,'calmBest')) out.calmBest=num(raw.calmBest,1e6);
-  if(raw.calmCfg && typeof raw.calmCfg==='object'){ const c=raw.calmCfg; if([0,5,10,15].includes(c.timer)) out.calmCfg.timer=c.timer; if(['off','rain','ocean','wind','night'].includes(c.nature)) out.calmCfg.nature=c.nature; if(['drift','moonlit','lofirain'].includes(c.track)) out.calmCfg.track=c.track; }
+  if(raw.calmCfg && typeof raw.calmCfg==='object'){ const c=raw.calmCfg; if([0,5,10,15].includes(c.timer)) out.calmCfg.timer=c.timer; if(['off','rain','ocean','wind','night'].includes(c.nature)) out.calmCfg.nature=c.nature; if(['drift','moonlit','lofirain'].includes(c.track)) out.calmCfg.track=c.track; if(['slow','medium','brisk'].includes(c.speed)) out.calmCfg.speed=c.speed; }
   if(raw.calmTower && Array.isArray(raw.calmTower.b)){ const b=raw.calmTower.b.slice(0,2000).filter(q=>Array.isArray(q) && q.length===2 && q[0]>=0 && q[0]<=1 && q[1]>0 && q[1]<=1).map(q=>[+q[0],+q[1]]); if(b.length>=2) out.calmTower={b,secs:num(raw.calmTower.secs,1e7)}; }
   if(own(raw,'rushBest')) out.rushBest=num(raw.rushBest,37); if(own(raw,'rushCp')) out.rushCp=num(raw.rushCp,30); if(own(raw,'rushTime')) out.rushTime=num(raw.rushTime,1e7);
   if(Array.isArray(raw.evWarn)) out.evWarn=raw.evWarn.filter(v=>typeof v==='string'&&/^[a-z0-9]{3,20}:(10|5|3|last)$/.test(v)).slice(-40);
@@ -2392,7 +2392,7 @@ function rampOf(n){
 }
 function speed(){
   if(state==='menu') return W*CFG.baseSpeed*.55;
-  if(mode==='calm') return W*CFG.baseSpeed*.42;
+  if(mode==='calm') return W*CFG.baseSpeed*(CALM_SPEEDS[S.calmCfg.speed]||CALM_SPEEDS.medium);
   const M=MODES[mode];
   let m = M.ramp===false ? 1 : rampOf(placedN());
   if(mode==='timed') m*=1.12;
@@ -4608,6 +4608,7 @@ function claimDaily(){
 MODES.calm={name:'Calm',icon:'leaf',desc:'No score, no game over. Build a quiet tower.',lives:99,ramp:false,coins:false,soft:true,ghost:false,noBest:true,calm:true};
 MUSIC.drift={bpm:52,prog:[0,-3,-5,-7],pent:[0,2,4,7,9],pad:'sine',pluck:'sine',padV:.05,pluckV:.03,act:[.2,.4],ch:[0,7,12,16]};
 MUSIC.moonlit={bpm:46,prog:[0,-4,-2,-7],pent:[0,3,5,7,10],pad:'sine',pluck:'triangle',padV:.05,pluckV:.024,act:[.16,.32],ch:[0,7,10,15],echo:.5};
+const CALM_SPEEDS={slow:.42,medium:.6,brisk:.8}, CALM_SPEED_NAMES=[['slow','Slow'],['medium','Medium'],['brisk','Brisk']];
 const CALM_TRACKS=[['drift','Drift'],['moonlit','Moonlit'],['lofirain','Soft lofi rain']];
 const CALM_NATURE=[['off','Off'],['rain','Rain'],['ocean','Ocean'],['wind','Wind'],['night','Night']];
 const CALM_LINES={10:'Nice and steady',25:'Above the trees',50:'Among the clouds',75:'Touching the stars',100:'One hundred, so calm',150:'A quiet giant',200:'Higher than the birds',300:'Still going, softly',500:'A tower of patience'};
@@ -4624,7 +4625,7 @@ function calmSetOn(on){
 const CALM_SKY=[[[107,123,181],[232,169,184],[251,217,176]],[[127,178,224],[169,211,238],[230,242,240]],[[75,74,140],[184,111,154],[242,164,124]],[[15,21,48],[35,42,92],[59,63,122]]];
 const CALM_TH={name:'Calm',bg:['#7fb2e0','#a9d3ee','#e6f2f0'],sun:'rgba(255,236,200,.5)',hill:['#7d9a8f','#5f7f78'],ground:'#4b6a64',stars:1,h0:150,hr:200,hs:.28,s:44,l:76,ls:4,style:'classic',glow:false,pixel:false};
 function hourToPhase(h){ const k=[5,9,17,20,29]; if(h<5) h+=24; for(let i=0;i<4;i++) if(h>=k[i] && h<k[i+1]) return i+(h-k[i])/(k[i+1]-k[i]); return 0; }
-const calmPhase=()=>{ const d=new Date(evNow()), c=(hourToPhase(d.getHours()+d.getMinutes()/60)+Math.max(0,cam/BH)/14)%4; return c; };
+const calmPhase=()=>{ const d=new Date(evNow()), c=(hourToPhase(d.getHours()+d.getMinutes()/60)+Math.max(0,cam/BH)/40)%4; return c; };
 let calmSky={c:0,night:0,rgb:null};
 function drawCalmSky(){
   const c=calmPhase(), i=c|0, f=smooth(c-i), A=CALM_SKY[i], B=CALM_SKY[(i+1)%4];
@@ -4636,15 +4637,24 @@ function drawCalmSky(){
     for(const s of stars){ const yy=((s.y*H*1.3-cam*s.k*.12)%(H*1.3)+H*1.3)%(H*1.3); if(yy>H*.85) continue; ctx.globalAlpha=clamp(nw*(.45+.45*Math.sin(t*1.3+s.p)),0,1); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(s.x*W,yy,s.r*u,0,6.283); ctx.fill(); }
     ctx.globalAlpha=1;
   }
-  const ph=c<2?c/2:(c-2)/2, ox=W*(.14+.72*ph), oy=H*(.5-.36*Math.sin(Math.PI*ph))-cam*.02, moon=c>=2, R=(moon?26:34)*u;      // the sun by day, the moon by night
-  const og=ctx.createRadialGradient(ox,oy,R*.3,ox,oy,R*4.2); og.addColorStop(0,moon?'rgba(225,232,255,.42)':'rgba(255,238,200,.5)'); og.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=og; ctx.fillRect(0,0,W,H);
-  ctx.fillStyle=moon?'#eef1ff':'#fff4d6'; ctx.beginPath(); ctx.arc(ox,oy,R,0,6.283); ctx.fill();
-  if(moon){ ctx.fillStyle='rgba(120,130,190,.25)'; for(const [dx,dy,r] of [[-.3,-.2,.22],[.25,.15,.17],[-.05,.35,.12]]){ ctx.beginPath(); ctx.arc(ox+dx*R,oy+dy*R,r*R,0,6.283); ctx.fill(); } }
-  const ca=.2+.2*(1-nw);                                                                   // slow soft clouds
-  ctx.fillStyle=`rgba(255,255,255,${ca})`;
+  /* the sun and the moon are two bodies that each rise on the left, arc over and set behind the hills on the right (they never jump across the screen) */
+  const body=(p,moon)=>{                                                                   // p: 0 = rising, 1 = setting; a little beyond either end is below the horizon
+    if(p<-.12 || p>1.12) return;
+    const ox=W*(.06+.88*p), oy=baseLine-cam*.02+H*.08-Math.sin(Math.PI*clamp(p,0,1))*H*.62+(p<0?-p:p>1?p-1:0)*H*.9, R=(moon?26:34)*u, a=clamp(Math.min(p+.12,1.12-p)/.18,0,1);
+    ctx.save(); ctx.globalAlpha=a;
+    const og=ctx.createRadialGradient(ox,oy,R*.3,ox,oy,R*4.2); og.addColorStop(0,moon?'rgba(225,232,255,.42)':'rgba(255,238,200,.5)'); og.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=og; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=moon?'#eef1ff':'#fff4d6'; ctx.beginPath(); ctx.arc(ox,oy,R,0,6.283); ctx.fill();
+    if(moon){ ctx.fillStyle='rgba(120,130,190,.25)'; for(const [dx,dy,r] of [[-.3,-.2,.22],[.25,.15,.17],[-.05,.35,.12]]){ ctx.beginPath(); ctx.arc(ox+dx*R,oy+dy*R,r*R,0,6.283); ctx.fill(); } }
+    ctx.restore();
+  };
+  body(c/2.2,false);                                                                       // the sun: up from dawn (0) until just after dusk (2.2)
+  body((((c-2)%4)+4)%4/2.2,true);                                                          // the moon: up from dusk (2) until just after dawn
+  /* slow soft clouds: each one is a single shape (no darker overlaps), drifting sideways and with the camera, wrapping only while off screen */
+  const ca=.26+.22*(1-nw);
+  ctx.fillStyle=`rgba(255,255,255,${ca.toFixed(3)})`;
   for(let k=0;k<6;k++){
-    const cx=(((k*.31+t*(.004+k*.0012))%1.5)-.25)*W, cy=((.1+.13*(k%4))*H+((cam*(.1+.03*k))%(H*.6)))%(H*.9), s=(46+k%3*22)*u;
-    for(const [dx,dy,r] of [[0,0,1],[.8,.1,.75],[-.8,.12,.7],[.2,-.3,.7]]){ ctx.beginPath(); ctx.ellipse(cx+dx*s,cy+dy*s,r*s,r*s*.52,0,0,6.283); ctx.fill(); }
+    const span=H*1.6, cx=(((k*.31+t*(.004+k*.0012))%1.5)-.25)*W, cy=((((.08+.14*(k%4))*H+cam*(.12+.03*k))%span)+span)%span-H*.3, s=(46+k%3*22)*u;
+    ctx.beginPath(); for(const [dx,dy,r] of [[0,0,1],[.8,.1,.75],[-.8,.12,.7],[.2,-.3,.7]]){ ctx.moveTo(cx+dx*s+r*s,cy+dy*s); ctx.ellipse(cx+dx*s,cy+dy*s,r*s,r*s*.52,0,0,6.283); } ctx.fill('nonzero');
   }
   for(let L=0;L<2;L++){                                                                    // two soft hills in the colour of the horizon
     const yb=baseLine+(L?18:-14)*u+cam*(L?.55:.35); if(yb>H+80) continue;
@@ -4752,6 +4762,7 @@ function renderCalmSet(){
   $('cmBody').innerHTML=
     (T?`<div class="cmh">${tr('Your tower')}</div><div class="cmtower"><b>${T.n}</b><span>${tr('blocks tall')}${T.min>0?' · '+tr('{n} min',{n:T.min}):''}</span></div><div class="cmrow">${chip('start','cont',tr('Keep building'),calmChoice==='cont')}${chip('start','new',tr('Start a new one'),calmChoice==='new')}</div>${calmChoice==='new'?`<div class="sub">${tr('Your saved tower will be replaced.')}</div>`:''}`
       :`<div class="sub">${tr('Your tower is saved after every block, so you can always come back to it.')}</div>`)+
+    `<div class="cmh">${tr('Speed')}</div><div class="cmrow">${CALM_SPEED_NAMES.map(([id,n])=>chip('speed',id,tr(n),(c.speed||'medium')===id)).join('')}</div>`+
     `<div class="cmh">${tr('Session')}</div><div class="cmrow">${chip('timer',0,tr('No timer'))}${[5,10,15].map(n=>chip('timer',n,tr('{n} min',{n}))).join('')}</div>`+
     `<div class="cmh">${tr('Music')}</div><div class="cmrow">${CALM_TRACKS.map(([id,n])=>chip('track',id,tr(n),S.music && c.track===id)).join('')}${chip('track','off',tr('Off'),!S.music)}</div>`+
     `<div class="cmh">${tr('Nature sounds')}</div><div class="cmrow">${CALM_NATURE.map(([id,n])=>chip('nature',id,tr(n))).join('')}</div>`;
@@ -4759,6 +4770,7 @@ function renderCalmSet(){
 $('cmBody').addEventListener('click',e=>{
   const b=e.target.closest('[data-cm]'); if(!b) return; const [g,v]=b.dataset.cm.split(':'); sfx.tap();
   if(g==='timer') S.calmCfg.timer=+v;
+  else if(g==='speed' && CALM_SPEEDS[v]) S.calmCfg.speed=v;
   else if(g==='nature'){ S.calmCfg.nature=v; calmAudioSync(); }
   else if(g==='track'){ if(v==='off') S.music=false; else { S.music=true; S.calmCfg.track=v; } }
   else if(g==='start') calmChoice=v;
@@ -5630,7 +5642,7 @@ function layoutInfo(){
 
 /* test hook: only with #debug in the URL */
 if(location.hash==='#debug' && ['','localhost','127.0.0.1'].includes(location.hostname)){
-  window.__sr={ packToday, packPool, packFlip, packTake, packPrice, PACK_OFF, CALM_TRACKS, CALM_NATURE, CALM_LINES, calmSetOn, calmBegin, calmFinish, openCalm, get calmSt(){ return calmSt; }, get nat(){ return nat; }, natureStart, natureStop, calmAudioSync, calmTowerInfo, CALM_TH, hourToPhase, calmPhase, get calmSky(){ return calmSky; }, triRefundAll, TRI_ON, triPopupCheck, evGoalOf, evEntryCost, evMul, triEnter, evTriCheck, get evMercy(){ return evMercy; }, get evTri(){ return evTri; }, fillTower(n){ const t0=stack[stack.length-1]; for(let k=0;k<n;k++){ stack.push({x:t0.x,w:t0.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); } cur=null; spawnCur(true); }, RUN_POW, get evResizes(){ return evResizes; }, get held(){ return held; }, get evEase(){ return evEase; }, get stackTopW(){ return stack[stack.length-1].w; }, evResumeSaved, evSaved, evContinueNow, get evCont(){ return evCont; }, SPLIT_T, get SPL(){ return SPL; }, startSplit, openSplitIntro, splitIntroCheck, splitQuit, splitPause, spCfg, GIFTS, giftSha, redeemGift, seasonInfo, seasonTier, seasonReward, seasonAddXp, claimTier, claimAllTiers, buyPremium, ensureSeason, openSeason, rollBox, boxPools, openBoxFlow, BOX_TIERS, SEASONS, RUSH_X, RUSH_TOTAL, rushPay, set lowFx(v){ lowFx=!!v; }, SCENES3, view3On, PHOTO_FRAMES, openPhoto, startRush, get rush(){ return rush; }, rushBossDown, get look(){ return TH(); }, get petMood(){ return petMood; }, DAILY, dailyRecord, forceScore(v){ score=v; setScore(score); }, endNow(){ endRun('fail'); }, buyMore, buyEasy, evWarnCheck, evMod, evMax, itemActOf:itemAct, EVENTS, hat, activeEvent, openEvent, enterEvent, claimChest, startEvent, openHatch, setNow(v){ fakeNow=v; }, hatchBurst, evState, fmtLeft, HZ_LEVELS, bestGet, meltTest(){ const t=stack[stack.length-1]; stack.push({x:t.x,w:t.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); meltTwo(); }, get relicTaken(){ return relicTaken; }, get waterLeft(){ return waterLeft; }, async renderMusic(id,sec,level){                      // test/preview: render a music style offline to samples (no sound is played)
+  window.__sr={ CALM_SPEEDS, CALM_SPEED_NAMES, packToday, packPool, packFlip, packTake, packPrice, PACK_OFF, CALM_TRACKS, CALM_NATURE, CALM_LINES, calmSetOn, calmBegin, calmFinish, openCalm, get calmSt(){ return calmSt; }, get nat(){ return nat; }, natureStart, natureStop, calmAudioSync, calmTowerInfo, CALM_TH, hourToPhase, calmPhase, get calmSky(){ return calmSky; }, triRefundAll, TRI_ON, triPopupCheck, evGoalOf, evEntryCost, evMul, triEnter, evTriCheck, get evMercy(){ return evMercy; }, get evTri(){ return evTri; }, fillTower(n){ const t0=stack[stack.length-1]; for(let k=0;k<n;k++){ stack.push({x:t0.x,w:t0.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); } cur=null; spawnCur(true); }, RUN_POW, get evResizes(){ return evResizes; }, get held(){ return held; }, get evEase(){ return evEase; }, get stackTopW(){ return stack[stack.length-1].w; }, evResumeSaved, evSaved, evContinueNow, get evCont(){ return evCont; }, SPLIT_T, get SPL(){ return SPL; }, startSplit, openSplitIntro, splitIntroCheck, splitQuit, splitPause, spCfg, GIFTS, giftSha, redeemGift, seasonInfo, seasonTier, seasonReward, seasonAddXp, claimTier, claimAllTiers, buyPremium, ensureSeason, openSeason, rollBox, boxPools, openBoxFlow, BOX_TIERS, SEASONS, RUSH_X, RUSH_TOTAL, rushPay, set lowFx(v){ lowFx=!!v; }, SCENES3, view3On, PHOTO_FRAMES, openPhoto, startRush, get rush(){ return rush; }, rushBossDown, get look(){ return TH(); }, get petMood(){ return petMood; }, DAILY, dailyRecord, forceScore(v){ score=v; setScore(score); }, endNow(){ endRun('fail'); }, buyMore, buyEasy, evWarnCheck, evMod, evMax, itemActOf:itemAct, EVENTS, hat, activeEvent, openEvent, enterEvent, claimChest, startEvent, openHatch, setNow(v){ fakeNow=v; }, hatchBurst, evState, fmtLeft, HZ_LEVELS, bestGet, meltTest(){ const t=stack[stack.length-1]; stack.push({x:t.x,w:t.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); meltTwo(); }, get relicTaken(){ return relicTaken; }, get waterLeft(){ return waterLeft; }, async renderMusic(id,sec,level){                      // test/preview: render a music style offline to samples (no sound is played)
     const sr=22050, oldAc=ac, oldG=mus.gain, oldStep=mus.step, oldNext=mus.next, oldLvl=musLvl, oldEq=S.shop.equip.music;
     try{ ac=new OfflineAudioContext(2,sr*sec,sr); mus.gain=ac.createGain(); mus.gain.gain.value=.45; mus.gain.connect(ac.destination); noiseBuf=null; musLvl=level||0; S.shop.equip.music=id;
       const M=MUSIC[id], eighth=M.lofi?60/M.bpm/4:60/M.bpm/2; let t=.05, st=0; const key=0;

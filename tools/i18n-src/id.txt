@@ -1052,3 +1052,6 @@
 1052|Kurang {n} koin.
 1053|Kamu sudah punya semua isi paket. Luar biasa!
 1054|Milikmu!
+1055|Cepat
+1056|Pelan
+1057|Kecepatan

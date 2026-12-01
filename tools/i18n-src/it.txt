@@ -1052,3 +1052,6 @@
 1052|Ti mancano {n} monete.
 1053|Hai già tutto quello che c'è nei pacchetti. Incredibile!
 1054|Tuo!
+1055|Vivace
+1056|Lento
+1057|Velocità

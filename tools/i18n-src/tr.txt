@@ -1052,3 +1052,6 @@
 1052|{n} jeton daha lazım.
 1053|Paketlerdeki her şeye zaten sahipsin. Harika!
 1054|Senin!
+1055|Canlı
+1056|Yavaş
+1057|Hız
