@@ -1087,3 +1087,44 @@
 1087|Casa de té
 1088|Puerta torii
 1089|Campanilla de viento
+1090|¡Una zona nueva: {x}!
+1091|Azalea
+1092|Bambú
+1093|Bosque de bambú
+1094|Compra una pieza y arrástrala donde quieras. Toca cualquier cosa para moverla.
+1095|Semillas de camelia
+1096|Cancelar
+1097|Cerezo joven
+1098|Semillas de crisantemo
+1099|Ciervo
+1100|Amigos
+1101|Roca
+1102|Semillas de hortensia
+1103|Semillas de lirio
+1104|Lago koi
+1105|Los koi necesitan un estanque primero.
+1106|Arce
+1107|Valle de arces
+1108|Santuario de montaña
+1109|Zona nueva
+1110|Pagoda
+1111|Farolillos de papel
+1112|Pino
+1113|Modo píxel desactivado
+1114|Modo píxel activado
+1115|Colocar ({n})
+1116|Colocar aquí
+1117|Plantar
+1118|Guardar
+1119|Guardado. Puedes volver a colocarlo desde Construir.
+1120|Pradera de cerezos
+1121|Jardín de arena
+1122|Las semillas brotan, echan capullos y florecen en horas reales. Toca una flor para recoger un pétalo; vuelve a florecer más tarde.
+1123|Pasadera
+1124|Pila de piedra
+1125|Tanuki
+1126|Toca un animal del jardín para darle de comer. No les importa si no estás.
+1127|Ese sitio aún no es parte de tu jardín.
+1128|Banco de madera
+1129|Tu jardín está lleno. Guarda algo primero.
+1130|Desliza para mirar alrededor. Toca Construir para colocar tu primera pieza, o Plantar para sembrar.

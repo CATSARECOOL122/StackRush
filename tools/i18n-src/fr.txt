@@ -1087,3 +1087,44 @@
 1087|Maison de thé
 1088|Portique torii
 1089|Carillon à vent
+1090|Une nouvelle zone : {x} !
+1091|Azalée
+1092|Bambou
+1093|Bambouseraie
+1094|Achète un élément, puis fais-le glisser où tu veux. Touche n'importe quoi pour le déplacer.
+1095|Graines de camélia
+1096|Annuler
+1097|Jeune cerisier
+1098|Graines de chrysanthème
+1099|Cerf
+1100|Amis
+1101|Rocher
+1102|Graines d'hortensia
+1103|Graines d'iris
+1104|Lac aux koïs
+1105|Les koïs ont d'abord besoin d'un bassin.
+1106|Érable
+1107|Vallée des érables
+1108|Sanctuaire de montagne
+1109|Nouvelle zone
+1110|Pagode
+1111|Lanternes en papier
+1112|Pin
+1113|Mode pixel désactivé
+1114|Mode pixel activé
+1115|Placer ({n})
+1116|Placer ici
+1117|Planter
+1118|Ranger
+1119|Rangé. Tu peux le replacer depuis Construire.
+1120|Prairie des cerisiers
+1121|Jardin de sable
+1122|Les graines germent, bourgeonnent et fleurissent en heures réelles. Touche une fleur pour cueillir un pétale ; elle refleurit plus tard.
+1123|Pas japonais
+1124|Vasque en pierre
+1125|Tanuki
+1126|Touche un animal pour le nourrir. Ils ne t'en veulent pas si tu t'absentes.
+1127|Cet endroit ne fait pas encore partie de ton jardin.
+1128|Banc en bois
+1129|Ton jardin est plein. Range quelque chose d'abord.
+1130|Glisse pour regarder autour. Touche Construire pour placer ton premier élément, ou Planter pour semer.

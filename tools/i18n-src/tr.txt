@@ -1087,3 +1087,44 @@
 1087|Çay evi
 1088|Torii kapısı
 1089|Rüzgâr çanı
+1090|Yeni bir alan: {x}!
+1091|Açelya
+1092|Bambu
+1093|Bambu korusu
+1094|Bir parça al, sonra istediğin yere sürükle. Taşımak için daha sonra herhangi bir şeye dokun.
+1095|Kamelya tohumları
+1096|İptal
+1097|Kiraz fidanı
+1098|Krizantem tohumları
+1099|Geyik
+1100|Dostlar
+1101|Bahçe kayası
+1102|Ortanca tohumları
+1103|Süsen tohumları
+1104|Koi gölü
+1105|Koilerin önce bir havuza ihtiyacı var.
+1106|Akçaağaç
+1107|Akçaağaç vadisi
+1108|Dağ tapınağı
+1109|Yeni alan
+1110|Pagoda
+1111|Kâğıt fenerler
+1112|Çam
+1113|Piksel modu kapalı
+1114|Piksel modu açık
+1115|Yerleştir ({n})
+1116|Buraya yerleştir
+1117|Ek
+1118|Kaldır
+1119|Kaldırıldı. İnşa et bölümünden yeniden yerleştirebilirsin.
+1120|Kiraz çayırı
+1121|Kum bahçesi
+1122|Tohumlar gerçek saatlerle filizlenir, tomurcuklanır ve çiçek açar. Yaprak toplamak için bir çiçeğe dokun; sonra yeniden açar.
+1123|Basamak taşı
+1124|Taş havuzcuk
+1125|Tanuki
+1126|Beslemek için bahçedeki bir hayvana dokun. Uzakta olmana aldırmazlar.
+1127|Orası henüz bahçenin bir parçası değil.
+1128|Ahşap bank
+1129|Bahçen dolu. Önce bir şey kaldır.
+1130|Etrafa bakmak için kaydır. İlk parçanı koymak için İnşa et'e, tohum ekmek için Ek'e dokun.

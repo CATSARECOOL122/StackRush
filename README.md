@@ -340,9 +340,14 @@ A free toggle on the main menu (the "Calm mode" card; remembered). It changes th
 
 One pack a day: three cosmetics you don't own yet (300 to 1,100 coins in the shop, three different kinds when possible). Opening it is free and shows all three items and their prices; you then choose one for 25% off, and the other two go away until tomorrow. Nothing is hidden before you pay and the day's lineup is fixed (it is chosen from the date), so there is nothing to re-roll: it is a normal purchase, not a gamble. (`tests/packs.test.js`)
 
-## Calm garden (petals, My Garden, animal friends)
+## Calm garden: its own quiet, endless game
 
-- **Petals** are earned only by building in Calm: 1 per block, 2 for a perfect landing, +10 at the tower's milestone heights (10, 25, 50...). They are not coins and can't be bought.
-- **My Garden** (Calm menu and the Calm end screen): a Japanese garden drawn live, at the real time of day (lanterns and the tea house glow at night, fireflies, falling cherry petals). Ten pieces to build (moss and stones, stepping stones, stone lantern, bamboo fence, wind chime, koi pond, cherry tree, red bridge, tea house, torii gate), some needing another first (the bridge needs the pond).
-- **Animal friends**: koi, bunny, cat, fox, crane. Tap one (or its Feed button) to feed it once a day: hearts and a chime. **Nothing bad ever happens if you miss days**: pets never get sad, sick or leave. (`tests/garden.test.js`)
-- Calm also has a **Speed** choice (Slow, Medium, Brisk; Medium by default).
+- **Petals** come only from building in Calm (1 for every 5 blocks, +2 at the tower's milestone heights) and from picking blooms in the garden. Not coins; can't be bought.
+- **My Garden** fills the screen: drag to look around. The sky is the real sky: dawn, day, golden hour, dusk and night follow the player's clock (sun and moon rise and set, stars and the milky way, fireflies, lanterns and windows glow at night).
+- **Decorate**: 19 pieces (moss, stepping stones, rocks, bamboo fence, azaleas, bamboo, wind chime, stone basin, bench, stone and paper lanterns, pine, maple and cherry trees, red bridge, koi pond, torii, tea house, pagoda). Buy, drag into place, tap later to move or put away (nothing is ever lost).
+- **Grow**: iris, chrysanthemum, hydrangea, camellia seeds and a cherry sapling sprout, bud and bloom over real hours; tap a bloom for a petal, it blooms again later. Nothing wilts.
+- **Endless**: new areas unlock one after another, each a little dearer (Sakura meadow, Koi lake, Bamboo grove, Mountain shrine, Maple valley, Sand garden, then round again).
+- **Animal friends**: bunny, koi (need a pond), cat, fox, crane, deer, tanuki. Tap to feed once a day; nothing bad ever happens if you're away.
+- **Pixel mode**: one tap renders the whole garden as chunky pixel art.
+- Calm has a **Speed** choice (Slow, Medium, Brisk).
+(`tests/garden.test.js`)

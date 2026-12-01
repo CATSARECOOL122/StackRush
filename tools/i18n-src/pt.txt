@@ -1087,3 +1087,44 @@
 1087|Casa de chá
 1088|Portal torii
 1089|Sino de vento
+1090|Uma nova área: {x}!
+1091|Azaleia
+1092|Bambu
+1093|Bosque de bambu
+1094|Compre uma peça e arraste para onde quiser. Toque em qualquer coisa para mudá-la de lugar.
+1095|Sementes de camélia
+1096|Cancelar
+1097|Muda de cerejeira
+1098|Sementes de crisântemo
+1099|Cervo
+1100|Amigos
+1101|Pedra
+1102|Sementes de hortênsia
+1103|Sementes de íris
+1104|Lago das carpas
+1105|As carpas precisam de um lago primeiro.
+1106|Bordo
+1107|Vale dos bordos
+1108|Santuário da montanha
+1109|Nova área
+1110|Pagode
+1111|Lanternas de papel
+1112|Pinheiro
+1113|Modo pixel desligado
+1114|Modo pixel ligado
+1115|Colocar ({n})
+1116|Colocar aqui
+1117|Plantar
+1118|Guardar
+1119|Guardado. Você pode colocar de novo em Construir.
+1120|Prado das cerejeiras
+1121|Jardim de areia
+1122|As sementes brotam, dão botões e florescem em horas reais. Toque numa flor para colher uma pétala; ela floresce de novo depois.
+1123|Pedra do caminho
+1124|Bacia de pedra
+1125|Tanuki
+1126|Toque num animal para alimentá-lo. Eles não se importam se você ficar fora.
+1127|Esse lugar ainda não faz parte do seu jardim.
+1128|Banco de madeira
+1129|Seu jardim está cheio. Guarde algo primeiro.
+1130|Deslize para olhar em volta. Toque em Construir para colocar a primeira peça, ou em Plantar para semear.

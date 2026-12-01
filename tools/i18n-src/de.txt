@@ -1087,3 +1087,44 @@
 1087|Teehaus
 1088|Torii-Tor
 1089|Windspiel
+1090|Ein neuer Bereich: {x}!
+1091|Azalee
+1092|Bambus
+1093|Bambushain
+1094|Kauf ein Stück und zieh es, wohin du willst. Tippe später etwas an, um es zu verschieben.
+1095|Kameliensamen
+1096|Abbrechen
+1097|Kirschsetzling
+1098|Chrysanthemensamen
+1099|Hirsch
+1100|Freunde
+1101|Gartenfels
+1102|Hortensiensamen
+1103|Iris-Samen
+1104|Koi-See
+1105|Kois brauchen zuerst einen Teich.
+1106|Ahorn
+1107|Ahorntal
+1108|Bergschrein
+1109|Neuer Bereich
+1110|Pagode
+1111|Papierlaternen
+1112|Kiefer
+1113|Pixelmodus aus
+1114|Pixelmodus an
+1115|Platzieren ({n})
+1116|Hier platzieren
+1117|Pflanzen
+1118|Wegräumen
+1119|Weggeräumt. Du kannst es unter Bauen wieder platzieren.
+1120|Kirschwiese
+1121|Sandgarten
+1122|Samen keimen, knospen und blühen in echten Stunden. Tippe eine Blüte an, um ein Blütenblatt zu pflücken; sie blüht später wieder.
+1123|Trittstein
+1124|Steinbecken
+1125|Tanuki
+1126|Tippe ein Tier an, um es zu füttern. Es macht ihnen nichts, wenn du weg bist.
+1127|Diese Stelle gehört noch nicht zu deinem Garten.
+1128|Holzbank
+1129|Dein Garten ist voll. Räum zuerst etwas weg.
+1130|Wische, um dich umzusehen. Tippe auf Bauen für dein erstes Stück oder auf Pflanzen für einen Samen.

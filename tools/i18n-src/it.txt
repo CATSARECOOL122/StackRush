@@ -1087,3 +1087,44 @@
 1087|Casa del tè
 1088|Portale torii
 1089|Campanella a vento
+1090|Una nuova zona: {x}!
+1091|Azalea
+1092|Bambù
+1093|Bosco di bambù
+1094|Compra un elemento e trascinalo dove vuoi. Tocca qualsiasi cosa per spostarla.
+1095|Semi di camelia
+1096|Annulla
+1097|Giovane ciliegio
+1098|Semi di crisantemo
+1099|Cervo
+1100|Amici
+1101|Roccia
+1102|Semi di ortensia
+1103|Semi di iris
+1104|Lago dei koi
+1105|I koi hanno prima bisogno di un laghetto.
+1106|Acero
+1107|Valle degli aceri
+1108|Santuario di montagna
+1109|Nuova zona
+1110|Pagoda
+1111|Lanterne di carta
+1112|Pino
+1113|Modalità pixel disattivata
+1114|Modalità pixel attiva
+1115|Posiziona ({n})
+1116|Posiziona qui
+1117|Pianta
+1118|Metti via
+1119|Messo via. Puoi riposizionarlo da Costruisci.
+1120|Prato dei ciliegi
+1121|Giardino di sabbia
+1122|I semi germogliano, mettono boccioli e fioriscono in ore reali. Tocca un fiore per raccogliere un petalo; rifiorisce più tardi.
+1123|Pietra del sentiero
+1124|Vasca di pietra
+1125|Tanuki
+1126|Tocca un animale per dargli da mangiare. Non gli dispiace se sei via.
+1127|Quel punto non fa ancora parte del tuo giardino.
+1128|Panchina di legno
+1129|Il tuo giardino è pieno. Metti via qualcosa prima.
+1130|Scorri per guardarti intorno. Tocca Costruisci per il primo elemento, o Pianta per seminare.

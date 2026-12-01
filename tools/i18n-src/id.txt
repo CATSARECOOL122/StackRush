@@ -1087,3 +1087,44 @@
 1087|Rumah teh
 1088|Gerbang torii
 1089|Lonceng angin
+1090|Area baru: {x}!
+1091|Azalea
+1092|Bambu
+1093|Hutan bambu
+1094|Beli satu benda, lalu seret ke mana saja. Ketuk apa pun nanti untuk memindahkannya.
+1095|Benih kamelia
+1096|Batal
+1097|Bibit sakura
+1098|Benih krisan
+1099|Rusa
+1100|Teman
+1101|Batu taman
+1102|Benih hortensia
+1103|Benih iris
+1104|Danau koi
+1105|Koi butuh kolam dulu.
+1106|Pohon maple
+1107|Lembah maple
+1108|Kuil gunung
+1109|Area baru
+1110|Pagoda
+1111|Lentera kertas
+1112|Pohon pinus
+1113|Mode piksel mati
+1114|Mode piksel aktif
+1115|Taruh ({n})
+1116|Taruh di sini
+1117|Tanam
+1118|Simpan
+1119|Disimpan. Kamu bisa menaruhnya lagi dari Bangun.
+1120|Padang sakura
+1121|Taman pasir
+1122|Benih bertunas, berkuncup, dan mekar dalam jam nyata. Ketuk bunga untuk memetik kelopak; nanti mekar lagi.
+1123|Batu pijakan
+1124|Bak batu
+1125|Tanuki
+1126|Ketuk hewan untuk memberinya makan. Mereka tidak keberatan kalau kamu pergi.
+1127|Tempat itu belum termasuk tamanmu.
+1128|Bangku kayu
+1129|Tamanmu penuh. Simpan sesuatu dulu.
+1130|Geser untuk melihat-lihat. Ketuk Bangun untuk menaruh benda pertama, atau Tanam untuk menabur benih.
