@@ -1055,3 +1055,35 @@
 1055|Vivace
 1056|Lento
 1057|Velocità
+1058|{n} di {m} costruiti
+1059|{n} petali
+1060|{x} aggiunto al tuo giardino.
+1061|{x} è venuto a vivere nel tuo giardino!
+1062|{x} è felice e sazio!
+1063|+{n} petali
+1064|Un terreno vuoto ti aspetta. Guadagna petali costruendo in Calma, poi rendilo tuo.
+1065|Amici animali
+1066|Costruisci
+1067|Dai da mangiare
+1068|Felice e sazio
+1069|Nel tuo giardino
+1070|Il mio giardino
+1071|IL MIO GIARDINO
+1072|Serve: {x}
+1073|I petali si guadagnano costruendo in Calma. Tocca un animale per dargli da mangiare.
+1074|Ti mancano {n} petali. Costruisci in Calma per guadagnarli.
+1075|Il tuo giardino
+1076|Il tuo giardino è completo. È bellissimo.
+1077|Recinto di bambù
+1078|Gatto
+1079|Ciliegio
+1080|Gru
+1081|Pesce koi
+1082|Laghetto dei koi
+1083|Muschio e pietre
+1084|Ponte rosso
+1085|Pietre del sentiero
+1086|Lanterna di pietra
+1087|Casa del tè
+1088|Portale torii
+1089|Campanella a vento

@@ -1055,3 +1055,35 @@
 1055|Flott
 1056|Langsam
 1057|Tempo
+1058|{n} von {m} gebaut
+1059|{n} Blüten
+1060|{x} ist jetzt in deinem Garten.
+1061|{x} wohnt jetzt in deinem Garten!
+1062|{x} ist glücklich und satt!
+1063|+{n} Blüten
+1064|Ein leeres Stück Land wartet auf dich. Sammle Blüten im Ruhe-Modus und mach es zu deinem.
+1065|Tierfreunde
+1066|Bauen
+1067|Füttern
+1068|Glücklich und satt
+1069|In deinem Garten
+1070|Mein Garten
+1071|MEIN GARTEN
+1072|Braucht: {x}
+1073|Blüten bekommst du beim Bauen im Ruhe-Modus. Tippe ein Tier an, um es zu füttern.
+1074|Dir fehlen {n} Blüten. Bau im Ruhe-Modus, um sie zu sammeln.
+1075|Dein Garten
+1076|Dein Garten ist fertig. Er ist wunderschön.
+1077|Bambuszaun
+1078|Katze
+1079|Kirschbaum
+1080|Kranich
+1081|Koi-Fisch
+1082|Koi-Teich
+1083|Moos und Steine
+1084|Rote Brücke
+1085|Trittsteine
+1086|Steinlaterne
+1087|Teehaus
+1088|Torii-Tor
+1089|Windspiel

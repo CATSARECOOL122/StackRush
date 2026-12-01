@@ -1055,3 +1055,35 @@
 1055|Canlı
 1056|Yavaş
 1057|Hız
+1058|{m} parçadan {n} tanesi yapıldı
+1059|{n} yaprak
+1060|{x} bahçene eklendi.
+1061|{x} bahçende yaşamaya geldi!
+1062|{x} mutlu ve tok!
+1063|+{n} yaprak
+1064|Boş bir arsa seni bekliyor. Sakin modda inşa ederek yaprak kazan ve burayı kendine göre düzenle.
+1065|Hayvan dostlar
+1066|İnşa et
+1067|Besle
+1068|Mutlu ve tok
+1069|Bahçende
+1070|Bahçem
+1071|BAHÇEM
+1072|Gerekli: {x}
+1073|Yapraklar Sakin modda inşa ederek kazanılır. Beslemek için bir hayvana dokun.
+1074|{n} yaprak daha lazım. Kazanmak için Sakin modda inşa et.
+1075|Bahçen
+1076|Bahçen tamamlandı. Çok güzel.
+1077|Bambu çit
+1078|Kedi
+1079|Kiraz ağacı
+1080|Turna
+1081|Koi balığı
+1082|Koi havuzu
+1083|Yosun ve taşlar
+1084|Kırmızı köprü
+1085|Basamak taşları
+1086|Taş fener
+1087|Çay evi
+1088|Torii kapısı
+1089|Rüzgâr çanı

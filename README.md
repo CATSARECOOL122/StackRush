@@ -339,3 +339,10 @@ A free toggle on the main menu (the "Calm mode" card; remembered). It changes th
 ## Reward Packs (Shop > Boxes)
 
 One pack a day: three cosmetics you don't own yet (300 to 1,100 coins in the shop, three different kinds when possible). Opening it is free and shows all three items and their prices; you then choose one for 25% off, and the other two go away until tomorrow. Nothing is hidden before you pay and the day's lineup is fixed (it is chosen from the date), so there is nothing to re-roll: it is a normal purchase, not a gamble. (`tests/packs.test.js`)
+
+## Calm garden (petals, My Garden, animal friends)
+
+- **Petals** are earned only by building in Calm: 1 per block, 2 for a perfect landing, +10 at the tower's milestone heights (10, 25, 50...). They are not coins and can't be bought.
+- **My Garden** (Calm menu and the Calm end screen): a Japanese garden drawn live, at the real time of day (lanterns and the tea house glow at night, fireflies, falling cherry petals). Ten pieces to build (moss and stones, stepping stones, stone lantern, bamboo fence, wind chime, koi pond, cherry tree, red bridge, tea house, torii gate), some needing another first (the bridge needs the pond).
+- **Animal friends**: koi, bunny, cat, fox, crane. Tap one (or its Feed button) to feed it once a day: hearts and a chime. **Nothing bad ever happens if you miss days**: pets never get sad, sick or leave. (`tests/garden.test.js`)
+- Calm also has a **Speed** choice (Slow, Medium, Brisk; Medium by default).

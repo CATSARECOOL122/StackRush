@@ -1055,3 +1055,35 @@
 1055|Ágil
 1056|Lento
 1057|Velocidade
+1058|{n} de {m} construídos
+1059|{n} pétalas
+1060|{x} foi adicionado ao seu jardim.
+1061|{x} veio morar no seu jardim!
+1062|{x} está feliz e satisfeito!
+1063|+{n} pétalas
+1064|Um terreno vazio esperando por você. Ganhe pétalas construindo no Calma e deixe-o do seu jeito.
+1065|Amigos animais
+1066|Construir
+1067|Alimentar
+1068|Feliz e satisfeito
+1069|No seu jardim
+1070|Meu jardim
+1071|MEU JARDIM
+1072|Precisa de: {x}
+1073|As pétalas vêm de construir no Calma. Toque num animal para alimentá-lo.
+1074|Faltam {n} pétalas. Construa no Calma para ganhá-las.
+1075|Seu jardim
+1076|Seu jardim está completo. Está lindo.
+1077|Cerca de bambu
+1078|Gato
+1079|Cerejeira
+1080|Grou
+1081|Peixe koi
+1082|Lago de carpas
+1083|Musgo e pedras
+1084|Ponte vermelha
+1085|Pedras do caminho
+1086|Lanterna de pedra
+1087|Casa de chá
+1088|Portal torii
+1089|Sino de vento

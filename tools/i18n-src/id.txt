@@ -1055,3 +1055,35 @@
 1055|Cepat
 1056|Pelan
 1057|Kecepatan
+1058|{n} dari {m} dibangun
+1059|{n} kelopak
+1060|{x} ditambahkan ke tamanmu.
+1061|{x} datang dan tinggal di tamanmu!
+1062|{x} senang dan kenyang!
+1063|+{n} kelopak
+1064|Lahan kosong menunggumu. Kumpulkan kelopak dengan membangun di mode Tenang, lalu jadikan milikmu.
+1065|Teman hewan
+1066|Bangun
+1067|Beri makan
+1068|Senang dan kenyang
+1069|Di tamanmu
+1070|Tamanku
+1071|TAMANKU
+1072|Perlu: {x}
+1073|Kelopak didapat dari membangun di mode Tenang. Ketuk hewan untuk memberinya makan.
+1074|Kurang {n} kelopak. Bangun di mode Tenang untuk mendapatkannya.
+1075|Tamanmu
+1076|Tamanmu sudah lengkap. Indah sekali.
+1077|Pagar bambu
+1078|Kucing
+1079|Pohon sakura
+1080|Bangau
+1081|Ikan koi
+1082|Kolam koi
+1083|Lumut dan batu
+1084|Jembatan merah
+1085|Batu pijakan
+1086|Lentera batu
+1087|Rumah teh
+1088|Gerbang torii
+1089|Lonceng angin

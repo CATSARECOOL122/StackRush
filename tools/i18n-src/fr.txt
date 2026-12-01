@@ -1055,3 +1055,35 @@
 1055|Vif
 1056|Lent
 1057|Vitesse
+1058|{n} sur {m} construits
+1059|{n} pétales
+1060|{x} a rejoint ton jardin.
+1061|{x} est venu vivre dans ton jardin !
+1062|{x} est heureux et rassasié !
+1063|+{n} pétales
+1064|Un terrain vide t'attend. Gagne des pétales en construisant en mode Calme, puis fais-en ton jardin.
+1065|Amis animaux
+1066|Construire
+1067|Nourrir
+1068|Heureux et rassasié
+1069|Dans ton jardin
+1070|Mon jardin
+1071|MON JARDIN
+1072|Il faut : {x}
+1073|Les pétales se gagnent en construisant en mode Calme. Touche un animal pour le nourrir.
+1074|Il te manque {n} pétales. Construis en mode Calme pour en gagner.
+1075|Ton jardin
+1076|Ton jardin est terminé. Il est magnifique.
+1077|Clôture en bambou
+1078|Chat
+1079|Cerisier
+1080|Grue
+1081|Carpe koï
+1082|Bassin à koïs
+1083|Mousse et pierres
+1084|Pont rouge
+1085|Pas japonais
+1086|Lanterne de pierre
+1087|Maison de thé
+1088|Portique torii
+1089|Carillon à vent
