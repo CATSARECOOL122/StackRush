@@ -94,8 +94,7 @@
   .spopts{display:flex;gap:10px} .spopts .spo{flex:1;border-radius:16px;padding:10px 8px;background:#ffffff0d;border:2px solid var(--line);color:#fff;font-family:inherit;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;touch-action:manipulation} .spopts .spo.on{border-color:var(--gold);background:#ffc83d1a;box-shadow:0 0 18px #ffc83d33}
   .spopts .spo b{font-size:14px} .spopts .spo small{font-size:11px;color:var(--mute);font-weight:700} .spopts.r .spo{padding:14px 6px}
   .spo .mini::after{content:"";position:absolute;background:linear-gradient(90deg,#4ad8ff,#fff,#ff7a59);z-index:2} .spo .mini.tb::after{left:0;right:0;top:calc(50% - 1px);height:2px} .spo .mini.lr::after{top:0;bottom:0;left:calc(50% - 1px);width:2px;background:linear-gradient(180deg,#4ad8ff,#fff,#ff7a59)}
-  .spo .mini{width:100%;height:56px;border-radius:9px;position:relative;overflow:hidden;background:#0006;border:1px solid var(--line)} .spo .mini i{position:absolute;background:linear-gradient(180deg,#3b1f7a,#e0705a)}
-  .splitTile i{background:linear-gradient(135deg,#4ad8ff,#ff7a59)!important}
+  .spo .mini{width:100%;height:56px;border-radius:9px;position:relative;overflow:hidden;background:#0006;border:1px solid var(--line)} .spo svg.mini.dev{height:92px;background:radial-gradient(circle at 50% 40%,#ffffff12,#0000) ,#0004;border:1px solid var(--line);overflow:visible} .spo svg.mini.dev::after{display:none} .spo.on svg.mini.dev{border-color:#ffd24a88} .spo .mini i{position:absolute;background:linear-gradient(180deg,#3b1f7a,#e0705a)}
   #spTag{position:absolute;left:10px;top:10px;z-index:8;font-size:11px;font-weight:900;letter-spacing:2px;padding:4px 10px;border-radius:999px;background:#0009;color:var(--pc,#fff);border:1px solid color-mix(in srgb,var(--pc,#fff) 55%,transparent);pointer-events:none}
   #spOpp{position:absolute;right:10px;top:10px;z-index:8;font-size:11px;font-weight:900;letter-spacing:1px;padding:4px 10px;border-radius:999px;background:#0009;color:#ffe2d8;pointer-events:none} #spOpp:empty{display:none} #spOpp.out{color:#ff9a9a}
   #stage{visibility:hidden}
@@ -945,6 +944,7 @@ body.calmmode #menu .mrow .calmcard{flex:0 0 auto;padding:6px 10px} body.calmmod
 <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
   <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10"/><path d="M8 3c0 5 4 5 4 9s-4 4-4 9M16 3c0 5-4 5-4 9s4 4 4 9"/></symbol>
   <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 12h16M7 8l-3 4 3 4M17 8l3 4-3 4"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M12 4v16"/><path d="M5.5 16.5h4M6.2 13.5h2.6M6.8 10.5h1.4M14.5 16.5h4M15.2 13.5h2.6M15.8 10.5h1.4"/></symbol>
   <symbol id="i-petal" viewBox="0 0 24 24"><path d="M12 21c-4-3-7-7-7-11a7 7 0 0 1 14 0c0 4-3 8-7 11z"/><path d="M12 21V9"/></symbol>
   <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></symbol>
 </defs></svg>
@@ -5600,7 +5600,7 @@ function showModes(){
   };
   const br=`<button class="mode tile${rushUnlocked()?'':' lockd'}" data-mode="bossrush"><i>${I('crown')}</i><b>${tr('Boss Rush')}</b><span>${rushUnlocked()?tr('Seven bosses, then a 30-boss Gauntlet. Lives carry over.'):tr('Clear the first boss in the campaign to unlock.')}</span><em>${rushUnlocked()?tr('BEST')+' '+(S.rushBest||0)+'/'+RUSH_TOTAL:I('lock')}</em></button>`;
   const fr=`<button class="mode tile" data-mode="friend"><i>${I('share')}</i><b>${tr('Friend race')}</b><span>${tr('Send a round to a friend, or play one they sent you.')}</span><em>${tr('LINK')}</em></button>`;
-  const spl=`<button class="mode tile splitTile" data-mode="split"><i>${I('expand')}</i><b>${tr('Split screen')}</b><span>${tr('Two players at once on one screen.')}</span><em>${tr('2 PLAYERS')}</em></button>`;
+  const spl=`<button class="mode tile splitTile" data-mode="split"><i>${I('split')}</i><b>${tr('Split screen')}</b><span>${tr('Two players at once on one screen.')}</span><em>${tr('2 PLAYERS')}</em></button>`;
   $('mGrid').innerHTML = feat.map(id=>card(id,'feat')).join('') + `<div class="tiles">${tiles.map(id=>card(id,'tile')).join('')}${fr}${br}${spl}</div>`; stagger('#mGrid .mode');
 }
 /* ================= Split screen: two players at once =================
@@ -5614,7 +5614,12 @@ const spCfg=()=>Object.assign({layout:'tb',rounds:3},S.splitCfg||{});
 const spCanLR=()=>Math.min(innerWidth,innerHeight)>=600;
 function renderSplitSetup(){
   const c=spCfg(), lr=spCanLR(), lay=(c.layout==='lr'&&lr)?'lr':'tb';
-  const mini=(k)=>k==='tb'?`<div class="mini tb"><i style="left:0;right:0;top:0;height:50%;transform:rotate(180deg)"></i><i style="left:0;right:0;bottom:0;height:50%"></i></div>`:`<div class="mini lr"><i style="left:0;top:0;bottom:0;width:50%"></i><i style="right:0;top:0;bottom:0;width:50%"></i></div>`;
+  const tower=(x,y,flip)=>`<g transform="translate(${x} ${y})${flip?' rotate(180)':''}"><rect x="-6" y="3" width="12" height="3" rx="1" fill="#ffb86b"/><rect x="-5" y="-1" width="10" height="3" rx="1" fill="#ff7aa8"/><rect x="-4" y="-5" width="8" height="3" rx="1" fill="#8fd3ff"/></g>`;
+  const mini=(k)=>{ const tab=spCanLR();                                    // the device you are holding, drawn with the split: a phone, or an iPad in the right orientation
+    if(k==='tb'){ const W=tab?44:32, H=tab?58:60, x=(96-W)/2, y=(64-H)/2;
+      return `<svg class="mini dev" viewBox="0 0 96 64" aria-hidden="true"><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="${tab?6:8}" fill="#0b0720" stroke="#fff" stroke-width="2"/><rect x="${x+3}" y="${y+4}" width="${W-6}" height="${H/2-5}" rx="2" fill="#2a1a5a"/><rect x="${x+3}" y="${y+H/2+1}" width="${W-6}" height="${H/2-5}" rx="2" fill="#2a1a5a"/><path d="M${x} ${y+H/2}h${W}" stroke="#ffd24a" stroke-width="2"/>${tower(48,y+H*.27,1)}${tower(48,y+H*.73,0)}<text x="${x+W+6}" y="${y+12}" fill="#fff" font-size="9" font-weight="800">P2</text><text x="${x+W+6}" y="${y+H-4}" fill="#fff" font-size="9" font-weight="800">P1</text></svg>`; }
+    const W=70, H=50, x=13, y=7;
+    return `<svg class="mini dev" viewBox="0 0 96 64" aria-hidden="true"><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="6" fill="#0b0720" stroke="#fff" stroke-width="2"/><rect x="${x+4}" y="${y+3}" width="${W/2-6}" height="${H-6}" rx="2" fill="#2a1a5a"/><rect x="${x+W/2+2}" y="${y+3}" width="${W/2-6}" height="${H-6}" rx="2" fill="#2a1a5a"/><path d="M${x+W/2} ${y}v${H}" stroke="#ffd24a" stroke-width="2"/>${tower(x+W*.26,y+H*.62,0)}${tower(x+W*.74,y+H*.62,0)}<text x="${x+W*.26}" y="${y+14}" fill="#fff" font-size="8" font-weight="800" text-anchor="middle">P1</text><text x="${x+W*.74}" y="${y+14}" fill="#fff" font-size="8" font-weight="800" text-anchor="middle">P2</text></svg>`; };
   let h=`<div class="spnote">${tr('Two players at once on one screen. Beat the other player\'s tower, or outlast them.')}</div>`;
   h+=`<div class="spsec">${tr('LAYOUT')}</div><div class="spopts">`;
   h+=`<button class="spo${lay==='tb'?' on':''}" data-lay="tb">${mini('tb')}<b>${tr('Face to face')}</b><small>${tr('The top half is upside down')}</small></button>`;
