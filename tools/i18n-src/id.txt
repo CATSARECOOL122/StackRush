@@ -1241,3 +1241,17 @@
 1241|Burung hantu
 1242|Panda merah
 1243|Anjing shiba
+1244|Cerah
+1245|Berawan
+1246|Kuartal pertama
+1247|Berkabut
+1248|Bulan purnama
+1249|Kuartal terakhir
+1250|Bulan baru
+1251|Salju
+1252|Badai
+1253|Aurora sedang muncul. Luangkan waktu untuk melihat ke atas.
+1254|Sabit akhir
+1255|Cembung akhir
+1256|Sabit awal
+1257|Cembung awal

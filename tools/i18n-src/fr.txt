@@ -1241,3 +1241,17 @@
 1241|Chouette
 1242|Panda roux
 1243|Chien shiba
+1244|Dégagé
+1245|Nuageux
+1246|Premier quartier
+1247|Brumeux
+1248|Pleine lune
+1249|Dernier quartier
+1250|Nouvelle lune
+1251|Neige
+1252|Orageux
+1253|Il y a des aurores boréales. Prends un moment pour lever les yeux.
+1254|Dernier croissant
+1255|Gibbeuse décroissante
+1256|Premier croissant
+1257|Gibbeuse croissante

@@ -1241,3 +1241,17 @@
 1241|Baykuş
 1242|Kızıl panda
 1243|Shiba köpeği
+1244|Açık
+1245|Bulutlu
+1246|İlk dördün
+1247|Sisli
+1248|Dolunay
+1249|Son dördün
+1250|Yeni ay
+1251|Kar
+1252|Fırtınalı
+1253|Kuzey ışıkları çıktı. Bir an durup gökyüzüne bak.
+1254|Küçülen hilal
+1255|Küçülen şişkin ay
+1256|Büyüyen hilal
+1257|Büyüyen şişkin ay

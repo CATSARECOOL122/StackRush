@@ -372,3 +372,10 @@ Saved towers were cut to 2,000 blocks. Towers are now saved as compact runs with
 - All animals share a new soft, rounded style: shaded bodies, shiny eyes that blink, pink cheeks, walking legs and a proper tail for each kind (striped cat tail, curled shiba tail, bushy fox tail, ringed tanuki and red panda tails, puff tail for the bunny). Hungry animals lie down with sleepy eyes.
 - Six new animal friends: Hedgehog (100), Duckling (70, needs a pond), Shiba dog (140), Owl (150), Red panda (200), Panda (260), each with favourite foods.
 - The tea house and log cabin are redrawn: stone bases, a wooden porch, shaded walls, tiled or shingled roofs, a swaying lantern, window boxes with flowers, chimney smoke, warm windows at night.
+
+### Sky, weather and art pass (December 2026)
+- **Moon**: the real phase for today (new, crescent, quarter, gibbous, full), drawn with its shadow; its glow follows how full it is.
+- **Weather**: 3-hour spells, the same for everyone at a given time: about 7 in 10 are clear; the rest are cloudy, rain (often snow from December to February), a dark stormy sky (no lightning flashes) or fog; a rainbow sometimes follows rain. Shown over the Calm tower and the garden; the garden label names the weather and, at night, the moon.
+- **Northern lights**: on about 1 night in 7, and on most nights once you have been building in Calm for 10 minutes after dark with the moon up (with a quiet "look up" message).
+- **Art**: trees, pond, bridge, lanterns, torii, pagoda, bamboo, azaleas, rocks, moss, fence, basin and bench redrawn with light and shade; the plainer furniture redrawn in three-quarter view.
+- **Split screen**: a white outline icon like the other modes; the layout choice shows your device (phone or iPad) with the split.

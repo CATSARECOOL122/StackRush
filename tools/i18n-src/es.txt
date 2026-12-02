@@ -1241,3 +1241,17 @@
 1241|Búho
 1242|Panda rojo
 1243|Perro shiba
+1244|Despejado
+1245|Nublado
+1246|Cuarto creciente
+1247|Niebla
+1248|Luna llena
+1249|Cuarto menguante
+1250|Luna nueva
+1251|Nieve
+1252|Tormentoso
+1253|Hay auroras boreales. Tómate un momento para mirar arriba.
+1254|Luna menguante
+1255|Gibosa menguante
+1256|Luna creciente
+1257|Gibosa creciente

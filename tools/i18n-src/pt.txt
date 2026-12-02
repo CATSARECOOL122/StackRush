@@ -1241,3 +1241,17 @@
 1241|Coruja
 1242|Panda-vermelho
 1243|Cão shiba
+1244|Céu limpo
+1245|Nublado
+1246|Quarto crescente
+1247|Neblina
+1248|Lua cheia
+1249|Quarto minguante
+1250|Lua nova
+1251|Neve
+1252|Tempestade
+1253|Há auroras boreais. Tire um momento para olhar para cima.
+1254|Lua minguante
+1255|Gibosa minguante
+1256|Lua crescente
+1257|Gibosa crescente

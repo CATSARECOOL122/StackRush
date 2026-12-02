@@ -1241,3 +1241,17 @@
 1241|Eule
 1242|Roter Panda
 1243|Shiba-Hund
+1244|Klar
+1245|Bewölkt
+1246|Erstes Viertel
+1247|Neblig
+1248|Vollmond
+1249|Letztes Viertel
+1250|Neumond
+1251|Schnee
+1252|Stürmisch
+1253|Polarlichter am Himmel. Nimm dir einen Moment und schau nach oben.
+1254|Abnehmende Sichel
+1255|Abnehmender Mond
+1256|Zunehmende Sichel
+1257|Zunehmender Mond

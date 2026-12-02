@@ -211,4 +211,30 @@ module.exports=[
   await p.waitForTimeout(400); assert.deepEqual(p.errs,[]); await L.close(p);
 }],
 
+['sky: the real moon phase, a weather cycle that is mostly clear, snow only in winter, the northern lights on some nights (more after a long night session)', async(e,L)=>{
+  const p=await L.open(e);
+  const r=await p.evaluate(()=>{ const t0=Date.UTC(2026,0,1), out={kinds:{},snowMonths:new Set(),clear:0,n:0,aur:0,aurLong:0};
+    for(let h=0;h<24*365;h+=3){ const ms=t0+h*36e5+60e3, k=__sr.wxAt(ms); out.kinds[k]=(out.kinds[k]||0)+1; out.n++; if(k==='clear') out.clear++; if(k==='snow') out.snowMonths.add(new Date(ms).getMonth()); }
+    for(let d=0;d<365;d++){ const ms=t0+d*864e5+22*36e5; if(__sr.auroraNight(ms,false)) out.aur++; if(__sr.auroraNight(ms,true)) out.aurLong++; }
+    const ph=__sr.moonPhase(t0), ph2=__sr.moonPhase(t0+29.530588853*864e5);
+    return {kinds:Object.keys(out.kinds).sort(),clear:out.clear/out.n,snow:[...out.snowMonths].sort((a,b)=>a-b),aur:out.aur,aurLong:out.aurLong,moonLoop:Math.abs(ph-ph2),names:[0,.25,.5,.75].map(__sr.moonName)}; });
+  assert.deepEqual(r.kinds,['clear','cloudy','fog','rain','snow','storm']);
+  assert.ok(r.clear>.62 && r.clear<.8,'mostly clear, but not always: '+r.clear.toFixed(2));
+  assert.ok(r.snow.every(m=>m===11||m<=1),'snow only in December to February: '+r.snow);
+  assert.ok(r.aur>25 && r.aur<85,'the northern lights on about 1 night in 7: '+r.aur+' of 365');
+  assert.ok(r.aurLong>r.aur*2.5,'much more often after a long night session: '+r.aurLong);
+  assert.ok(r.moonLoop<.001,'the moon repeats every 29.5 days'); assert.deepEqual(r.names,['New moon','First quarter','Full moon','Last quarter']);
+  assert.deepEqual(p.errs,[]); await L.close(p);
+}],
+
+['split screen: the mode tile uses an outline icon like the others, and each layout shows the device with its split', async(e,L)=>{
+  const p=await L.open(e);
+  await p.click('#openModes'); await p.waitForTimeout(300);
+  assert.equal(await p.evaluate(()=>document.querySelector('[data-mode="split"] use').getAttribute('href')),'#i-split');
+  assert.equal(await p.evaluate(()=>getComputedStyle(document.querySelector('[data-mode="split"] i')).backgroundImage),'none','no coloured tile behind it');
+  await p.click('[data-mode="split"]'); await p.waitForTimeout(400);
+  assert.ok(await p.locator('.spo svg.mini.dev').count()>=1,'a device picture'); assert.match(await p.textContent('.spopts'),/P1[\s\S]*P2|P2[\s\S]*P1/);
+  assert.deepEqual(p.errs,[]); await L.close(p);
+}],
+
 ];

@@ -1241,3 +1241,17 @@
 1241|Gufo
 1242|Panda rosso
 1243|Cane shiba
+1244|Sereno
+1245|Nuvoloso
+1246|Primo quarto
+1247|Nebbia
+1248|Luna piena
+1249|Ultimo quarto
+1250|Luna nuova
+1251|Neve
+1252|Temporale
+1253|C'è l'aurora boreale. Prenditi un momento per guardare in alto.
+1254|Falce calante
+1255|Gibbosa calante
+1256|Falce crescente
+1257|Gibbosa crescente
