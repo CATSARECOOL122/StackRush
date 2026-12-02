@@ -1128,3 +1128,68 @@
 1128|Holzbank
 1129|Dein Garten ist voll. Räum zuerst etwas weg.
 1130|Wische, um dich umzusehen. Tippe auf Bauen für dein erstes Stück oder auf Pflanzen für einen Samen.
+1131|{n} Plätze
+1132|{x} hat es geschmeckt.
+1133|{x} ist schon satt.
+1134|{x} liebt {y}!
+1135|Ein bisschen hungrig
+1136|Beeren
+1137|Größer
+1138|Bonsai-Topf
+1139|Bücherregal
+1140|Karotte
+1141|Futter wählen
+1142|Zufrieden
+1143|Lieferungen
+1144|Fisch
+1145|Aquarium
+1146|Sitzkissen
+1147|Paravent
+1148|Futter
+1149|Satt und glücklich
+1150|Möbel
+1151|Futonbett
+1152|Garten
+1153|Hineingehen
+1154|Geh hinein, um es einzurichten, oder stell es woanders im Garten auf.
+1155|Rollbild
+1156|Kotatsu
+1157|Stufe {n} · {a} von {b} Plätzen belegt
+1158|Stufe {n}: Platz für {m} Dinge.
+1159|Liebt: {x}
+1160|Niedriger Tisch
+1161|Vergrößern
+1162|Mochi
+1163|Versetzen
+1164|MEIN HAUS
+1165|Noch kein Futter. Kauf unten welches.
+1166|Nichts unterwegs. Bestell etwas unter Möbel.
+1167|Auf dem Weg zu deinem Haus.
+1168|Möbel bestellen
+1169|Bestellt! {x} kommt in {n} Min.
+1170|Papierlampe
+1171|Jetzt bezahlen; Lieferung in 5 bis 20 Minuten, auch wenn du weg bist.
+1172|Tierbett
+1173|Platzieren
+1174|Topfpflanze
+1175|Reisbällchen
+1176|Runder Teppich
+1177|Körnermischung
+1178|Sooo hungrig...
+1179|Tippe ein Tier an, um es zu füttern. Hungrige Tiere legen sich hin; Futter macht sie wieder froh.
+1180|Tippe auf Wegräumen, um einen Platz frei zu machen. Weggeräumtes wartet hier.
+1181|Tatami-Matte
+1182|Teeservice
+1183|Holztruhe
+1184|Du kannst auf 8 Lieferungen gleichzeitig warten.
+1185|Du hast keine {x}. Kauf unten welche.
+1186|Dein {x} ist angekommen!
+1187|Dein Haus ist so groß wie möglich.
+1188|Dein Haus ist größer! Jetzt ist Platz für {n} Dinge.
+1189|Dein Zimmer
+1190|Dein Zimmer ist voll. Vergrößere dein Haus oder räum etwas weg.
+1191|Ein Neuanfang. Lass dir Zeit.
+1192|Zum Zurücksetzen schieben
+1193|Neu anfangen
+1194|Wieder bei 0 anfangen?
+1195|Dein Turm aus {n} Blöcken wird gelöscht. Das kann nicht rückgängig gemacht werden.

@@ -1128,3 +1128,68 @@
 1128|Panchina di legno
 1129|Il tuo giardino è pieno. Metti via qualcosa prima.
 1130|Scorri per guardarti intorno. Tocca Costruisci per il primo elemento, o Pianta per seminare.
+1131|{n} posti
+1132|A {x} è piaciuto.
+1133|{x} è già sazio.
+1134|{x} adora {y}!
+1135|Un po' di fame
+1136|Bacche
+1137|Ingrandisci
+1138|Vaso bonsai
+1139|Libreria
+1140|Carota
+1141|Scegli il cibo
+1142|Contento
+1143|Consegne
+1144|Pesce
+1145|Acquario
+1146|Cuscino
+1147|Paravento
+1148|Cibo
+1149|Sazio e felice
+1150|Mobili
+1151|Futon
+1152|Giardino
+1153|Entra
+1154|Entra per arredarla, o spostala altrove nel giardino.
+1155|Rotolo appeso
+1156|Kotatsu
+1157|Livello {n} · {a} posti su {b}
+1158|Livello {n}: spazio per {m} cose.
+1159|Adora: {x}
+1160|Tavolino basso
+1161|Ingrandiscila
+1162|Mochi
+1163|Spostala
+1164|LA MIA CASA
+1165|Ancora niente cibo. Compralo qui sotto.
+1166|Niente in arrivo. Ordina qualcosa da Mobili.
+1167|In arrivo a casa tua.
+1168|Ordina mobili
+1169|Ordinato! {x} arriva tra {n} min.
+1170|Lampada di carta
+1171|Paghi ora; arriva in 5-20 minuti, anche se non ci sei.
+1172|Cuccia
+1173|Posiziona
+1174|Pianta in vaso
+1175|Polpetta di riso
+1176|Tappeto rotondo
+1177|Mix di semi
+1178|Che faaame...
+1179|Tocca un animale per dargli da mangiare. Chi ha fame si sdraia; il cibo lo rende felice.
+1180|Tocca Metti via per liberare un posto. Le cose messe via aspettano qui.
+1181|Tatami
+1182|Servizio da tè
+1183|Cassapanca
+1184|Puoi aspettare 8 consegne alla volta.
+1185|Non hai {x}. Compralo qui sotto.
+1186|È arrivato il tuo {x}!
+1187|La tua casa è grande al massimo.
+1188|La tua casa è più grande! Ora c'è posto per {n} cose.
+1189|La tua stanza
+1190|La stanza è piena. Ingrandisci la casa o metti via qualcosa.
+1191|Un nuovo inizio. Prenditi il tuo tempo.
+1192|Scorri per azzerare
+1193|Ricomincia
+1194|Ricominciare da 0?
+1195|La tua torre di {n} blocchi verrà cancellata. Non si può annullare.

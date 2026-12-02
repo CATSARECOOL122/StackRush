@@ -73,9 +73,6 @@ module.exports=[
   await p.evaluate(()=>{ __sr.gBuy('pond'); __sr.gPlace(); });
   assert.equal(await p.evaluate(()=>__sr.gBuy('koi')),true);
   assert.equal(await p.evaluate(()=>__sr.gBuy('cat')),true); assert.equal(await p.evaluate(()=>__sr.gBuy('cat')),false,'one of each');
-  assert.equal(await p.evaluate(()=>__sr.gFeed('cat')),true); assert.equal(await p.evaluate(()=>__sr.gFeed('cat')),false,'once a day');
-  await p.evaluate(()=>{ __sr.gState().pets.cat.fed='2026-01-01'; });
-  assert.equal(await p.evaluate(()=>__sr.gFeed('cat')),true,'months away: still there, still happy');
   // pixel mode
   await p.click('#gPix'); await p.waitForTimeout(400);
   assert.equal(await p.evaluate(()=>[__sr.gState().pixel,document.getElementById('gcv').classList.contains('pix')].join()),'true,true');
@@ -95,6 +92,54 @@ module.exports=[
   const p=await L.open(e,{init:()=>{ localStorage.setItem('stackrush.v2',JSON.stringify({petals:-5,gd:{areas:'x',items:[{k:'lantern',x:9,y:-3},{k:'spaceship',x:.5,y:.5},null],plants:[{k:'iris',x:.2,y:.2,t:'z'}],pets:{cat:{fed:'nope'}},inv:{lantern:-4}}})); }});
   await openG(p); await p.waitForTimeout(400);
   assert.deepEqual(await p.evaluate(()=>[__sr.S.petals,__sr.S.gd.areas,__sr.S.gd.items.map(i=>[i.k,i.x,i.y]),__sr.S.gd.pets.cat.fed]),[0,1,[['lantern',1,0]],'']);
+  assert.deepEqual(p.errs,[]); await L.close(p);
+}],
+
+['garden: animals eat food bought with petals; a full bar drains over about a day and a half; a hungry animal lies down and says so, but never leaves', async(e,L)=>{
+  const p=await L.open(e); await p.evaluate(()=>{ __sr.S.petals=500; }); await openG(p);
+  const now=await p.evaluate(()=>Date.now()); await p.evaluate(t=>__sr.setNow(t),now);
+  await p.evaluate(()=>__sr.gBuy('cat'));
+  assert.equal(await p.evaluate(()=>Math.round(__sr.gFull(__sr.gState().pets.cat))),100,'a new friend arrives full');
+  await p.evaluate(t=>__sr.setNow(t+30*36e5),now);
+  const v=await p.evaluate(()=>__sr.gFull(__sr.gState().pets.cat)); assert.ok(v<25 && v>0,'hungry after 30 hours ('+v+')');
+  assert.equal(await p.evaluate(()=>__sr.gFeed('cat')),false,'tapping opens the card, it does not feed');
+  assert.equal(await p.isVisible('.petcard'),true); assert.match(await p.textContent('.petcard'),/Sooo hungry/);
+  assert.equal(await p.evaluate(()=>__sr.gFeed('cat','fish')),false,'no fish yet');
+  const pet=await p.evaluate(()=>__sr.S.petals); assert.equal(await p.evaluate(()=>__sr.gBuyFood('fish',5)),true); assert.equal(await p.evaluate(()=>__sr.S.petals),pet-25,'5 fish for 25 petals');
+  await p.click('[data-gb="feed"][data-f="fish"]'); await p.waitForTimeout(200);
+  const after=await p.evaluate(()=>__sr.gFull(__sr.gState().pets.cat)); assert.ok(after>v+80 && after<=100,'fish is a favourite: it fills 90, up to full ('+v+' -> '+after+')');
+  assert.equal(await p.evaluate(()=>__sr.gState().food.fish),4,'one fish eaten');
+  await p.evaluate(t=>__sr.setNow(t+24*365*36e5),now);
+  assert.equal(await p.evaluate(()=>[!!__sr.gState().pets.cat,Math.round(__sr.gFull(__sr.gState().pets.cat))].join()),'true,0','a year away: empty, but still there');
+  assert.deepEqual(p.errs,[]); await L.close(p);
+}],
+
+['garden: tap the tea house to go inside; order furniture (delivered in 5 to 20 minutes), arrange it, make the house bigger', async(e,L)=>{
+  const p=await L.open(e); await p.evaluate(()=>{ __sr.S.petals=2000; }); await openG(p);
+  await p.evaluate(()=>{ __sr.gBuy('house'); __sr.gPlace(); });
+  const it=await p.evaluate(()=>__sr.gState().items.find(i=>i.k==='house')); const sp=await p.evaluate(i=>__sr.gScreen(i.x,i.y),it);
+  await tapAt(p,sp[0],sp[1]-30*sp[2]); await p.waitForTimeout(200);
+  assert.match(await p.textContent('#gSheetBody'),/Go inside/);
+  await p.click('[data-gb="enter"]'); await p.waitForTimeout(400);
+  assert.equal(await p.evaluate(()=>__sr.gView),'house'); assert.match(await p.textContent('#gTitle'),/HOUSE/);
+  for(const k of Object.keys(await p.evaluate(()=>__sr.GFURN))){ const m=await p.evaluate(k=>__sr.GFURN[k][2],k); assert.ok(m>=5&&m<=20,k+' arrives in 5-20 min'); }
+  const now=await p.evaluate(()=>Date.now()); await p.evaluate(t=>__sr.setNow(t),now);
+  await p.click('[data-gt="furn"]'); await p.waitForTimeout(200); await p.click('[data-gb="order"][data-id="kotatsu"]'); await p.waitForTimeout(150);
+  assert.equal(await p.evaluate(()=>__sr.S.petals),2000-70-60);
+  assert.equal(await p.evaluate(()=>__sr.gHome().orders.length),1);
+  await p.evaluate(t=>{ __sr.setNow(t+19*60e3); __sr.gArrivals(); },now); assert.equal(await p.evaluate(()=>__sr.gHome().furn.length),0,'not yet after 19 minutes');
+  await p.evaluate(t=>{ __sr.setNow(t+20*60e3+1000); __sr.gArrivals(); },now); assert.deepEqual(await p.evaluate(()=>__sr.gHome().furn),['kotatsu'],'arrived after 20 minutes');
+  // fill the room, overflow waits in storage, then a bigger house takes it
+  for(let i=0;i<5;i++) await p.evaluate(()=>__sr.gOrder('cushion'));
+  await p.evaluate(t=>{ __sr.setNow(t+60*60e3); __sr.gArrivals(); },now);
+  assert.deepEqual(await p.evaluate(()=>[__sr.gHome().furn.length,__sr.gHome().inv.cushion]),[4,2],'4 spots at level 1; 2 wait in storage');
+  assert.equal(await p.evaluate(()=>__sr.gExpand()),true); assert.deepEqual(await p.evaluate(()=>[__sr.gHome().lvl,__sr.gHome().furn.length,__sr.gHome().inv.cushion||0]),[2,6,0]);
+  assert.equal(await p.evaluate(()=>__sr.gFurnAway(0)),true); assert.equal(await p.evaluate(()=>__sr.gHome().inv.kotatsu),1);
+  await p.evaluate(()=>history.back()); await p.waitForTimeout(300); assert.equal(await p.evaluate(()=>__sr.gView),'house','Back closes the open sheet first');
+  await p.evaluate(()=>history.back()); await p.waitForTimeout(300); assert.equal(await p.evaluate(()=>__sr.gView),'garden','then leaves the house (not the garden)');
+  assert.equal(await p.isVisible('#garden'),true);
+  await p.reload(); await p.waitForFunction(()=>document.body.classList.contains('ready')); await p.waitForTimeout(300);
+  assert.equal(await p.evaluate(()=>__sr.S.gd.home.lvl),2,'the house is saved');
   assert.deepEqual(p.errs,[]); await L.close(p);
 }],
 

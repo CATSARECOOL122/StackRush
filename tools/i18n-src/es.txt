@@ -1128,3 +1128,68 @@
 1128|Banco de madera
 1129|Tu jardín está lleno. Guarda algo primero.
 1130|Desliza para mirar alrededor. Toca Construir para colocar tu primera pieza, o Plantar para sembrar.
+1131|{n} huecos
+1132|A {x} le ha gustado.
+1133|{x} ya está lleno.
+1134|¡A {x} le encanta {y}!
+1135|Un poco de hambre
+1136|Bayas
+1137|Ampliar
+1138|Maceta bonsái
+1139|Estantería
+1140|Zanahoria
+1141|Elige comida
+1142|Contento
+1143|Entregas
+1144|Pescado
+1145|Pecera
+1146|Cojín
+1147|Biombo
+1148|Comida
+1149|Lleno y feliz
+1150|Muebles
+1151|Futón
+1152|Jardín
+1153|Entrar
+1154|Entra para amueblarla o muévela a otro sitio del jardín.
+1155|Pergamino colgante
+1156|Kotatsu
+1157|Nivel {n} · {a} de {b} huecos usados
+1158|Nivel {n}: sitio para {m} cosas.
+1159|Le encanta: {x}
+1160|Mesa baja
+1161|Hazla más grande
+1162|Mochi
+1163|Moverla
+1164|MI CASA
+1165|Aún no hay comida. Compra abajo.
+1166|No viene nada. Pide algo en Muebles.
+1167|De camino a tu casa.
+1168|Pedir muebles
+1169|¡Pedido! {x} llega en {n} min.
+1170|Lámpara de papel
+1171|Pagas ahora; llega en 5 a 20 minutos, aunque no estés.
+1172|Cama de mascota
+1173|Colocar
+1174|Planta en maceta
+1175|Bola de arroz
+1176|Alfombra redonda
+1177|Mezcla de semillas
+1178|Muuucha hambre...
+1179|Toca un animal para darle de comer. Los que tienen hambre se tumban; la comida los alegra.
+1180|Toca Guardar para liberar un hueco. Lo guardado espera aquí.
+1181|Tatami
+1182|Juego de té
+1183|Baúl de madera
+1184|Puedes esperar 8 entregas a la vez.
+1185|No tienes {x}. Compra abajo.
+1186|¡Ha llegado tu {x}!
+1187|Tu casa ya es lo más grande posible.
+1188|¡Tu casa es más grande! Ahora caben {n} cosas.
+1189|Tu habitación
+1190|Tu habitación está llena. Amplía la casa o guarda algo.
+1191|Un nuevo comienzo. Tómate tu tiempo.
+1192|Desliza para reiniciar
+1193|Empezar de nuevo
+1194|¿Empezar de cero?
+1195|Tu torre de {n} bloques se borrará. No se puede deshacer.

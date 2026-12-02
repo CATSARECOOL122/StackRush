@@ -1128,3 +1128,68 @@
 1128|Banc en bois
 1129|Ton jardin est plein. Range quelque chose d'abord.
 1130|Glisse pour regarder autour. Touche Construire pour placer ton premier élément, ou Planter pour semer.
+1131|{n} places
+1132|{x} a aimé.
+1133|{x} n'a plus faim.
+1134|{x} adore {y} !
+1135|Un peu faim
+1136|Baies
+1137|Agrandir
+1138|Pot à bonsaï
+1139|Bibliothèque
+1140|Carotte
+1141|Choisir à manger
+1142|Content
+1143|Livraisons
+1144|Poisson
+1145|Aquarium
+1146|Coussin
+1147|Paravent
+1148|Nourriture
+1149|Rassasié et heureux
+1150|Meubles
+1151|Futon
+1152|Jardin
+1153|Entrer
+1154|Entre pour la meubler, ou déplace-la ailleurs dans le jardin.
+1155|Rouleau suspendu
+1156|Kotatsu
+1157|Niveau {n} · {a} places sur {b}
+1158|Niveau {n} : de la place pour {m} objets.
+1159|Adore : {x}
+1160|Table basse
+1161|L'agrandir
+1162|Mochi
+1163|La déplacer
+1164|MA MAISON
+1165|Pas encore de nourriture. Achètes-en ci-dessous.
+1166|Rien en route. Commande quelque chose dans Meubles.
+1167|En route vers ta maison.
+1168|Commander des meubles
+1169|Commandé ! {x} arrive dans {n} min.
+1170|Lampe en papier
+1171|Tu paies maintenant ; livraison en 5 à 20 minutes, même si tu n'es pas là.
+1172|Lit pour animal
+1173|Placer
+1174|Plante en pot
+1175|Boulette de riz
+1176|Tapis rond
+1177|Mélange de graines
+1178|Trèèès faim...
+1179|Touche un animal pour le nourrir. Ceux qui ont faim se couchent ; manger les rend heureux.
+1180|Touche Ranger pour libérer une place. Ce qui est rangé attend ici.
+1181|Tatami
+1182|Service à thé
+1183|Coffre en bois
+1184|Tu peux attendre 8 livraisons à la fois.
+1185|Tu n'as pas de {x}. Achètes-en ci-dessous.
+1186|Ton {x} est arrivé !
+1187|Ta maison est aussi grande que possible.
+1188|Ta maison est plus grande ! Place pour {n} objets.
+1189|Ta chambre
+1190|Ta chambre est pleine. Agrandis la maison ou range quelque chose.
+1191|Un nouveau départ. Prends ton temps.
+1192|Glisse pour recommencer
+1193|Recommencer
+1194|Repartir de 0 ?
+1195|Ta tour de {n} blocs sera effacée. Impossible de revenir en arrière.

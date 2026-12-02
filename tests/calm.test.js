@@ -73,8 +73,21 @@ module.exports=[
   await p.click('#cmGo'); await p.waitForTimeout(700);
   assert.equal(await p.evaluate(()=>__sr.score),12,'continues where it stopped'); await go(p,2); assert.equal(await p.evaluate(()=>__sr.score),14);
   await p.click('#endCalm'); await p.waitForTimeout(1500);
-  await p.click('#ceNew'); assert.equal(await p.evaluate(()=>__sr.calmTowerInfo().n),14,'one tap only asks'); assert.match(await p.textContent('#ceNew'),/again/i);
-  await p.click('#ceNew'); await p.waitForTimeout(600); assert.equal(await p.evaluate(()=>[__sr.state,__sr.score].join()),'playing,0','the second tap starts a fresh tower');
+  const slide=v=>p.evaluate(v=>{ const r=document.getElementById('crSlide'); r.value=v; r.dispatchEvent(new Event('input',{bubbles:true})); if(v<98) r.dispatchEvent(new Event('change',{bubbles:true})); },v);
+  await p.click('#ceNew'); await p.waitForTimeout(200);
+  assert.equal(await p.isVisible('#calmReset'),true,'starting over asks first'); assert.match(await p.textContent('#crText'),/14 blocks/);
+  await p.click('#crCancel'); await p.waitForTimeout(200);
+  assert.equal(await p.isVisible('#calmReset'),false); assert.equal(await p.evaluate(()=>__sr.calmTowerInfo().n),14,'Cancel keeps the tower');
+  await p.click('#ceNew'); await p.waitForTimeout(200); await slide(60); await p.waitForTimeout(400);
+  assert.equal(await p.evaluate(()=>[__sr.calmTowerInfo().n,+document.getElementById('crSlide').value]).then(a=>a.join()),'14,0','a half slide springs back and changes nothing');
+  await slide(100); await p.waitForTimeout(700);
+  assert.equal(await p.evaluate(()=>[__sr.state,__sr.score].join()),'playing,0','sliding all the way starts a fresh tower');
+  await p.click('#endCalm'); await p.waitForTimeout(1500); await p.evaluate(()=>__sr.closeThemesNow()); await p.waitForTimeout(200);
+  await p.evaluate(()=>{ __sr.S.calmTower={r:[[.3,.4,6]],n:6,secs:60}; }); await p.click('#play'); await p.waitForTimeout(300);
+  await p.click('[data-cm="start:new"]'); await p.click('#cmGo'); await p.waitForTimeout(200);
+  assert.equal(await p.isVisible('#calmReset'),true,'choosing Start a new one and BEGIN asks too');
+  await p.evaluate(()=>history.back()); await p.waitForTimeout(300); assert.equal(await p.isVisible('#calmReset'),false,'Back cancels'); assert.equal(await p.evaluate(()=>__sr.calmTowerInfo().n),5);
+  await p.click('#cmGo'); await p.waitForTimeout(200); await slide(100); await p.waitForTimeout(700); assert.equal(await p.evaluate(()=>__sr.score),0);
   assert.equal(await p.evaluate(()=>__sr.calmTowerInfo()),null);
   // a hand-edited save cannot break it
   const bad=await p.evaluate(()=>{ const s=__sr; s.S.calmTower={b:[[5,5],'x',[.2,.4],[.2,.4]],secs:-4}; return 1; });

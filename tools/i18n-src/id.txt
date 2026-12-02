@@ -1128,3 +1128,68 @@
 1128|Bangku kayu
 1129|Tamanmu penuh. Simpan sesuatu dulu.
 1130|Geser untuk melihat-lihat. Ketuk Bangun untuk menaruh benda pertama, atau Tanam untuk menabur benih.
+1131|{n} tempat
+1132|{x} menyukainya.
+1133|{x} sudah kenyang.
+1134|{x} suka sekali {y}!
+1135|Agak lapar
+1136|Beri
+1137|Perbesar
+1138|Pot bonsai
+1139|Rak buku
+1140|Wortel
+1141|Pilih makanan
+1142|Puas
+1143|Pengiriman
+1144|Ikan
+1145|Akuarium
+1146|Bantal duduk
+1147|Sekat lipat
+1148|Makanan
+1149|Kenyang dan senang
+1150|Perabot
+1151|Kasur futon
+1152|Taman
+1153|Masuk
+1154|Masuk untuk menghiasnya, atau pindahkan ke tempat lain di taman.
+1155|Lukisan gantung
+1156|Kotatsu
+1157|Level {n} · {a} dari {b} tempat terpakai
+1158|Level {n}: muat {m} barang.
+1159|Suka: {x}
+1160|Meja pendek
+1161|Perbesar rumah
+1162|Mochi
+1163|Pindahkan
+1164|RUMAHKU
+1165|Belum ada makanan. Beli di bawah.
+1166|Tidak ada kiriman. Pesan sesuatu dari Perabot.
+1167|Sedang menuju rumahmu.
+1168|Pesan perabot
+1169|Dipesan! {x} tiba dalam {n} mnt.
+1170|Lampu kertas
+1171|Bayar sekarang; dikirim dalam 5–20 menit, meski kamu pergi.
+1172|Kasur hewan
+1173|Taruh
+1174|Tanaman pot
+1175|Onigiri
+1176|Karpet bundar
+1177|Campuran biji
+1178|Lapaaar sekali...
+1179|Ketuk hewan untuk memberinya makan. Yang lapar berbaring; makanan membuatnya senang.
+1180|Ketuk Simpan untuk mengosongkan tempat. Barang yang disimpan menunggu di sini.
+1181|Tikar tatami
+1182|Set teh
+1183|Peti kayu
+1184|Kamu bisa menunggu 8 kiriman sekaligus.
+1185|Kamu tidak punya {x}. Beli di bawah.
+1186|{x} milikmu sudah tiba!
+1187|Rumahmu sudah paling besar.
+1188|Rumahmu lebih besar! Sekarang muat {n} barang.
+1189|Kamarmu
+1190|Kamarmu penuh. Perbesar rumah atau simpan sesuatu.
+1191|Awal yang baru. Santai saja.
+1192|Geser untuk mengulang
+1193|Mulai lagi
+1194|Mulai lagi dari 0?
+1195|Menaramu yang {n} blok akan dihapus. Ini tidak bisa dibatalkan.

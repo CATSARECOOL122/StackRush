@@ -1128,3 +1128,68 @@
 1128|Ahşap bank
 1129|Bahçen dolu. Önce bir şey kaldır.
 1130|Etrafa bakmak için kaydır. İlk parçanı koymak için İnşa et'e, tohum ekmek için Ek'e dokun.
+1131|{n} yer
+1132|{x} beğendi.
+1133|{x} zaten tok.
+1134|{x}, {y} bayılıyor!
+1135|Biraz aç
+1136|Böğürtlen
+1137|Büyüt
+1138|Bonsai saksısı
+1139|Kitaplık
+1140|Havuç
+1141|Yemek seç
+1142|Memnun
+1143|Teslimatlar
+1144|Balık
+1145|Akvaryum
+1146|Minder
+1147|Paravan
+1148|Yemek
+1149|Tok ve mutlu
+1150|Mobilya
+1151|Futon
+1152|Bahçe
+1153|İçeri gir
+1154|Döşemek için içeri gir ya da bahçede başka bir yere taşı.
+1155|Asma tablo
+1156|Kotatsu
+1157|Seviye {n} · {b} yerden {a} dolu
+1158|Seviye {n}: {m} eşyalık yer.
+1159|Sever: {x}
+1160|Alçak masa
+1161|Büyüt
+1162|Mochi
+1163|Taşı
+1164|EVİM
+1165|Henüz yemek yok. Aşağıdan satın al.
+1166|Yolda bir şey yok. Mobilya'dan sipariş ver.
+1167|Evine doğru yolda.
+1168|Mobilya sipariş et
+1169|Sipariş verildi! {x} {n} dk içinde geliyor.
+1170|Kâğıt lamba
+1171|Şimdi öde; sen yokken bile 5-20 dakikada gelir.
+1172|Evcil hayvan yatağı
+1173|Yerleştir
+1174|Saksı bitkisi
+1175|Pirinç topu
+1176|Yuvarlak halı
+1177|Tohum karışımı
+1178|Çooook aç...
+1179|Beslemek için bir hayvana dokun. Aç olanlar uzanır; yemek onları mutlu eder.
+1180|Yer açmak için Kaldır'a dokun. Kaldırılanlar burada bekler.
+1181|Tatami
+1182|Çay takımı
+1183|Ahşap sandık
+1184|Aynı anda 8 teslimat bekleyebilirsin.
+1185|Hiç {x} yok. Aşağıdan satın al.
+1186|{x} geldi!
+1187|Evin olabilecek en büyük boyutta.
+1188|Evin büyüdü! Artık {n} eşyalık yer var.
+1189|Odan
+1190|Odan dolu. Evini büyüt ya da bir şey kaldır.
+1191|Yepyeni bir başlangıç. Acele etme.
+1192|Sıfırlamak için kaydır
+1193|Baştan başla
+1194|0 dan baştan başlansın mı?
+1195|{n} blokluk kulen silinecek. Bu geri alınamaz.

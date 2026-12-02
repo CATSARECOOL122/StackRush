@@ -351,3 +351,12 @@ One pack a day: three cosmetics you don't own yet (300 to 1,100 coins in the sho
 - **Pixel mode**: one tap renders the whole garden as chunky pixel art.
 - Calm has a **Speed** choice (Slow, Medium, Brisk).
 (`tests/garden.test.js`)
+
+### House, furniture deliveries, food and hunger
+- **The tea house**: tap it to go inside (or move it). Five sizes (4, 7, 10, 14, 18 spots; 150 to 1,000 petals to grow). 16 pieces of furniture are *ordered* with petals and delivered 5 to 20 minutes later (up to 8 on the way, even while the app is closed). Put things away any time; a bigger house takes them out of storage.
+- **Food**: rice balls, carrots, berries, seed mix, fish and mochi, bought with petals into a pantry. Each animal has two favourites (they fill 1.5x and get extra hearts).
+- **Hunger**: a bar above every animal drains from full to empty over about 36 hours. Below a quarter the animal lies down with a "Sooo hungry..." bubble; tapping it opens its card (food to choose, or food to buy). Animals never get sick, never leave and never come to harm.
+- **Starting over** in Calm clears the tower only after a slide-to-confirm (Cancel and Back keep it).
+
+### Fix: Calm towers stuck at 1,999 (December 2026)
+Saved towers were cut to 2,000 blocks. Towers are now saved as compact runs with no reachable limit, and any tower that had been cut is restored once to the player's recorded best height.
