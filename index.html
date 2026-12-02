@@ -846,6 +846,25 @@ body.calmmode #menu .mrow .calmcard{flex:0 0 auto;padding:6px 10px} body.calmmod
 .ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .gcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px 8px;border-radius:18px;background:linear-gradient(180deg,#ffffff14,#ffffff06);border:1px solid #ffffff1f;text-align:center}
 .gcard.own{border-color:#ffc6d966}
+.gtools{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 118px);z-index:3;display:flex;flex-direction:column;gap:10px}
+.gtool{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;background:#00000059;border:1px solid #ffffff33;color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;touch-action:manipulation;transition:transform .15s,background .2s,opacity .2s;box-shadow:0 4px 14px #0003}
+.gtool:active{transform:scale(.9)} .gtool .ic{width:20px;height:20px} .gtool.off{opacity:.62;background:#0000004d}
+#garden.inhouse .gtools,#garden.sheeton .gtools,#garden.placing .gtools{display:none}
+#garden.photo .topbar,#garden.photo .gbar,#garden.photo .garea,#garden.photo .gtools,#garden.photo .grot,#garden.photo .gsheet{display:none!important}
+.gphoto{position:absolute;inset:0;z-index:5;pointer-events:none}
+.gphoto>*{pointer-events:auto}
+.gphoto #gPhX{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 14px)}
+.gphbar{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);display:flex;gap:10px;padding:8px;border-radius:999px;background:#00000059;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 26px #0004;animation:gphIn .35s cubic-bezier(.2,.9,.3,1.2)}
+.gphbar .btn{display:flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;white-space:nowrap} .gphbar .ic{width:18px;height:18px}
+@keyframes gphIn{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.gflash{position:absolute;inset:0;z-index:6;background:#fff;opacity:0;pointer-events:none}
+.gflash.go{animation:gflash .45s ease-out}
+@keyframes gflash{0%{opacity:.85}100%{opacity:0}}
+.petcard .pkind{display:block;font-size:12px;opacity:.7;margin:-2px 0 4px}
+.pname{display:flex;align-items:center;gap:10px;margin:10px 2px 4px;padding:6px 6px 6px 14px;border-radius:14px;background:#ffffff0f;border:1px solid #ffffff1f}
+.pname span{font-size:13px;opacity:.75;flex:none}
+.pname input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:inherit;font:inherit;font-size:16px;padding:8px 4px}
+.pname:focus-within{border-color:#ffc6d999;background:#ffffff17}
 .gcard .vhint{font-size:11px;line-height:1.25;opacity:.72;padding:0 2px}
 .gcard.vis b{min-height:1.4em}
 .gcard.vis:not(.own) b{opacity:.55;letter-spacing:.12em}
@@ -889,14 +908,14 @@ body.calmmode #menu .mrow .calmcard{flex:0 0 auto;padding:6px 10px} body.calmmod
 @keyframes grotIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translateX(-50%)}}
 @media (orientation:portrait){ body:not(.tablet) #garden.inhouse .grot{display:inline-flex} }
 #garden.inhouse.sheeton .grot{display:none!important}
-@media (orientation:landscape) and (max-height:520px){ #garden .topbar{padding-top:calc(env(safe-area-inset-top) + 4px);padding-bottom:4px} #garden .topbar h2{font-size:16px} .gbar{padding-top:4px;padding-bottom:calc(env(safe-area-inset-bottom) + 4px)} .gbar button{min-height:44px;flex-direction:row;gap:6px} .garea{top:calc(env(safe-area-inset-top) + 50px)} .gsheet{max-height:86%} }
+@media (orientation:landscape) and (max-height:520px){ #garden .topbar{padding-top:calc(env(safe-area-inset-top) + 4px);padding-bottom:4px} #garden .topbar h2{font-size:16px} .gbar{padding-top:4px;padding-bottom:calc(env(safe-area-inset-bottom) + 4px)} .gbar button{min-height:44px;flex-direction:row;gap:6px} .garea{top:calc(env(safe-area-inset-top) + 50px)} .gtools{top:calc(env(safe-area-inset-top) + 50px)} .gsheet{max-height:86%} }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#f6b93b" stroke="#d98e0a" stroke-width="1.5"/><circle cx="12" cy="12" r="7.2" fill="none" stroke="#ffe08a" stroke-width="1.4"/><path d="M12 7.4v9.2M14.4 9.7c-.4-.9-1.3-1.4-2.4-1.4-1.3 0-2.4.7-2.4 1.8 0 2.4 4.8 1.2 4.8 3.7 0 1.1-1.1 1.9-2.4 1.9-1.2 0-2.1-.5-2.5-1.5" fill="none" stroke="#a86a00" stroke-width="1.5"/></symbol>
 <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></symbol>
-<symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.4"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.5l-5.7 3 1.2-6.4L2.8 9.6l6.4-.9z"/></symbol>
 <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2.5 9.5 4.8L12 12 2.5 7.3z"/><path d="m2.5 12 9.5 4.8 9.5-4.8"/><path d="m2.5 16.7 9.5 4.8 9.5-4.8"/></symbol>
 <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></symbol>
@@ -1012,6 +1031,9 @@ body.calmmode #menu .mrow .calmcard{flex:0 0 auto;padding:6px 10px} body.calmmod
       <canvas id="gcv" aria-label="Your garden"></canvas>
       <div class="garea" id="gArea"></div>
       <div class="grot" id="gRot"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Turn your phone sideways for more space</span></div>
+      <div class="gtools" id="gTools"><button id="gSnd" class="gtool" aria-pressed="true" aria-label="Garden sounds"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg></button><button id="gShot" class="gtool" aria-label="Photo mode"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></button></div>
+      <div id="gPhoto" class="gphoto hidden"><button id="gPhX" class="gtool" aria-label="Close photo mode"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><div class="gphbar"><button id="gPhSave" class="btn"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Save picture</span></button><button id="gPhShare" class="btn primary"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg><span>Share</span></button></div></div>
+      <div id="gFlash" class="gflash"></div>
       <div id="gPlaceBar" class="gplace hidden"><button id="gCancel" class="btn">Cancel</button><button id="gPutAway" class="btn hidden">Put away</button><button id="gOk" class="btn primary">Place here</button></div>
       <div id="gSheet" class="gsheet hidden"><button id="gSheetClose" class="gsx" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg></button><div id="gSheetBody"></div></div>
     </div>
@@ -4876,7 +4898,15 @@ function natureStart(kind){
   let level=.2, iv=null;
   const drop=()=>{ if(!nat || a.state!=='running') return; const t0=a.currentTime, o=a.createOscillator(), og=a.createGain(); o.type='sine'; o.frequency.setValueAtTime(1500+Math.random()*2600,t0); og.gain.setValueAtTime(0,t0); og.gain.linearRampToValueAtTime(.011,t0+.004); og.gain.exponentialRampToValueAtTime(.0001,t0+.06); o.connect(og); og.connect(master); o.start(t0); o.stop(t0+.08); };
   const chirp=()=>{ if(!nat || a.state!=='running' || Math.random()<.35) return; const t0=a.currentTime, f=4100+Math.random()*500; for(let k=0;k<3;k++){ const o=a.createOscillator(), og=a.createGain(), s=t0+k*.085; o.type='sine'; o.frequency.value=f; og.gain.setValueAtTime(0,s); og.gain.linearRampToValueAtTime(.007,s+.012); og.gain.exponentialRampToValueAtTime(.0001,s+.06); o.connect(og); og.connect(master); o.start(s); o.stop(s+.08); } };
-  if(kind==='rain'){ const s=noise(), hp=filt('highpass',650), lp=filt('lowpass',9500); s.connect(hp); hp.connect(lp); lp.connect(g); level=.2; iv=setInterval(drop,160); }
+  const bird=()=>{ if(!nat || a.state!=='running' || Math.random()<.45) return; const t0=a.currentTime+Math.random()*.3, out=a.createGain(); out.gain.value=.9; let pan=null; try{ pan=a.createStereoPanner(); pan.pan.value=Math.random()*1.4-.7; out.connect(pan); pan.connect(g); }catch(e){ out.connect(g); }
+    const note=(s,f0,f1,d,v)=>{ const o=a.createOscillator(), og=a.createGain(); o.type='sine'; o.frequency.setValueAtTime(f0,s); o.frequency.exponentialRampToValueAtTime(f1,s+d); og.gain.setValueAtTime(0,s); og.gain.linearRampToValueAtTime(v,s+Math.min(.02,d*.3)); og.gain.exponentialRampToValueAtTime(.0001,s+d); o.connect(og); og.connect(out); o.start(s); o.stop(s+d+.02); };
+    const r=Math.random(), b=2400+Math.random()*1800;
+    if(r<.4){ const n=2+(Math.random()*3|0); for(let k=0;k<n;k++) note(t0+k*.16,b*(1-k*.05),b*(.82-k*.05),.11,.05); }                       // tweet tweet
+    else if(r<.7){ for(let k=0;k<8;k++) note(t0+k*.045,b*1.3,b*1.2,.035,.03); }                                                            // a quick trill
+    else { note(t0,1300,2100,.55,.04); note(t0+.65,2600,1700,.09,.05); note(t0+.78,2600,1500,.12,.05); }                                      // a long whistle, then two notes
+    setTimeout(()=>{ try{ out.disconnect(); if(pan) pan.disconnect(); }catch(e){} },2600); };
+  if(kind==='birds'){ const s=noise(), bp=filt('bandpass',520,.7), w=a.createGain(); w.gain.value=.4; lfo(.06,.18,w.gain); lfo(.045,140,bp.frequency); s.connect(bp); bp.connect(w); w.connect(g); level=.22; iv=setInterval(bird,900); }
+  else if(kind==='rain'){ const s=noise(), hp=filt('highpass',650), lp=filt('lowpass',9500); s.connect(hp); hp.connect(lp); lp.connect(g); level=.2; iv=setInterval(drop,160); }
   else if(kind==='ocean'){ const s=noise(), lp=filt('lowpass',700,.4), w=a.createGain(); w.gain.value=.55; lfo(.085,.42,w.gain); s.connect(lp); lp.connect(w); w.connect(g);
     const s2=noise(), bp=filt('bandpass',2400,.5), w2=a.createGain(); w2.gain.value=.05; lfo(.085,.05,w2.gain); s2.connect(bp); bp.connect(w2); w2.connect(g); level=.5; }
   else if(kind==='wind'){ const s=noise(), bp=filt('bandpass',420,.9), w=a.createGain(); w.gain.value=.7; lfo(.055,220,bp.frequency); lfo(.07,.3,w.gain); s.connect(bp); bp.connect(w); w.connect(g); level=.5; }
@@ -4886,13 +4916,14 @@ function natureStart(kind){
   nat={kind,g,a,src,iv}; return true;
 }
 function calmAudioSync(){
-  const want=(calmOn() && !S.mute && !document.hidden && (state==='menu' || mode==='calm') && S.calmCfg.nature!=='off') ? S.calmCfg.nature : '';
+  const gOpen=!$('garden').classList.contains('hidden');
+  const want=(S.mute || document.hidden) ? '' : gOpen ? gAmbKind() : (calmOn() && (state==='menu' || mode==='calm') && S.calmCfg.nature!=='off') ? S.calmCfg.nature : '';     // the garden has its own sounds while it is open
   if(want===(nat?nat.kind:'')) return;
   natureStop(); if(want) natureStart(want);                                               // (before the first tap the browser keeps audio asleep: the next sync, on a tap, starts it)
 }
 setInterval(()=>{ try{ calmAudioSync(); }catch(e){} },1500);
 document.addEventListener('visibilitychange',()=>{ try{ calmAudioSync(); }catch(e){} });
-for(const type of ['pointerup','touchend','keydown']) addEventListener(type,()=>{ try{ if(calmOn() && !nat) setTimeout(calmAudioSync,60); }catch(e){} },{capture:true,passive:true});
+for(const type of ['pointerup','touchend','keydown']) addEventListener(type,()=>{ try{ if((calmOn() || !$('garden').classList.contains('hidden')) && !nat) setTimeout(calmAudioSync,60); }catch(e){} },{capture:true,passive:true});
 /* ---- soft sounds: a wind chime for every landing instead of the game's beeps ---- */
 const CALM_NOTES=[0,2,4,7,9,12,14,16,19];
 const calmSfx={
@@ -5027,9 +5058,9 @@ const gv={w:0,h:0,d:1,hy:0};
 const gAreaOf=x=>Math.floor(x);
 function gScreen(x,y){ const sy=gv.hy+(gv.h-gv.hy)*(.07+.9*y), f=(.62+.95*y)*1.35; return [(x-gCam)*gv.w,sy,f*gv.uw/400]; }
 function gWorld(px,py){ const y=clamp(((py-gv.hy)/(gv.h-gv.hy)-.07)/.9,0,1); return [px/gv.w+gCam,y]; }
-function openGarden(from){ gFrom=from||'menu'; gView='garden'; gArrivals(true); const G0=gState(); gMigrate(); G0.items=G0.items.filter(i=>GCAT[i.k] && GCAT[i.k][2]==='d'); G0.plants=G0.plants.filter(i=>GROW[i.k]); for(const k of Object.keys(G0.pets)) if(!GCAT[k]||GCAT[k][2]!=='a') delete G0.pets[k]; for(const k of Object.keys(G0.inv)) if(!GCAT[k]||!G0.inv[k]) delete G0.inv[k]; if(G0.food) for(const k of Object.keys(G0.food)) if(!GFOOD[k]||!G0.food[k]) delete G0.food[k]; gHomes(); for(const b of Object.keys(G0.homes)){ if(!BUILDINGS[b]){ delete G0.homes[b]; continue; } const B=gB(b); B.rooms=B.rooms.filter(r=>ROOMS[r.t]); if(!B.rooms.length) B.rooms=[{t:'living',lvl:1,furn:[]}]; for(const r of B.rooms){ r.lvl=clamp(r.lvl|0,1,HOUSE_LV.length); r.furn=r.furn.filter(k=>GFURN[k]); } B.orders=B.orders.filter(o=>GFURN[o.k]); for(const k of Object.keys(B.inv)) if(!GFURN[k]||!B.inv[k]) delete B.inv[k]; } for(const p of Object.values(G0.pets)) if(p.in && !BUILDINGS[p.in]) delete p.in; hideAll(); $('garden').classList.remove('hidden'); gSyncOpen(); gMode=null; gHold=null; gSheet=''; gFx=[]; renderGardenUI(); cancelAnimationFrame(gRaf); gLastT=0; gRaf=requestAnimationFrame(gLoop); sfx.tap(); { const sk=new Date(gNow()).getFullYear()+gSeason(); if(G0.seasonSeen && G0.seasonSeen!==sk) toast(({spring:tr('Spring has come to your garden'),summer:tr('Summer has come to your garden'),autumn:tr('Autumn has come to your garden'),winter:tr('Winter has come to your garden')})[gSeason()],2600); G0.seasonSeen=sk; }
+function openGarden(from){ gFrom=from||'menu'; gView='garden'; gArrivals(true); const G0=gState(); gMigrate(); G0.items=G0.items.filter(i=>GCAT[i.k] && GCAT[i.k][2]==='d'); G0.plants=G0.plants.filter(i=>GROW[i.k]); for(const k of Object.keys(G0.pets)) if(!GCAT[k]||GCAT[k][2]!=='a') delete G0.pets[k]; for(const k of Object.keys(G0.inv)) if(!GCAT[k]||!G0.inv[k]) delete G0.inv[k]; if(G0.food) for(const k of Object.keys(G0.food)) if(!GFOOD[k]||!G0.food[k]) delete G0.food[k]; gHomes(); for(const b of Object.keys(G0.homes)){ if(!BUILDINGS[b]){ delete G0.homes[b]; continue; } const B=gB(b); B.rooms=B.rooms.filter(r=>ROOMS[r.t]); if(!B.rooms.length) B.rooms=[{t:'living',lvl:1,furn:[]}]; for(const r of B.rooms){ r.lvl=clamp(r.lvl|0,1,HOUSE_LV.length); r.furn=r.furn.filter(k=>GFURN[k]); } B.orders=B.orders.filter(o=>GFURN[o.k]); for(const k of Object.keys(B.inv)) if(!GFURN[k]||!B.inv[k]) delete B.inv[k]; } for(const p of Object.values(G0.pets)) if(p.in && !BUILDINGS[p.in]) delete p.in; hideAll(); $('garden').classList.remove('hidden'); gSyncOpen(); gMode=null; gHold=null; gSheet=''; gFx=[]; renderGardenUI(); cancelAnimationFrame(gRaf); gLastT=0; gRaf=requestAnimationFrame(gLoop); sfx.tap(); gPhoto(false); gVis=null; gVisNext=0; gGift=null; gGiftCheck(); gSyncSnd(); setTimeout(()=>{ try{ calmAudioSync(); }catch(e){} },80); { const sk=new Date(gNow()).getFullYear()+gSeason(); if(G0.seasonSeen && G0.seasonSeen!==sk) toast(({spring:tr('Spring has come to your garden'),summer:tr('Summer has come to your garden'),autumn:tr('Autumn has come to your garden'),winter:tr('Winter has come to your garden')})[gSeason()],2600); G0.seasonSeen=sk; }
   if(!S.tips.garden){ S.tips.garden=1; save(); setTimeout(()=>toast(tr('Swipe to look around. Tap Build to place your first piece, or Plant to sow a seed.'),5200),700); } }
-function closeGarden(){ if(gSheet){ gSheet=''; renderGardenUI(); return; } if(gView==='house'){ gLeaveHouse(); return; } if(gHold){ gCancel(); return; } cancelAnimationFrame(gRaf); gRaf=0; $('garden').classList.add('hidden'); if(gFrom==='end' && state==='over' && mode==='calm'){ hideAll(); $('calmEnd').classList.remove('hidden'); } else showMenu(); }
+function closeGarden(){ if(gSheet){ gSheet=''; renderGardenUI(); return; } if(gView==='house'){ gLeaveHouse(); return; } if(gHold){ gCancel(); return; } if(gPhotoOn){ gPhoto(false); return; } cancelAnimationFrame(gRaf); gRaf=0; $('garden').classList.add('hidden'); gVis=null; setTimeout(()=>{ try{ calmAudioSync(); }catch(e){} },80); if(gFrom==='end' && state==='over' && mode==='calm'){ hideAll(); $('calmEnd').classList.remove('hidden'); } else showMenu(); }
 /* the first garden (from the earlier version) turns into placed pieces */
 function gMigrate(){
   const G=gState(); if(!S.garden || !S.garden.own || !S.garden.own.length) return;
@@ -5073,10 +5104,10 @@ function gFeed(id,food){
   const G=gState(), p=G.pets[id]; if(!p) return false;
   if(!food){ gSheet='pet:'+id; renderGardenUI(); return false; }                              // tapping an animal opens its card: choose food, or buy some
   G.food=G.food||{}; if(!(G.food[food]>0)){ toast(tr('You have no {x}. Buy some below.',{x:tr(GFOOD[food][0])})); return false; }
-  const now=gFull(p); if(now>=99){ p.hearts=performance.now(); toast(tr('{x} is already full.',{x:tr(GCAT[id][0])}),1600); return false; }
+  const now=gFull(p); if(now>=99){ p.hearts=performance.now(); toast(tr('{x} is already full.',{x:petName(id)}),1600); return false; }
   const liked=(PET_LIKES[id]||[]).includes(food); G.food[food]--; if(!G.food[food]) delete G.food[food];
   p.full=Math.min(100,now+GFOOD[food][2]*(liked?1.5:1)); p.ft=gNow(); p.fed=today(); p.hearts=performance.now(); p.likes=liked?performance.now():0; save();
-  calmSfx.perfect(liked?5:3); vib(12); toast(liked?tr('{x} loves {y}!',{x:tr(GCAT[id][0]),y:tr(GFOOD[food][0])}):tr('{x} enjoyed that.',{x:tr(GCAT[id][0])}),1800); renderGardenUI(); return true;
+  calmSfx.perfect(liked?5:3); vib(12); toast(liked?tr('{x} loves {y}!',{x:petName(id),y:tr(GFOOD[food][0])}):tr('{x} enjoyed that.',{x:petName(id)}),1800); renderGardenUI(); return true;
 }
 /* ---- the house: go inside the tea house, furnish it, make it bigger. Furniture is ordered and arrives 5 to 20 minutes later ---- */
 const GFURN={ // name, petals, delivery minutes, group
@@ -5469,7 +5500,7 @@ function gPick(p){ if(gStage(p)!==3) return false; const n=GROW[p.k][4]; p.picke
 /* ---- the controls around the scene ---- */
 function renderGardenUI(){
   const G=gState(), inH=gView==='house', B=gB(), R=gRoom(); $('gPetals').innerHTML=`${I('petal')} ${nf(S.petals||0)}`;
-  $('garden').classList.toggle('inhouse',inH); $('gTitle').textContent=inH?ucase(tr(BUILDINGS[gBld])):tr('MY GARDEN');
+  $('garden').classList.toggle('inhouse',inH); $('garden').classList.toggle('placing',!!gHold); $('gTitle').textContent=inH?ucase(tr(BUILDINGS[gBld])):tr('MY GARDEN');
   const area=clamp(Math.floor(gCam+.5),0,G.areas-1), used=R.furn.filter(k=>!WALL_ITEMS.includes(k)).length;
   const wx=wxNow(), dn=new Date(gNow()), hr0=dn.getHours()+dn.getMinutes()/60, sfx2=` · ${seasonName(gSeason())} · ${tr(WX_NAMES[wx.k])}`+((hr0>=19||hr0<6)?` · ${tr(moonName(moonPhase(gNow())))}`:'');
   $('gArea').textContent=inH?`${tr(ROOMS[R.t][0])} · ${tr('Level {n} · {a} of {b} spots used',{n:R.lvl,a:used,b:slotsOf(R)})}`:tr(GAREAS[area%GAREAS.length])+(area>=GAREAS.length?' '+(Math.floor(area/GAREAS.length)+1):'')+sfx2;
@@ -5486,7 +5517,8 @@ function renderGardenUI(){
   const builtB=Object.keys(BUILDINGS).filter(b=>G.items.some(i=>i.k===b) || (G.homes && G.homes[b]));
   let h='';
   if(tab.startsWith('pet:')){ const id=tab.slice(4), p=G.pets[id]; if(!p){ gSheet=''; return renderGardenUI(); } const v=gFull(p), likes=PET_LIKES[id]||[], have=Object.entries(G.food||{}).filter(([,n])=>n>0);
-    h+=`<div class="petcard"><canvas class="gico" data-ico="${id}" width="128" height="128"></canvas><div><b>${tr(GCAT[id][0])}</b>${bar(v)}<span class="pmood">${tr(gMood(v))}</span><small>${tr('Loves: {x}',{x:likes.map(k=>tr(GFOOD[k][0])).join(', ')})}</small></div></div>`;
+    h+=`<div class="petcard"><canvas class="gico" data-ico="${id}" width="128" height="128"></canvas><div><b>${petName(id)}</b>${p.name?`<span class="pkind">${tr(GCAT[id][0])}</span>`:''}${bar(v)}<span class="pmood">${tr(gMood(v))}</span><small>${tr('Loves: {x}',{x:likes.map(k=>tr(GFOOD[k][0])).join(', ')})}</small></div></div>`;
+    h+=`<label class="pname"><span>${tr('Name')}</span><input id="gPetName" data-id="${id}" maxlength="16" autocomplete="off" enterkeyhint="done" placeholder="${gEsc(tr('Give them a name'))}" value="${p.name?gEsc(p.name):''}"></label>`;
     if(id!=='koi'){ h+='<div class="petacts">'; if(p.in) h+=`<button class="btn" data-gb="petout" data-id="${id}">${I('leaf')} ${tr('Go out to the garden')}</button>`; for(const b of builtB) if(p.in!==b) h+=`<button class="btn" data-gb="petin" data-id="${id}" data-b="${b}">${I('home')} ${tr('Go inside the {x}',{x:tr(BUILDINGS[b])})}</button>`; if(!builtB.length) h+=`<span class="sub">${tr('Build a tea house or a cabin, and your animals can come inside.')}</span>`; h+='</div>'; }
     h+=`<div class="tabh">${have.length?tr('Choose food'):tr('No food yet. Buy some below.')}</div>`;
     if(have.length) h+=`<div class="ggrid">`+have.map(([k,n])=>card('food:'+k,`${tr(GFOOD[k][0])} <small>×${n}</small>`,`<button class="btn gfeed" data-gb="feed" data-id="${id}" data-f="${k}">${likes.includes(k)?I('heart')+' ':''}${tr('Feed')}</button>`)).join('')+'</div>';
@@ -5527,6 +5559,12 @@ $('gSheetBody').addEventListener('click',e=>{ const b=e.target.closest('[data-gb
   else if(a==='enter') gEnterHouse(gHouseTapped?gHouseTapped.k:'house'); else if(a==='room') gGoRoom(+b.dataset.i); else if(a==='buyroom') gBuyRoom(id); else if(a==='petin') gPetInside(id,b.dataset.b); else if(a==='petout') gPetInside(id,null); else if(a==='porder') gOrder(id,b.dataset.b); else if(a==='movehouse'){ const G=gState(), o=gHouseTapped; if(o){ G.items.splice(G.items.indexOf(o),1); gHold={k:o.k,x:o.x,y:o.y,ox:o.x,oy:o.y,fromInv:false}; gMode='move'; gSheet=''; sfx.tap(); renderGardenUI(); } }
   else if(a==='order') gOrder(id); else if(a==='away') gFurnAway(+b.dataset.i); else if(a==='fplace') gFurnPlace(id); else if(a==='expand') gExpand(); });
 let gHouseTapped=null;
+$('gSheetBody').addEventListener('change',e=>{ const t=e.target; if(t.id!=='gPetName') return; const id=t.dataset.id, old=gState().pets[id]&&gState().pets[id].name||''; gRename(id,t.value); const nw=gState().pets[id]&&gState().pets[id].name||''; if(nw!==old){ if(nw) toast(tr('Say hello to {x}!',{x:gEsc(nw)}),1800); sfx.tap(); renderGardenUI(); } });
+$('gSheetBody').addEventListener('keydown',e=>{ if(e.target.id==='gPetName' && e.key==='Enter'){ e.preventDefault(); e.target.blur(); } });
+$('gSnd').onclick=()=>{ const G=gState(); G.sound=G.sound===false; save(); gSyncSnd(); calmAudioSync(); sfx.tap(); toast(G.sound?tr('Garden sounds on'):tr('Garden sounds off'),1400); };
+$('gShot').onclick=()=>{ sfx.tap(); gPhoto(true); };
+$('gPhX').onclick=()=>{ sfx.tap(); gPhoto(false); };
+$('gPhSave').onclick=()=>gPhotoSave(); $('gPhShare').onclick=()=>gPhotoShare();
 $('gSheetClose').onclick=()=>{ sfx.tap(); gSheet=''; renderGardenUI(); };
 $('gOk').onclick=()=>gPlace(); $('gCancel').onclick=()=>{ sfx.tap(); gCancel(); }; $('gPutAway').onclick=()=>gPutAway();
 $('closeGarden').onclick=()=>{ sfx.tap(); closeGarden(); };
@@ -5544,10 +5582,11 @@ $('gPix').onclick=()=>{ const G=gState(); G.pixel=!G.pixel; save(); sfx.tap(); r
   cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',()=>{ down=null; });
 }
 function gTap(px,py){
-  const G=gState(), tt=performance.now()/1000;
+  const G=gState(), tt=performance.now()/1000; if(gPhotoOn) return;
   if(gView==='house'){ const geo=gRoomGeo(gv.w,gv.h,gRoom().lvl); for(const [id,p] of Object.entries(G.pets)){ if(p.in!==gBld || (p.room||0)!==gB().cur) continue; gSheet='pet:'+id; sfx.tap(); renderGardenUI(); return; } gSheet='room'; sfx.tap(); renderGardenUI(); return; }
   if(gHold){ const [wx,wy]=gWorld(px,py); gHold.x=wx; gHold.y=clamp(wy,.02,.98); return; }
   const gt=gDraw.gate; if(gt && px>=gt[0]-8 && px<=gt[0]+gt[2]+8 && py>=gt[1]-8 && py<=gt[1]+gt[3]+8){ gUnlockArea(); return; }
+  if(gGiftTap(px,py)) return;
   if(gVisTap(px,py)) return;
   for(const [id,p] of Object.entries(G.pets)){ if(p.in) continue; const q=gPetPos(id,p,tt), [sx,sy,f]=gScreen(q[0],q[1]); if(Math.hypot(px-sx,(py-(sy-12*f)))<34*f+12){ gFeed(id); return; } }
   let best=null,bd=1e9;
@@ -5715,6 +5754,46 @@ function gVisIcon(c,k,seen){
   gVisitor(x,k,k==='moth'?.0714:.157,{night:0},0,{}); if(!seen){ x.setTransform(1,0,0,1,0,0); x.globalCompositeOperation='source-in'; x.fillStyle='rgba(60,70,96,.3)'; x.fillRect(0,0,128,128); } g.drawImage(t,0,0);
   if(!seen){ g.fillStyle='rgba(60,70,90,.55)'; g.font='700 34px Newsreader,Georgia,serif'; g.textAlign='center'; g.fillText('?',100,36); }
 }
+/* ---- names for your animals (kept on this device only) ---- */
+function gEsc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+function gCleanName(s){ return String(s||'').replace(/[\u0000-\u001f\u007f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16); }
+function petName(id){ const p=gState().pets[id]; return p && p.name ? gEsc(p.name) : tr(GCAT[id][0]); }
+function gRename(id,name){ const p=gState().pets[id]; if(!p) return false; const n=gCleanName(name); if(n) p.name=n; else delete p.name; save(); return true; }
+/* ---- garden sounds: birdsong by day, crickets at night, rain or wind with the weather. On unless you turn them off ---- */
+function gAmbKind(){ const G=gState(); if(G.sound===false) return ''; const wx=wxNow().k, d=new Date(gNow()), night=gLight(d.getHours()+d.getMinutes()/60).night;
+  if(wx==='rain'||wx==='storm') return 'rain'; if(wx==='snow') return 'wind'; return night>.5?'night':'birds'; }
+function gSyncSnd(){ const on=gState().sound!==false, b=$('gSnd'); b.classList.toggle('off',!on); b.setAttribute('aria-pressed',on?'true':'false'); b.querySelector('use').setAttribute('href',on?'#i-sound':'#i-mute'); }
+/* ---- photo mode: hide the buttons, then save or share a picture of your garden ---- */
+let gPhotoOn=false;
+function gPhoto(on){ gPhotoOn=!!on; $('garden').classList.toggle('photo',gPhotoOn); $('gPhoto').classList.toggle('hidden',!gPhotoOn); if(gPhotoOn){ gSheet=''; renderGardenUI(); } try{ dispatchEvent(new Event('resize')); }catch(e){} }
+function gPhotoCanvas(){ const src=$('gcv'), c=document.createElement('canvas'); c.width=src.width; c.height=src.height; const g=c.getContext('2d'); g.drawImage(src,0,0);
+  const s=Math.max(1,c.width/400), t='Stack Rush · '+tr('My garden'); g.font=`600 ${Math.round(12*s)}px Newsreader,Georgia,serif`; const tw=g.measureText(t).width, x=c.width-tw-14*s, y=c.height-14*s;
+  g.fillStyle='rgba(0,0,0,.32)'; g.beginPath(); g.roundRect?g.roundRect(x-10*s,y-15*s,tw+20*s,22*s,11*s):g.rect(x-10*s,y-15*s,tw+20*s,22*s); g.fill(); g.fillStyle='rgba(255,255,255,.92)'; g.fillText(t,x,y); return c; }
+function gPhotoBlob(){ return new Promise(res=>{ try{ gPhotoCanvas().toBlob(b=>res(b),'image/png'); }catch(e){ res(null); } }); }
+function gFlash(){ const f=$('gFlash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); tone(1320,.08,'sine',.05); tone(880,.12,'sine',.04,0,.06); }
+async function gPhotoSave(){ gFlash(); const b=await gPhotoBlob(); if(!b){ toast(tr('Could not save')); return; } const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='my-garden.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast(tr('Saved')); }
+async function gPhotoShare(){ gFlash(); const b=await gPhotoBlob(); if(!b){ toast(tr('Could not share')); return; } try{ const f=new File([b],'my-garden.png',{type:'image/png'}); if(navigator.canShare && navigator.canShare({files:[f]})) await navigator.share({files:[f],text:tr('Look at my garden in Stack Rush!')}); else await gPhotoSave(); }catch(e){ if(!(e&&e.name==='AbortError')) toast(tr('Could not share')); } }
+/* ---- a small gift waits in the garden once a day. Missed days never pile up and are never lost: there is just one today ---- */
+const GIFT_PETALS=3;
+let gGift=null;
+function gGiftCheck(){ const G=gState(); if(G.gift===today()){ gGift=null; return; } if(!gGift){ const a=clamp(Math.floor(gCam+.5),0,G.areas-1); gGift={x:a+.5,y:.72,t0:performance.now()/1000}; } }
+function gGiftDraw(g,tt,L){
+  const o=gGift, [sx,sy,f]=gScreen(o.x,o.y), t=tt-o.t0, pop=clamp(t/0.6,0,1), bob=Math.sin(tt*2.2)*2*f, n=L.night; o.sx=sx; o.sy=sy-16*f; o.f=f;
+  g.fillStyle='rgba(20,30,20,.2)'; g.beginPath(); g.ellipse(sx,sy,18*f,4.4*f,0,0,6.283); g.fill();
+  g.save(); g.translate(sx,sy-bob); g.scale(f*pop,f*pop); const D=(c,k=1)=>RGB(SH(c,(1-n*.35)*k));
+  if(n>.2){ g.globalCompositeOperation='lighter'; const q=g.createRadialGradient(0,-14,2,0,-14,40); q.addColorStop(0,`rgba(255,200,220,${.35*n})`); q.addColorStop(1,'rgba(255,200,220,0)'); g.fillStyle=q; g.fillRect(-40,-54,80,80); g.globalCompositeOperation='source-over'; }
+  const lin=(y0,y1,a,b)=>{ const q=g.createLinearGradient(0,y0,0,y1); q.addColorStop(0,a); q.addColorStop(1,b); return q; };
+  g.fillStyle=lin(-20,0,D([255,160,190]),D([226,110,150])); g.beginPath(); g.roundRect?g.roundRect(-15,-20,30,20,3):g.rect(-15,-20,30,20); g.fill();
+  g.fillStyle=lin(-27,-19,D([255,186,208]),D([240,136,170])); g.beginPath(); g.roundRect?g.roundRect(-17,-27,34,8,3):g.rect(-17,-27,34,8); g.fill();
+  g.fillStyle=D([255,236,160]); g.fillRect(-3,-27,6,27); g.fillRect(-17,-24.5,34,3.4);
+  g.fillStyle=D([255,226,120]); for(const s of [-1,1]){ g.beginPath(); g.ellipse(s*6,-31,6.4,3.6,s*.5,0,6.283); g.fill(); } g.fillStyle=D([240,200,90]); g.beginPath(); g.arc(0,-29,2.6,0,6.283); g.fill();
+  g.fillStyle='rgba(255,255,255,.3)'; g.fillRect(-13,-18,4,15);
+  g.restore();
+  for(let k=0;k<4;k++){ const a=tt*1.4+k*1.57, r=24*f, tw=.5+.5*Math.sin(tt*3+k*2); g.fillStyle=`rgba(255,250,220,${.8*tw})`; const x=sx+Math.cos(a)*r, y=sy-18*f+Math.sin(a)*r*.5-bob; g.fillRect(x-.7,y-3*f,1.4,6*f); g.fillRect(x-3*f,y-.7,6*f,1.4); }
+}
+function gGiftTap(px,py){ const o=gGift; if(!o || o.sx==null || Math.hypot(px-o.sx,py-o.sy)>Math.max(30,28*(o.f||1))) return false;
+  const G=gState(); if(G.gift===today()){ gGift=null; return true; } G.gift=today(); S.petals=(S.petals||0)+GIFT_PETALS; gFx.push({k:'petal',x:o.x,y:o.y,n:GIFT_PETALS,t0:performance.now()}); gGift=null; save();
+  calmSfx.perfect(4); vib(14); toast(`${I('gift')} ${tr('A little gift from your garden')} ${I('petal')} +${GIFT_PETALS}`,2600); renderGardenUI(); return true; }
 function gDraw(tt,dt){
   const main=gSize(), PX=gv.pix?1/3:0; main.canvas.classList.toggle('pix',!!PX); let g=main; if(PX){ if(!gPixCv) gPixCv=document.createElement('canvas'); const pw=Math.ceil(gv.w*PX), ph=Math.ceil(gv.h*PX); if(gPixCv.width!==pw||gPixCv.height!==ph){ gPixCv.width=pw; gPixCv.height=ph; } g=gPixCv.getContext('2d'); }
   const G=gState(), w=gv.w, h=gv.h, hy=gv.hy, U=gv.uw/400, d=new Date(gNow()), hr=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600, L=gLight(hr), sky=gSky(hr), night=L.night;
@@ -5759,22 +5838,24 @@ function gDraw(tt,dt){
   const list=[]; for(const it of G.items) list.push({o:it,kind:'i'}); for(const p of G.plants) list.push({o:p,kind:'p'}); for(const [id,p] of Object.entries(G.pets)) if(id!=='koi' && !p.in){ const q=gPetPos(id,p,tt); list.push({o:{k:id,x:q[0],y:q[1],flip:q[2],pet:p},kind:'a'}); }
   if(gHold) list.push({o:gHold,kind:GCAT[gHold.k][2]==='p'?'p':'i',hold:true});
   if(gVis) list.push({o:{k:gVis.k,x:gVis.a.x,y:gVisPos(gVis,tt).y},kind:'v'});
+  if(gGift && !gPhotoOn) list.push({o:{k:'gift',x:gGift.x,y:gGift.y},kind:'g'});
   list.sort((a,b)=>(a.o.y-(['driveway','patio','pond','step','moss'].includes(a.o.k)?.2:0))-(b.o.y-(['driveway','patio','pond','step','moss'].includes(b.o.k)?.2:0)));
   const sunDx=clamp((hr-12.5)/6,-1,1), SEAS=gSeason();
   const ponds=G.items.filter(i=>i.k==='pond');
-  for(const e of list){ if(e.kind==='v'){ gVisDraw(g,gVis,tt,L); continue; } const o=e.o, [sx,sy,f]=gScreen(o.x,o.y); if(sx<-140*f||sx>w+140*f) continue;
+  for(const e of list){ if(e.kind==='v'){ gVisDraw(g,gVis,tt,L); continue; } if(e.kind==='g'){ gGiftDraw(g,tt,L); continue; } const o=e.o, [sx,sy,f]=gScreen(o.x,o.y); if(sx<-140*f||sx>w+140*f) continue;
     if(!['pond','step','moss','driveway','patio'].includes(o.k)){ g.fillStyle=`rgba(20,30,20,${.18*L.day+.08})`; g.beginPath(); g.ellipse(sx-sunDx*10*f,sy,(GSIZE[o.k]||18)*f*.55,(GSIZE[o.k]||18)*f*.14,0,0,6.283); g.fill(); }
     const pop=gFx.find(q=>q.k==='pop' && Math.abs(q.x-o.x)<1e-3 && Math.abs(q.y-o.y)<1e-3), pk=pop?clamp((performance.now()-pop.t0)/500,0,1):1, sc=f*(pop?(.6+.4*pk+Math.sin(pk*Math.PI)*.15):1);
     g.save(); g.translate(sx,sy); g.scale(sc,sc); if(o.flip) g.scale(-1,1); if(e.hold) g.globalAlpha=.85+.15*Math.sin(tt*6);
     if(e.kind==='p') gPlant(g,o,tt,L); else if(e.kind==='a') gAnimal(g,o.k,tt,o.pet,L); else { gItem(g,o.k,tt,L); if(SEAS==='winter' && !e.hold && o.k!=='pond'){ const c=gSnowCap(o.k); if(c){ g.globalAlpha=1-night*.4; g.drawImage(c.cv,c.x,c.y,c.w,c.h); g.globalAlpha=1; } } }
     g.restore();
     if(e.hold){ g.strokeStyle='rgba(255,255,255,.9)'; g.setLineDash([5,4]); g.lineWidth=1.5; g.beginPath(); g.ellipse(sx,sy,(GSIZE[o.k]||20)*f*.7,(GSIZE[o.k]||20)*f*.2,0,0,6.283); g.stroke(); g.setLineDash([]); }
-    if(e.kind==='a') gPetBar(g,sx,sy,f,o.k,o.pet,tt);
+    if(e.kind==='a' && !gPhotoOn) gPetBar(g,sx,sy,f,o.k,o.pet,tt);
+    if(e.kind==='a' && o.pet.name){ g.font=`600 ${Math.max(10,11*f)}px Newsreader,Georgia,serif`; g.textAlign='center'; g.fillStyle='rgba(0,0,0,.35)'; g.fillText(o.pet.name,sx+1,sy+13*f+1); g.fillStyle=`rgba(255,255,255,${.95-night*.2})`; g.fillText(o.pet.name,sx,sy+13*f); }
     if(e.kind==='p' && gStage(o)===3){ g.fillStyle=`rgba(255,255,255,${.5+.4*Math.sin(tt*3+o.x*9)})`; g.beginPath(); g.arc(sx+8*f,sy-30*f,2*f,0,6.283); g.fill(); }
   }
   // koi swim in the ponds
   if(G.pets.koi) for(const pd of ponds){ const [px,py,f]=gScreen(pd.x,pd.y); for(let k=0;k<3;k++){ const a=tt*.6+k*2.1, x=px+Math.cos(a)*26*f, y=py-9*f+Math.sin(a)*6*f; g.save(); g.translate(x,y); g.rotate(a+Math.PI/2); g.scale(f,f); g.fillStyle=k===1?'#fff6ee':'#ff8a3d'; g.beginPath(); g.ellipse(0,0,6,2.6,0,0,6.283); g.fill(); g.beginPath(); g.moveTo(-5,0); g.lineTo(-9,-2.6); g.lineTo(-9,2.6); g.fill(); if(k===1){ g.fillStyle='#ff6a2d'; g.beginPath(); g.arc(1.5,0,1.6,0,6.283); g.fill(); } g.restore(); } }
-  if(G.pets.koi) for(const pd of ponds.slice(0,1)){ const [px,py,f]=gScreen(pd.x,pd.y); gPetBar(g,px,py+20*f,f*.9,'koi',G.pets.koi,tt); }
+  if(G.pets.koi && !gPhotoOn) for(const pd of ponds.slice(0,1)){ const [px,py,f]=gScreen(pd.x,pd.y); gPetBar(g,px,py+20*f,f*.9,'koi',G.pets.koi,tt); }
   // warm light at night from lanterns and windows
   if(night>.15){ g.save(); g.globalCompositeOperation='lighter'; for(const it of G.items){ if(!['lantern','plants','house','pagoda','basin'].includes(it.k)) continue; if(it.k==='basin') continue; const [sx,sy,f]=gScreen(it.x,it.y), ly=sy-({lantern:22,plants:34,house:30,pagoda:50}[it.k])*f, r=({lantern:60,plants:70,house:110,pagoda:90}[it.k])*f;
       const lg=g.createRadialGradient(sx,ly,2,sx,ly,r); lg.addColorStop(0,`rgba(255,190,110,${.42*night})`); lg.addColorStop(1,'rgba(255,190,110,0)'); g.fillStyle=lg; g.fillRect(sx-r,ly-r,r*2,r*2); } g.restore(); }
@@ -5804,7 +5885,7 @@ function gDraw(tt,dt){
 function gOverlay(g,tt,night){
   const G=gState(), w=gv.w, h=gv.h, hy=gv.hy, U=gv.uw/400;
   // the next area: a misty gate you can open
-  { const gx=(G.areas-gCam)*w; if(gx>-60 && gx<w+60){ const c=gAreaCost(G.areas), can=(S.petals||0)>=c, mg=g.createLinearGradient(gx-50*U,0,gx+20*U,0); mg.addColorStop(0,'rgba(255,255,255,0)'); mg.addColorStop(1,`rgba(240,244,250,${.7-night*.3})`); g.fillStyle=mg; g.fillRect(gx-50*U,0,70*U,h);
+  { const gx=(G.areas-gCam)*w; if(gx>-60 && gx<w+60 && !gPhotoOn){ const c=gAreaCost(G.areas), can=(S.petals||0)>=c, mg=g.createLinearGradient(gx-50*U,0,gx+20*U,0); mg.addColorStop(0,'rgba(255,255,255,0)'); mg.addColorStop(1,`rgba(240,244,250,${.7-night*.3})`); g.fillStyle=mg; g.fillRect(gx-50*U,0,70*U,h);
       const by=hy+(h-hy)*.45; g.fillStyle=can?'rgba(255,198,217,.95)':'rgba(255,255,255,.85)'; g.strokeStyle='rgba(80,60,90,.25)'; g.lineWidth=1; const bw=118*U, bh=54*U, bx2=Math.min(w-bw-6,gx+8*U); g.beginPath(); g.roundRect?g.roundRect(bx2,by,bw,bh,14*U):g.rect(bx2,by,bw,bh); g.fill(); g.stroke();
       g.fillStyle='#4a3446'; g.textAlign='center'; g.font=`600 ${11*U}px Newsreader,Georgia,serif`; g.fillText(tr('New area'),bx2+bw/2,by+18*U); g.font=`600 ${12*U}px Newsreader,Georgia,serif`; g.fillText(tr(GAREAS[G.areas%GAREAS.length]),bx2+bw/2,by+32*U); g.font=`700 ${12*U}px sans-serif`; g.fillText('✿ '+nf(c),bx2+bw/2,by+47*U); gDraw.gate=[bx2,by,bw,bh]; } else gDraw.gate=null; }
   // hearts for fed animals, petals rising from picked blooms
@@ -6811,7 +6892,7 @@ function layoutInfo(){
 
 /* test hook: only with #debug in the URL */
 if(location.hash==='#debug' && ['','localhost','127.0.0.1'].includes(location.hostname)){
-  window.__sr={ set seasonForce(v){ gSeasonForce=v; }, VISITORS, gVisitor, gVisTap, gVisPos, get gVis(){ return gVis; }, set gVis(v){ gVis=v; }, set gVisNext(v){ gVisNext=v; }, gVisSpots, gSeason, gSnowCap, WX_NAMES, wxNow, wxAt, moonPhase, moonName, auroraNight, get calmAurora(){ return calmSky.aurora; }, gAnimal, gItem, gFurn, gB, gRoom, gHomes, gBuyRoom, gGoRoom, gPetInside, ROOMS, BUILDINGS, FURN_GROUPS, get gBld(){ return gBld; }, calmResetAsk, gBuyFood, gFull, gOrder, gArrivals, gExpand, gFurnAway, gFurnPlace, gEnterHouse, gLeaveHouse, gHome, GFOOD, GFURN, HOUSE_LV, get gView(){ return gView; }, set gSheet(v){ gSheet=v; renderGardenUI(); }, calmTowerBlocks, cleanSave, GCAT, GROW, GAREAS, gAreaCost, gState, gBuy, gPlace, gCancel, gPutAway, gUnlockArea, gPick, gStage, gTap, gScreen, gWorld, get gHold(){ return gHold; }, set gCam(v){ gCam=v; }, get gCam(){ return gCam; }, gFeed, gAffordable, openGarden, closeGarden, gPetPos, calmPetals, CALM_SPEEDS, CALM_SPEED_NAMES, packToday, packPool, packFlip, packTake, packPrice, PACK_OFF, CALM_TRACKS, CALM_NATURE, CALM_LINES, calmSetOn, calmBegin, calmFinish, openCalm, get calmSt(){ return calmSt; }, get nat(){ return nat; }, natureStart, natureStop, calmAudioSync, calmTowerInfo, CALM_TH, hourToPhase, calmPhase, get calmSky(){ return calmSky; }, triRefundAll, TRI_ON, triPopupCheck, evGoalOf, evEntryCost, evMul, triEnter, evTriCheck, get evMercy(){ return evMercy; }, get evTri(){ return evTri; }, fillTower(n){ const t0=stack[stack.length-1]; for(let k=0;k<n;k++){ stack.push({x:t0.x,w:t0.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); } cur=null; spawnCur(true); }, RUN_POW, get evResizes(){ return evResizes; }, get held(){ return held; }, get evEase(){ return evEase; }, get stackTopW(){ return stack[stack.length-1].w; }, evResumeSaved, evSaved, evContinueNow, get evCont(){ return evCont; }, SPLIT_T, get SPL(){ return SPL; }, startSplit, openSplitIntro, splitIntroCheck, splitQuit, splitPause, spCfg, GIFTS, giftSha, redeemGift, seasonInfo, seasonTier, seasonReward, seasonAddXp, claimTier, claimAllTiers, buyPremium, ensureSeason, openSeason, rollBox, boxPools, openBoxFlow, BOX_TIERS, SEASONS, RUSH_X, RUSH_TOTAL, rushPay, set lowFx(v){ lowFx=!!v; }, SCENES3, view3On, PHOTO_FRAMES, openPhoto, startRush, get rush(){ return rush; }, rushBossDown, get look(){ return TH(); }, get petMood(){ return petMood; }, DAILY, dailyRecord, forceScore(v){ score=v; setScore(score); }, endNow(){ endRun('fail'); }, buyMore, buyEasy, evWarnCheck, evMod, evMax, itemActOf:itemAct, EVENTS, hat, activeEvent, openEvent, enterEvent, claimChest, startEvent, openHatch, setNow(v){ fakeNow=v; }, hatchBurst, evState, fmtLeft, HZ_LEVELS, bestGet, meltTest(){ const t=stack[stack.length-1]; stack.push({x:t.x,w:t.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); meltTwo(); }, get relicTaken(){ return relicTaken; }, get waterLeft(){ return waterLeft; }, async renderMusic(id,sec,level){                      // test/preview: render a music style offline to samples (no sound is played)
+  window.__sr={ set seasonForce(v){ gSeasonForce=v; }, gPhoto, get gPhotoOn(){ return gPhotoOn; }, gPhotoBlob, gRename, petName, gGiftTap, get gGift(){ return gGift; }, gGiftCheck, gAmbKind, GIFT_PETALS, VIS_GIFT, VISITORS, gVisitor, gVisTap, gVisPos, get gVis(){ return gVis; }, set gVis(v){ gVis=v; }, set gVisNext(v){ gVisNext=v; }, gVisSpots, gSeason, gSnowCap, WX_NAMES, wxNow, wxAt, moonPhase, moonName, auroraNight, get calmAurora(){ return calmSky.aurora; }, gAnimal, gItem, gFurn, gB, gRoom, gHomes, gBuyRoom, gGoRoom, gPetInside, ROOMS, BUILDINGS, FURN_GROUPS, get gBld(){ return gBld; }, calmResetAsk, gBuyFood, gFull, gOrder, gArrivals, gExpand, gFurnAway, gFurnPlace, gEnterHouse, gLeaveHouse, gHome, GFOOD, GFURN, HOUSE_LV, get gView(){ return gView; }, set gSheet(v){ gSheet=v; renderGardenUI(); }, calmTowerBlocks, cleanSave, GCAT, GROW, GAREAS, gAreaCost, gState, gBuy, gPlace, gCancel, gPutAway, gUnlockArea, gPick, gStage, gTap, gScreen, gWorld, get gHold(){ return gHold; }, set gCam(v){ gCam=v; }, get gCam(){ return gCam; }, gFeed, gAffordable, openGarden, closeGarden, gPetPos, calmPetals, CALM_SPEEDS, CALM_SPEED_NAMES, packToday, packPool, packFlip, packTake, packPrice, PACK_OFF, CALM_TRACKS, CALM_NATURE, CALM_LINES, calmSetOn, calmBegin, calmFinish, openCalm, get calmSt(){ return calmSt; }, get nat(){ return nat; }, natureStart, natureStop, calmAudioSync, calmTowerInfo, CALM_TH, hourToPhase, calmPhase, get calmSky(){ return calmSky; }, triRefundAll, TRI_ON, triPopupCheck, evGoalOf, evEntryCost, evMul, triEnter, evTriCheck, get evMercy(){ return evMercy; }, get evTri(){ return evTri; }, fillTower(n){ const t0=stack[stack.length-1]; for(let k=0;k<n;k++){ stack.push({x:t0.x,w:t0.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); } cur=null; spawnCur(true); }, RUN_POW, get evResizes(){ return evResizes; }, get held(){ return held; }, get evEase(){ return evEase; }, get stackTopW(){ return stack[stack.length-1].w; }, evResumeSaved, evSaved, evContinueNow, get evCont(){ return evCont; }, SPLIT_T, get SPL(){ return SPL; }, startSplit, openSplitIntro, splitIntroCheck, splitQuit, splitPause, spCfg, GIFTS, giftSha, redeemGift, seasonInfo, seasonTier, seasonReward, seasonAddXp, claimTier, claimAllTiers, buyPremium, ensureSeason, openSeason, rollBox, boxPools, openBoxFlow, BOX_TIERS, SEASONS, RUSH_X, RUSH_TOTAL, rushPay, set lowFx(v){ lowFx=!!v; }, SCENES3, view3On, PHOTO_FRAMES, openPhoto, startRush, get rush(){ return rush; }, rushBossDown, get look(){ return TH(); }, get petMood(){ return petMood; }, DAILY, dailyRecord, forceScore(v){ score=v; setScore(score); }, endNow(){ endRun('fail'); }, buyMore, buyEasy, evWarnCheck, evMod, evMax, itemActOf:itemAct, EVENTS, hat, activeEvent, openEvent, enterEvent, claimChest, startEvent, openHatch, setNow(v){ fakeNow=v; }, hatchBurst, evState, fmtLeft, HZ_LEVELS, bestGet, meltTest(){ const t=stack[stack.length-1]; stack.push({x:t.x,w:t.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); meltTwo(); }, get relicTaken(){ return relicTaken; }, get waterLeft(){ return waterLeft; }, async renderMusic(id,sec,level){                      // test/preview: render a music style offline to samples (no sound is played)
     const sr=22050, oldAc=ac, oldG=mus.gain, oldStep=mus.step, oldNext=mus.next, oldLvl=musLvl, oldEq=S.shop.equip.music;
     try{ ac=new OfflineAudioContext(2,sr*sec,sr); mus.gain=ac.createGain(); mus.gain.gain.value=.45; mus.gain.connect(ac.destination); noiseBuf=null; musLvl=level||0; S.shop.equip.music=id;
       const M=MUSIC[id], eighth=M.lofi?60/M.bpm/4:60/M.bpm/2; let t=.05, st=0; const key=0;
