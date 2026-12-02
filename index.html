@@ -4291,6 +4291,7 @@ function draw(){
   }
   if(tsc<1){ ctx.fillStyle=`rgba(10,6,32,${(.5*(1-tsc)).toFixed(3)})`; ctx.fillRect(0,0,W,H); }                       // the world dims as time slows to a stop
   if(TH().scan){ if(!scanPat) scanPat=ctx.createPattern(scanCv,'repeat'); ctx.fillStyle=scanPat; ctx.fillRect(0,0,W,H); }
+  if(calmLook()) skyFront(ctx,W,H,t,u,1/60);
   if(flash>0){ ctx.fillStyle=`rgba(255,255,255,${flash})`; ctx.fillRect(0,0,W,H); }
 }
 
@@ -4752,6 +4753,59 @@ const CALM_TH={name:'Calm',bg:['#7fb2e0','#a9d3ee','#e6f2f0'],sun:'rgba(255,236,
 function hourToPhase(h){ const k=[5,9,17,20,29]; if(h<5) h+=24; for(let i=0;i<4;i++) if(h>=k[i] && h<k[i+1]) return i+(h-k[i])/(k[i+1]-k[i]); return 0; }
 const calmPhase=()=>{ const d=new Date(evNow()), c=(hourToPhase(d.getHours()+d.getMinutes()/60)+Math.max(0,cam/BH)/40)%4; return c; };
 let calmSky={c:0,night:0,rgb:null};
+/* ===== The sky over Calm and the garden: the real phase of the moon, a weather cycle, and now and then the northern lights =====
+   Weather changes in 3-hour spells, the same on every device for a given time: about 7 in 10 spells are clear; the rest are cloudy, rain (snow in winter),
+   a dark stormy sky (no lightning flashes) or fog. Rain is sometimes followed by a rainbow. The northern lights show on about 1 night in 7, and on most nights
+   once you have been building in Calm for 10 minutes or more after dark with the moon up. Nothing here changes how the game plays. */
+const LUNAR=29.530588853, NEWMOON=Date.UTC(2000,0,6,18,14);
+const moonPhase=ms=>{ const d=((ms-NEWMOON)/864e5)%LUNAR; return (d<0?d+LUNAR:d)/LUNAR; };          // 0 new moon, .5 full moon
+const moonName=ph=>ph<.03||ph>.97?'New moon':ph<.22?'Waxing crescent':ph<.28?'First quarter':ph<.47?'Waxing gibbous':ph<.53?'Full moon':ph<.72?'Waning gibbous':ph<.78?'Last quarter':'Waning crescent';
+function drawMoon(g,x,y,R,ph,alpha=1){
+  const illum=(1-Math.cos(ph*2*Math.PI))/2; g.save(); g.globalAlpha=alpha;
+  const og=g.createRadialGradient(x,y,R*.5,x,y,R*5.5); og.addColorStop(0,`rgba(220,230,255,${(.08+.42*illum).toFixed(3)})`); og.addColorStop(1,'rgba(220,230,255,0)'); g.fillStyle=og; g.fillRect(x-R*6,y-R*6,R*12,R*12);
+  g.fillStyle='rgba(70,76,112,.5)'; g.beginPath(); g.arc(x,y,R,0,6.283); g.fill();                         // the dark part, faintly lit by the earth
+  const s=ph<.5?1:-1, k=Math.cos(ph*2*Math.PI);
+  g.beginPath(); g.arc(x,y,R,-Math.PI/2,Math.PI/2,s<0); g.ellipse(x,y,Math.max(.01,R*Math.abs(k)),R,0,Math.PI/2,-Math.PI/2,(k>0)===(s>0)); g.closePath();
+  g.fillStyle='#f3f5ff'; g.fill(); g.save(); g.clip(); g.fillStyle='rgba(150,160,205,.3)'; for(const [a,b,r] of [[-.3,-.2,.24],[.28,.12,.18],[-.04,.4,.13],[.35,-.38,.1]]){ g.beginPath(); g.arc(x+a*R,y+b*R,r*R,0,6.283); g.fill(); } g.restore();
+  g.restore();
+}
+const WX_BLOCK=3*36e5, wxRand=x=>{ const v=Math.sin(x*12.9898+78.233)*43758.5453; return v-Math.floor(v); };
+function wxAt(ms){ const b=Math.floor(ms/WX_BLOCK), r=wxRand(b), m=new Date(ms).getMonth(), winter=m===11||m<=1;
+  if(r<.12) return winter&&wxRand(b+.37)<.6?'snow':'rain'; if(r<.17) return 'storm'; if(r<.24) return 'cloudy'; if(r<.29) return 'fog'; return 'clear'; }
+function wxNow(ms){ ms=ms||evNow(); const k=wxAt(ms), into=(ms%WX_BLOCK)/WX_BLOCK, prev=wxAt(ms-WX_BLOCK), next=wxAt(ms+WX_BLOCK);
+  let amt=1; if(prev!==k) amt=Math.min(amt,clamp(into/.12,0,1)); if(next!==k) amt=Math.min(amt,clamp((1-into)/.12,0,1));
+  const rainbow=(prev==='rain'||prev==='storm')&&k==='clear'&&into<.35?1-into/.35:0; return {k,amt,rainbow}; }
+const WX_NAMES={clear:'Clear',cloudy:'Cloudy',rain:'Rain',storm:'Stormy',fog:'Foggy',snow:'Snow'};
+function auroraNight(ms,long){ const d=new Date(ms-12*36e5), day=d.getFullYear()*400+d.getMonth()*32+d.getDate(); return wxRand(day*.731+5)<(long?.6:.14); }
+let wxFall=[];
+/* behind the scenery: grey skies, heavy clouds, the northern lights, a rainbow */
+function skyBack(g,w,h,hy,night,tt,U,o){
+  const W=wxNow(), wet=W.k==='rain'||W.k==='storm'||W.k==='snow', grey={cloudy:.2,rain:.32,storm:.5,snow:.22,fog:.12,clear:0}[W.k]*W.amt;
+  if(o.aurora && night>.25 && (W.k==='clear'||W.amt<.5)){ const a=Math.min(1,(night-.25)/.5)*(1-(W.k==='clear'?0:W.amt));
+    g.save(); g.globalCompositeOperation='lighter'; for(let c=0;c<3;c++){ const base=hy*(.18+c*.1), col=[[90,255,170],[120,220,255],[200,120,255]][c];
+      for(let x=0;x<=w;x+=6){ const wv=Math.sin(x*.012+tt*.25+c*2)*hy*.05+Math.sin(x*.031-tt*.4+c)*hy*.025, top=base+wv, len=hy*(.22+.08*Math.sin(x*.02+tt*.3+c)), q=g.createLinearGradient(0,top,0,top+len);
+        const fl=.55+.45*Math.sin(x*.05+tt*.8+c*3); q.addColorStop(0,`rgba(${col},0)`); q.addColorStop(.35,`rgba(${col},${(.34*a*fl).toFixed(3)})`); q.addColorStop(1,`rgba(${col},0)`); g.fillStyle=q; g.fillRect(x,top,6.5,len); } }
+    g.restore(); }
+  if(grey>0){ g.fillStyle=`rgba(64,70,86,${(grey*(1-night*.4)).toFixed(3)})`; g.fillRect(0,0,w,hy*1.05);
+    const cc=W.k==='storm'?[70,74,88]:[150,154,166]; for(let k=0;k<7;k++){ const cx=(((k*.19+tt*.004*(1+k*.2))%1.4)-.2)*w-(o.pan||0)*w*.1, cy=hy*(.06+.07*(k%3)), s=(50+(k*17)%40)*U;
+      g.fillStyle=`rgba(${cc.map(v=>v*(1-night*.5)|0)},${(.75*W.amt).toFixed(3)})`; g.beginPath(); for(const [a,b,r] of [[0,0,1],[.9,.2,.75],[-.9,.22,.7],[.3,-.3,.78],[-.45,-.2,.66]]){ g.moveTo(cx+a*s+r*s,cy+b*s); g.ellipse(cx+a*s,cy+b*s,r*s,r*s*.5,0,0,6.283); } g.fill(); } }
+  if(W.rainbow>0 && night<.6){ const a=W.rainbow*(1-night)*.32; g.save(); g.lineWidth=6*U; ['255,80,80','255,160,60','255,230,90','110,220,110','90,170,255','150,110,230'].forEach((c,i)=>{ g.strokeStyle=`rgba(${c},${a.toFixed(3)})`; g.beginPath(); g.arc(w*.55,hy*1.15,w*.62-i*6*U,Math.PI*1.05,Math.PI*1.95); g.stroke(); }); g.restore(); }
+  return W;
+}
+/* in front of everything: rain, snow, fog */
+function skyFront(g,w,h,tt,U,dt){
+  const W=wxNow(); if(W.k==='clear'||W.k==='cloudy') { wxFall.length=0; return W; }
+  if(W.k==='fog'){ for(let i=0;i<3;i++){ const y=h*(.35+i*.18)+Math.sin(tt*.2+i)*10*U, q=g.createLinearGradient(0,y-h*.12,0,y+h*.12); q.addColorStop(0,'rgba(230,234,240,0)'); q.addColorStop(.5,`rgba(230,234,240,${(.28*W.amt).toFixed(3)})`); q.addColorStop(1,'rgba(230,234,240,0)'); g.fillStyle=q; g.fillRect(0,y-h*.12,w,h*.24); } return W; }
+  const snow=W.k==='snow', n=Math.round((snow?70:W.k==='storm'?150:100)*W.amt*(reduceOn()?.4:1));
+  while(wxFall.length<n) wxFall.push({x:Math.random(),y:Math.random(),v:snow?.06+Math.random()*.05:.9+Math.random()*.5,s:.5+Math.random()*.8,p:Math.random()*6});
+  if(wxFall.length>n) wxFall.length=n;
+  g.save(); g.lineCap='round';
+  for(const q of wxFall){ q.y+=q.v*(dt||.016)*(snow?1:1.1); q.x+=(snow?Math.sin(tt+q.p)*.0006:.0012*(W.k==='storm'?2:1)); if(q.y>1.05){ q.y=-.05; q.x=Math.random(); } if(q.x>1.02) q.x-=1.04;
+    const x=q.x*w, y=q.y*h; if(snow){ g.fillStyle=`rgba(255,255,255,${(.8*q.s).toFixed(2)})`; g.beginPath(); g.arc(x,y,(1.2+q.s*1.6)*U,0,6.283); g.fill(); }
+    else { g.strokeStyle=`rgba(200,215,240,${(.35+.3*q.s).toFixed(2)})`; g.lineWidth=(.8+q.s*.6)*U; g.beginPath(); g.moveTo(x,y); g.lineTo(x-3*U*(W.k==='storm'?2:1),y-(12+10*q.s)*U); g.stroke(); } }
+  g.restore(); return W;
+}
+
 function drawCalmSky(){
   const c=calmPhase(), i=c|0, f=smooth(c-i), A=CALM_SKY[i], B=CALM_SKY[(i+1)%4];
   const cs=[0,1,2].map(k=>A[k].map((v,j)=>Math.round(v+(B[k][j]-v)*f))), nw=i===2?f:i===3?1-f:0;
@@ -4762,11 +4816,13 @@ function drawCalmSky(){
     for(const s of stars){ const yy=((s.y*H*1.3-cam*s.k*.12)%(H*1.3)+H*1.3)%(H*1.3); if(yy>H*.85) continue; ctx.globalAlpha=clamp(nw*(.45+.45*Math.sin(t*1.3+s.p)),0,1); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(s.x*W,yy,s.r*u,0,6.283); ctx.fill(); }
     ctx.globalAlpha=1;
   }
+  { const long=mode==='calm' && state==='playing' && calmSt.sec-calmSt.s0>600, moonUp=c>=2.05 && c<=3.95; calmSky.aurora=nw>.25 && auroraNight(evNow(),long&&moonUp); skyBack(ctx,W,H,H*.72,nw,t,u,{aurora:calmSky.aurora}); }
   /* the sun and the moon are two bodies that each rise on the left, arc over and set behind the hills on the right (they never jump across the screen) */
   const body=(p,moon)=>{                                                                   // p: 0 = rising, 1 = setting; a little beyond either end is below the horizon
     if(p<-.12 || p>1.12) return;
     const ox=W*(.06+.88*p), oy=baseLine-cam*.02+H*.08-Math.sin(Math.PI*clamp(p,0,1))*H*.62+(p<0?-p:p>1?p-1:0)*H*.9, R=(moon?26:34)*u, a=clamp(Math.min(p+.12,1.12-p)/.18,0,1);
     ctx.save(); ctx.globalAlpha=a;
+    if(moon){ drawMoon(ctx,ox,oy,R,moonPhase(evNow()),1); ctx.restore(); return; }
     const og=ctx.createRadialGradient(ox,oy,R*.3,ox,oy,R*4.2); og.addColorStop(0,moon?'rgba(225,232,255,.42)':'rgba(255,238,200,.5)'); og.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=og; ctx.fillRect(0,0,W,H);
     ctx.fillStyle=moon?'#eef1ff':'#fff4d6'; ctx.beginPath(); ctx.arc(ox,oy,R,0,6.283); ctx.fill();
     if(moon){ ctx.fillStyle='rgba(120,130,190,.25)'; for(const [dx,dy,r] of [[-.3,-.2,.22],[.25,.15,.17],[-.05,.35,.12]]){ ctx.beginPath(); ctx.arc(ox+dx*R,oy+dy*R,r*R,0,6.283); ctx.fill(); } }
@@ -4864,6 +4920,7 @@ function calmTick(dt){
   calmSt.sec+=dt; const lim=(S.calmCfg.timer||0)*60;
   let txt=tr('{n} petals',{n:nf(S.petals||0)}); if(lim){ const left=lim-(calmSt.sec-calmSt.s0); txt+=' · '+tr('{t} left',{t:calmFmt(left)}); if(left<=0 && !calmSt.ending){ calmSt.ending=true; toast(tr('Time for a rest. Land this block, then take a breath.'),4200); } }
   if(calmSt.txt!==txt){ calmSt.txt=txt; $('calmT').textContent=txt; }
+  if(calmSky.aurora && !calmSt.aurora){ calmSt.aurora=1; toast(tr('The northern lights are out. Take a moment to look up.'),5200); }
 }
 function calmAfterDrop(){
   const h=stack.length-1; score=h; setScore(score);
@@ -5237,7 +5294,8 @@ function renderGardenUI(){
   const G=gState(), inH=gView==='house', B=gB(), R=gRoom(); $('gPetals').innerHTML=`${I('petal')} ${nf(S.petals||0)}`;
   $('garden').classList.toggle('inhouse',inH); $('gTitle').textContent=inH?ucase(tr(BUILDINGS[gBld])):tr('MY GARDEN');
   const area=clamp(Math.floor(gCam+.5),0,G.areas-1), used=R.furn.filter(k=>!WALL_ITEMS.includes(k)).length;
-  $('gArea').textContent=inH?`${tr(ROOMS[R.t][0])} · ${tr('Level {n} · {a} of {b} spots used',{n:R.lvl,a:used,b:slotsOf(R)})}`:tr(GAREAS[area%GAREAS.length])+(area>=GAREAS.length?' '+(Math.floor(area/GAREAS.length)+1):'');
+  const wx=wxNow(), dn=new Date(gNow()), hr0=dn.getHours()+dn.getMinutes()/60, sfx2=` · ${tr(WX_NAMES[wx.k])}`+((hr0>=19||hr0<6)?` · ${tr(moonName(moonPhase(gNow())))}`:'');
+  $('gArea').textContent=inH?`${tr(ROOMS[R.t][0])} · ${tr('Level {n} · {a} of {b} spots used',{n:R.lvl,a:used,b:slotsOf(R)})}`:tr(GAREAS[area%GAREAS.length])+(area>=GAREAS.length?' '+(Math.floor(area/GAREAS.length)+1):'')+sfx2;
   $('gBar').classList.toggle('hidden',!!gHold); $('gPlaceBar').classList.toggle('hidden',!gHold); $('gPutAway').classList.toggle('hidden',!(gHold && !gHold.fromInv));
   const tab=gSheet; $('gSheet').classList.toggle('hidden',!tab); $('garden').classList.toggle('sheeton',!!tab);
   for(const b of document.querySelectorAll('#gBar [data-gt]')) b.classList.toggle('on',b.dataset.gt===tab||(tab.startsWith('pet:')&&b.dataset.gt==='friends'));
@@ -5285,6 +5343,7 @@ function renderGardenUI(){
   for(const cv of document.querySelectorAll('#gSheetBody canvas[data-ico]')){ const k=cv.dataset.ico; if(k.startsWith('furn:')) gFurnIcon(cv,k.slice(5)); else if(k.startsWith('food:')) gFoodIcon(cv,k.slice(5)); else gIcon(cv,k); }
 }
 setInterval(()=>{ for(const el of document.querySelectorAll('#gSheetBody .oeta')) el.textContent=fmtEta(+el.dataset.eta-gNow()); },1000);
+setInterval(()=>{ try{ if(!$('garden').classList.contains('hidden') && !gSheet && !gHold) renderGardenUI(); }catch(e){} },20000);   // the weather and the moon in the label keep up with the clock
 $('gBar').addEventListener('click',e=>{ if(e.target.closest('#gOut')){ gLeaveHouse(); return; } const b=e.target.closest('[data-gt]'); if(!b) return; sfx.tap(); gSheet=gSheet===b.dataset.gt?'':b.dataset.gt; renderGardenUI(); });
 $('gSheetBody').addEventListener('click',e=>{ const b=e.target.closest('[data-gb]'); if(!b) return; const a=b.dataset.gb, id=b.dataset.id;
   if(a==='buy') gBuy(id); else if(a==='place'){ sfx.tap(); gStartPlace(id); } else if(a==='food') gBuyFood(id,+b.dataset.n||1); else if(a==='feed') gFeed(id,b.dataset.f); else if(a==='pet'){ sfx.tap(); gSheet='pet:'+id; renderGardenUI(); }
@@ -5351,10 +5410,11 @@ function gDraw(tt,dt){
     g.fillStyle='#fff'; for(let k=0;k<90;k++){ const sx=((k*97.13+gCam*-8)%w+w)%w, sy=((k*53.7)%(hy*.95)), tw=.5+.5*Math.sin(tt*(1+k%5*.4)+k); g.globalAlpha=night*(.25+.6*tw)*(1-sy/hy*.5); g.beginPath(); g.arc(sx,sy,(k%7===0?1.5:.9)*U*1.2,0,6.283); g.fill(); }
     g.globalAlpha=1; if(Math.sin(tt*.21)>.995){ const k=(tt*3)%1; g.strokeStyle=`rgba(255,255,255,${night*(1-k)})`; g.lineWidth=1.5; g.beginPath(); g.moveTo(w*(.2+k*.4),hy*(.1+k*.2)); g.lineTo(w*(.2+k*.4)-30*U,hy*(.1+k*.2)-12*U); g.stroke(); }
   }
+  const WXg=skyBack(g,w,h,hy,night,tt,U,{aurora:auroraNight(gNow(),false),pan:gCam});
   // sun and moon: real rising and setting times
-  const body=(p,moon)=>{ if(p<-.05||p>1.05) return; const ox=w*(.08+.84*p)-gCam*w*.03, oy=hy*(1.02-.88*Math.sin(Math.PI*clamp(p,0,1))), R=(moon?15:20)*U;
+  const body=(p,moon)=>{ if(p<-.05||p>1.05) return; const ox=w*(.08+.84*p)-gCam*w*.03, oy=hy*(1.0-.6*Math.sin(Math.PI*clamp(p,0,1))), R=(moon?19:22)*U; if(moon){ drawMoon(g,ox,oy,R,moonPhase(gNow()),1); return; }
     const og=g.createRadialGradient(ox,oy,R*.4,ox,oy,R*(moon?6:9)); og.addColorStop(0,moon?'rgba(220,230,255,.5)':'rgba(255,236,190,.65)'); og.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=og; g.fillRect(0,0,w,hy+2);
-    g.fillStyle=moon?'#f2f4ff':'#fff6dc'; g.beginPath(); g.arc(ox,oy,R,0,6.283); g.fill(); if(moon){ g.fillStyle='rgba(150,160,210,.28)'; for(const [a,b,r] of [[-.3,-.2,.25],[.25,.15,.18],[-.05,.38,.13]]){ g.beginPath(); g.arc(ox+a*R,oy+b*R,r*R,0,6.283); g.fill(); } } };
+    g.fillStyle='#fff6dc'; g.beginPath(); g.arc(ox,oy,R,0,6.283); g.fill(); };
   body((hr-6)/(19-6),false); body(((hr-18.5+24)%24)/12,true);
   // clouds lit by the sun
   const cc=MIX([255,255,255],sky[2],.35+night*.4); for(let k=0;k<5;k++){ const cx=(((k*.27+tt*.003*(1+k*.3))%1.4)-.2)*w-gCam*w*.08, cy=hy*(.15+.13*(k%3)), s=(30+(k*13)%26)*U; g.fillStyle=RGB(SH(cc,1-night*.55),.55-night*.2); g.beginPath(); for(const [a,b,r] of [[0,0,1],[.9,.15,.7],[-.9,.18,.65],[.3,-.35,.72],[-.4,-.25,.6]]){ g.moveTo(cx+a*s+r*s,cy+b*s); g.ellipse(cx+a*s,cy+b*s,r*s,r*s*.55,0,0,6.283); } g.fill(); }
@@ -5404,6 +5464,8 @@ function gDraw(tt,dt){
   for(const p of gFall){ p.y+=p.v*dt*p.z; p.x+=(Math.sin(tt*.8+p.a)*.02+.012)*dt; if(p.y>1.02){ p.y=-.04; p.x=Math.random(); } const px=((p.x-gCam*.3*p.z)%1+1)%1*w;
     g.save(); g.translate(px,p.y*h); g.rotate(tt*1.4+p.a); g.scale(1,Math.abs(Math.sin(tt*2+p.a))*.8+.2); g.fillStyle=`rgba(250,192,212,${.85-night*.3})`; g.beginPath(); g.ellipse(0,0,p.r*U*p.z*1.5,p.r*U*p.z*.8,0,0,6.283); g.fill(); g.restore(); }
   if(night>.3){ g.save(); g.globalCompositeOperation='lighter'; for(let k=0;k<22;k++){ const fx=((k*.137+tt*.01*(1+k%3)-gCam*.9)%1+1)%1*w, fy=hy+(h-hy)*(.1+((k*.29)%.8))+Math.sin(tt+k)*8*U, a=night*(.3+.7*Math.abs(Math.sin(tt*1.2+k*1.7))); const fg=g.createRadialGradient(fx,fy,0,fx,fy,7*U); fg.addColorStop(0,`rgba(255,240,160,${a})`); fg.addColorStop(1,'rgba(255,240,160,0)'); g.fillStyle=fg; g.fillRect(fx-7*U,fy-7*U,14*U,14*U); } g.restore(); }
+  skyFront(g,w,h,tt,U,dt);
+  if(WXg.k!=='clear' && WXg.k!=='fog'){ g.fillStyle=`rgba(40,50,70,${(.12*WXg.amt*(WXg.k==='storm'?1.6:1)).toFixed(3)})`; g.fillRect(0,hy,w,h-hy); }
   // the light of the hour: golden at sunrise and sunset, blue at night
   if(L.gold>0){ g.fillStyle=`rgba(255,160,90,${.13*L.gold})`; g.fillRect(0,0,w,h); }
   if(night>0){ g.fillStyle=`rgba(18,24,70,${.28*night})`; g.fillRect(0,hy,w,h-hy); }
@@ -6423,7 +6485,7 @@ function layoutInfo(){
 
 /* test hook: only with #debug in the URL */
 if(location.hash==='#debug' && ['','localhost','127.0.0.1'].includes(location.hostname)){
-  window.__sr={ gAnimal, gItem, gFurn, gB, gRoom, gHomes, gBuyRoom, gGoRoom, gPetInside, ROOMS, BUILDINGS, FURN_GROUPS, get gBld(){ return gBld; }, calmResetAsk, gBuyFood, gFull, gOrder, gArrivals, gExpand, gFurnAway, gFurnPlace, gEnterHouse, gLeaveHouse, gHome, GFOOD, GFURN, HOUSE_LV, get gView(){ return gView; }, set gSheet(v){ gSheet=v; renderGardenUI(); }, calmTowerBlocks, cleanSave, GCAT, GROW, GAREAS, gAreaCost, gState, gBuy, gPlace, gCancel, gPutAway, gUnlockArea, gPick, gStage, gTap, gScreen, gWorld, get gHold(){ return gHold; }, set gCam(v){ gCam=v; }, get gCam(){ return gCam; }, gFeed, gAffordable, openGarden, closeGarden, gPetPos, calmPetals, CALM_SPEEDS, CALM_SPEED_NAMES, packToday, packPool, packFlip, packTake, packPrice, PACK_OFF, CALM_TRACKS, CALM_NATURE, CALM_LINES, calmSetOn, calmBegin, calmFinish, openCalm, get calmSt(){ return calmSt; }, get nat(){ return nat; }, natureStart, natureStop, calmAudioSync, calmTowerInfo, CALM_TH, hourToPhase, calmPhase, get calmSky(){ return calmSky; }, triRefundAll, TRI_ON, triPopupCheck, evGoalOf, evEntryCost, evMul, triEnter, evTriCheck, get evMercy(){ return evMercy; }, get evTri(){ return evTri; }, fillTower(n){ const t0=stack[stack.length-1]; for(let k=0;k<n;k++){ stack.push({x:t0.x,w:t0.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); } cur=null; spawnCur(true); }, RUN_POW, get evResizes(){ return evResizes; }, get held(){ return held; }, get evEase(){ return evEase; }, get stackTopW(){ return stack[stack.length-1].w; }, evResumeSaved, evSaved, evContinueNow, get evCont(){ return evCont; }, SPLIT_T, get SPL(){ return SPL; }, startSplit, openSplitIntro, splitIntroCheck, splitQuit, splitPause, spCfg, GIFTS, giftSha, redeemGift, seasonInfo, seasonTier, seasonReward, seasonAddXp, claimTier, claimAllTiers, buyPremium, ensureSeason, openSeason, rollBox, boxPools, openBoxFlow, BOX_TIERS, SEASONS, RUSH_X, RUSH_TOTAL, rushPay, set lowFx(v){ lowFx=!!v; }, SCENES3, view3On, PHOTO_FRAMES, openPhoto, startRush, get rush(){ return rush; }, rushBossDown, get look(){ return TH(); }, get petMood(){ return petMood; }, DAILY, dailyRecord, forceScore(v){ score=v; setScore(score); }, endNow(){ endRun('fail'); }, buyMore, buyEasy, evWarnCheck, evMod, evMax, itemActOf:itemAct, EVENTS, hat, activeEvent, openEvent, enterEvent, claimChest, startEvent, openHatch, setNow(v){ fakeNow=v; }, hatchBurst, evState, fmtLeft, HZ_LEVELS, bestGet, meltTest(){ const t=stack[stack.length-1]; stack.push({x:t.x,w:t.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); meltTwo(); }, get relicTaken(){ return relicTaken; }, get waterLeft(){ return waterLeft; }, async renderMusic(id,sec,level){                      // test/preview: render a music style offline to samples (no sound is played)
+  window.__sr={ wxNow, wxAt, moonPhase, moonName, auroraNight, get calmAurora(){ return calmSky.aurora; }, gAnimal, gItem, gFurn, gB, gRoom, gHomes, gBuyRoom, gGoRoom, gPetInside, ROOMS, BUILDINGS, FURN_GROUPS, get gBld(){ return gBld; }, calmResetAsk, gBuyFood, gFull, gOrder, gArrivals, gExpand, gFurnAway, gFurnPlace, gEnterHouse, gLeaveHouse, gHome, GFOOD, GFURN, HOUSE_LV, get gView(){ return gView; }, set gSheet(v){ gSheet=v; renderGardenUI(); }, calmTowerBlocks, cleanSave, GCAT, GROW, GAREAS, gAreaCost, gState, gBuy, gPlace, gCancel, gPutAway, gUnlockArea, gPick, gStage, gTap, gScreen, gWorld, get gHold(){ return gHold; }, set gCam(v){ gCam=v; }, get gCam(){ return gCam; }, gFeed, gAffordable, openGarden, closeGarden, gPetPos, calmPetals, CALM_SPEEDS, CALM_SPEED_NAMES, packToday, packPool, packFlip, packTake, packPrice, PACK_OFF, CALM_TRACKS, CALM_NATURE, CALM_LINES, calmSetOn, calmBegin, calmFinish, openCalm, get calmSt(){ return calmSt; }, get nat(){ return nat; }, natureStart, natureStop, calmAudioSync, calmTowerInfo, CALM_TH, hourToPhase, calmPhase, get calmSky(){ return calmSky; }, triRefundAll, TRI_ON, triPopupCheck, evGoalOf, evEntryCost, evMul, triEnter, evTriCheck, get evMercy(){ return evMercy; }, get evTri(){ return evTri; }, fillTower(n){ const t0=stack[stack.length-1]; for(let k=0;k<n;k++){ stack.push({x:t0.x,w:t0.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); } cur=null; spawnCur(true); }, RUN_POW, get evResizes(){ return evResizes; }, get held(){ return held; }, get evEase(){ return evEase; }, get stackTopW(){ return stack[stack.length-1].w; }, evResumeSaved, evSaved, evContinueNow, get evCont(){ return evCont; }, SPLIT_T, get SPL(){ return SPL; }, startSplit, openSplitIntro, splitIntroCheck, splitQuit, splitPause, spCfg, GIFTS, giftSha, redeemGift, seasonInfo, seasonTier, seasonReward, seasonAddXp, claimTier, claimAllTiers, buyPremium, ensureSeason, openSeason, rollBox, boxPools, openBoxFlow, BOX_TIERS, SEASONS, RUSH_X, RUSH_TOTAL, rushPay, set lowFx(v){ lowFx=!!v; }, SCENES3, view3On, PHOTO_FRAMES, openPhoto, startRush, get rush(){ return rush; }, rushBossDown, get look(){ return TH(); }, get petMood(){ return petMood; }, DAILY, dailyRecord, forceScore(v){ score=v; setScore(score); }, endNow(){ endRun('fail'); }, buyMore, buyEasy, evWarnCheck, evMod, evMax, itemActOf:itemAct, EVENTS, hat, activeEvent, openEvent, enterEvent, claimChest, startEvent, openHatch, setNow(v){ fakeNow=v; }, hatchBurst, evState, fmtLeft, HZ_LEVELS, bestGet, meltTest(){ const t=stack[stack.length-1]; stack.push({x:t.x,w:t.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); meltTwo(); }, get relicTaken(){ return relicTaken; }, get waterLeft(){ return waterLeft; }, async renderMusic(id,sec,level){                      // test/preview: render a music style offline to samples (no sound is played)
     const sr=22050, oldAc=ac, oldG=mus.gain, oldStep=mus.step, oldNext=mus.next, oldLvl=musLvl, oldEq=S.shop.equip.music;
     try{ ac=new OfflineAudioContext(2,sr*sec,sr); mus.gain=ac.createGain(); mus.gain.gain.value=.45; mus.gain.connect(ac.destination); noiseBuf=null; musLvl=level||0; S.shop.equip.music=id;
       const M=MUSIC[id], eighth=M.lofi?60/M.bpm/4:60/M.bpm/2; let t=.05, st=0; const key=0;
