@@ -5778,7 +5778,9 @@ async function gPhotoShare(){ gFlash(); const b=await gPhotoBlob(); if(!b){ toas
 /* ---- a small gift waits in the garden once a day. Missed days never pile up and are never lost: there is just one today ---- */
 const GIFT_PETALS=3;
 let gGift=null;
-function gGiftCheck(){ const G=gState(); if(G.gift===today()){ gGift=null; return; } if(!gGift){ const a=clamp(Math.floor(gCam+.5),0,G.areas-1); gGift={x:a+.5,y:.72,t0:performance.now()/1000}; } }
+function gGiftCheck(){ const G=gState(); if(G.gift===today()){ gGift=null; return; } if(!gGift){ const a=clamp(Math.floor(gCam+.5),0,G.areas-1), taken=[...G.items,...G.plants,...Object.values(G.pets).filter(q=>!q.in && q.x!=null)].map(o=>[o.x,o.y]); let best=null, bd=-1;      // somewhere in view that is free
+    for(let i=0;i<5;i++) for(let j=0;j<4;j++){ const x=a+.22+i*.14, y=.58+j*.08; let d=9; for(const [ox,oy] of taken) d=Math.min(d,Math.hypot((ox-x)*1.6,oy-y)); if(d>bd){ bd=d; best=[x,y]; } }
+    gGift={x:best[0],y:best[1],t0:performance.now()/1000}; } }
 function gGiftDraw(g,tt,L){
   const o=gGift, [sx,sy,f]=gScreen(o.x,o.y), t=tt-o.t0, pop=clamp(t/0.6,0,1), bob=Math.sin(tt*2.2)*2*f, n=L.night; o.sx=sx; o.sy=sy-16*f; o.f=f;
   g.fillStyle='rgba(20,30,20,.2)'; g.beginPath(); g.ellipse(sx,sy,18*f,4.4*f,0,0,6.283); g.fill();
