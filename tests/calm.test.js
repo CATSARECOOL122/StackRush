@@ -125,12 +125,36 @@ module.exports=[
   for(const [w,h,lang] of [[320,568,'de'],[360,640,'ru'],[390,844,'id'],[412,915,'tr']]){
     const p=await L.open(e,{ctx:{viewport:{width:w,height:h},locale:lang}}); await quiet(p);
     await p.evaluate(l=>{ __sr.S.lang=l; },lang);
-    await p.evaluate(()=>{ __sr.calmSetOn(true); __sr.S.calmTower={b:[[.3,.4],[.3,.4],[.3,.4]],secs:600}; }); await p.waitForTimeout(300);
+    await p.evaluate(()=>{ __sr.calmSetOn(true); __sr.S.calmTower={r:[[.3,.4,3]],n:3,secs:600}; }); await p.waitForTimeout(300);
     const fit=async(name)=>{ const r=await p.evaluate(()=>{ const bad=[]; for(const el of document.querySelectorAll('.screen:not(.hidden) *, #menu *')){ if(el.closest('.hidden')) continue; const b=el.getBoundingClientRect(); if(b.width===0||b.height===0) continue; if(b.right>innerWidth+1||b.left<-1) bad.push((el.id||el.className||el.tagName)+':'+Math.round(b.left)+'-'+Math.round(b.right)); } return bad.slice(0,5); }); assert.deepEqual(r,[],`${name} at ${w}x${h} ${lang}: ${JSON.stringify(r)}`); };
     await fit('menu'); await p.click('#play'); await p.waitForTimeout(300); await fit('sheet');
     await p.click('#cmGo'); await p.waitForTimeout(400); await go(p,3); await p.click('#endCalm'); await p.waitForTimeout(1500); await fit('end');
     assert.deepEqual(p.errs,[]); await L.close(p);
   }
+}],
+
+['calm: a tower taller than 2,000 blocks is saved and reloaded at its real height (it used to snap back to 1,999), and towers that were cut are restored', async(e,L)=>{
+  const p=await L.open(e);
+  await p.evaluate(()=>{ __sr.S.tips.calm=1; __sr.calmSetOn(true); });
+  await p.click('#play'); await p.waitForTimeout(300); await p.click('#cmGo'); await p.waitForTimeout(500);
+  await p.evaluate(()=>{ __sr.fillTower(2369); });
+  await p.evaluate(()=>{ const s=__sr; s.cur.x=s.topX+1; document.getElementById('c').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true})); }); await p.waitForTimeout(200);
+  assert.equal(await p.evaluate(()=>__sr.calmTowerInfo().n),2370,'saved at full height');
+  assert.ok(await p.evaluate(()=>localStorage.getItem('stackrush.v2').length)<200000,'and compactly');
+  await p.reload(); await p.waitForFunction(()=>document.body.classList.contains('ready')); await p.waitForTimeout(300);
+  assert.equal(await p.evaluate(()=>__sr.calmTowerInfo().n),2370,'still 2,370 after a reload (not 1,999)');
+  await p.click('#play'); await p.waitForTimeout(300); await p.click('#cmGo'); await p.waitForTimeout(700);
+  assert.equal(await p.evaluate(()=>__sr.score),2370,'continues from 2,370');
+  await L.close(p);
+  // a save that was already cut to 2,000 blocks gets the player's real best height back, once
+  const cut=Array.from({length:2000},()=>[.3,.4]);
+  const q=await L.open(e);
+  await q.evaluate(c=>{ localStorage.setItem('stackrush.v2',JSON.stringify({calm:true,calmBest:2370,calmTower:{b:c,secs:9000}})); },cut);
+  await q.reload(); await q.waitForFunction(()=>document.body.classList.contains('ready')); await q.waitForTimeout(300);
+  assert.deepEqual(await q.evaluate(()=>[__sr.calmTowerInfo().n,__sr.S.calmBest,__sr.S.calmFix]),[2370,2370,1],'restored to the recorded best of 2,370');
+  await q.reload(); await q.waitForFunction(()=>document.body.classList.contains('ready')); await q.waitForTimeout(300);
+  assert.equal(await q.evaluate(()=>__sr.calmTowerInfo().n),2370,'and it stays there');
+  assert.deepEqual(q.errs,[]); await L.close(q);
 }],
 
 ];

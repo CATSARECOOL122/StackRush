@@ -1775,7 +1775,7 @@ function cleanSave(raw){
   if(raw.dm && typeof raw.dm==='object'){ const a=v=>Array.isArray(v)?[0,1,2].map(i=>num(v[i],1e6)):[0,0,0]; out.dm={day:num(raw.dm.day,1e6),p:a(raw.dm.p),paid:a(raw.dm.paid).map(x=>x?1:0),all:raw.dm.all?1:0}; }
   if(Array.isArray(raw.top)) out.top=raw.top.filter(r=>r&&typeof r==='object'&&['classic','timed','lives','hazard','daily'].includes(r.m)).slice(0,10).map(r=>({m:r.m,s:num(r.s,1e7),h:num(r.h,1e5),t:num(r.t,9e12)}));
   if(raw.season && typeof raw.season==='object' && typeof raw.season.id==='string' && /^\d{4}-[0-5]$/.test(raw.season.id)){ const tl=a=>Array.isArray(a)?[...new Set(a.map(v=>Math.floor(Number(v))).filter(v=>v>=1&&v<=30))]:[]; out.season={id:raw.season.id,d:num(raw.season.d,1e6),xp:num(raw.season.xp,6000),f:tl(raw.season.f),p:tl(raw.season.p),prem:raw.season.prem?true:false}; }
-  { const v=raw.evSave; if(v && typeof v==='object' && typeof v.id==='string' && /^[a-z0-9]{3,20}$/.test(v.id) && Array.isArray(v.blocks) && v.blocks.length>1 && v.blocks.length<=3000 && v.blocks.every(b=>Array.isArray(b)&&b.length===2&&Number.isFinite(b[0])&&Number.isFinite(b[1])&&b[1]>0&&b[1]<=1.5&&b[0]>-1&&b[0]<=1.5))
+  { const v=raw.evSave; if(v && typeof v==='object' && typeof v.id==='string' && /^[a-z0-9]{3,20}$/.test(v.id) && Array.isArray(v.blocks) && v.blocks.length>1 && v.blocks.length<=20000 && v.blocks.every(b=>Array.isArray(b)&&b.length===2&&Number.isFinite(b[0])&&Number.isFinite(b[1])&&b[1]>0&&b[1]<=1.5&&b[0]>-1&&b[0]<=1.5))
       out.evSave={id:v.id,score:num(v.score,1e6),runBlocks:num(v.runBlocks,1e6),perfects:num(v.perfects,1e6),blocks:v.blocks.map(b=>[+b[0],+b[1]])}; }
   if(own(raw,'splitIntro')) out.splitIntro=raw.splitIntro?1:0;
   if(raw.splitCfg && typeof raw.splitCfg==='object') out.splitCfg={layout:raw.splitCfg.layout==='lr'?'lr':'tb',rounds:[1,3,5].includes(raw.splitCfg.rounds)?raw.splitCfg.rounds:3};
@@ -1792,7 +1792,15 @@ function cleanSave(raw){
   if(own(raw,'calm')) out.calm=!!raw.calm;
   if(own(raw,'calmBest')) out.calmBest=num(raw.calmBest,1e6);
   if(raw.calmCfg && typeof raw.calmCfg==='object'){ const c=raw.calmCfg; if([0,5,10,15].includes(c.timer)) out.calmCfg.timer=c.timer; if(['off','rain','ocean','wind','night'].includes(c.nature)) out.calmCfg.nature=c.nature; if(['drift','moonlit','lofirain'].includes(c.track)) out.calmCfg.track=c.track; if(['slow','medium','brisk'].includes(c.speed)) out.calmCfg.speed=c.speed; }
-  if(raw.calmTower && Array.isArray(raw.calmTower.b)){ const b=raw.calmTower.b.slice(0,2000).filter(q=>Array.isArray(q) && q.length===2 && q[0]>=0 && q[0]<=1 && q[1]>0 && q[1]<=1).map(q=>[+q[0],+q[1]]); if(b.length>=2) out.calmTower={b,secs:num(raw.calmTower.secs,1e7)}; }
+  { const T=raw.calmTower, ok=q=>Array.isArray(q) && q[0]>=0 && q[0]<=1 && q[1]>0 && q[1]<=1;               // the Calm tower: compact runs [x,w,count] (or the old one-entry-per-block list)
+    let runs=null;
+    if(T && Array.isArray(T.r)) runs=T.r.slice(0,50000).filter(q=>ok(q) && q.length===3).map(q=>[+q[0],+q[1],Math.max(1,Math.min(1e6,Math.floor(+q[2])||1))]);
+    else if(T && Array.isArray(T.b)){ runs=[]; for(const q of T.b.slice(0,1e6)){ if(!ok(q)) continue; const L=runs[runs.length-1]; if(L && L[0]===+q[0] && L[1]===+q[1]) L[2]++; else runs.push([+q[0],+q[1],1]); } }
+    if(runs && runs.length){ let n=runs.reduce((a,r)=>a+r[2],0);
+      /* repair: until December 2026 a saved tower was cut to 2,000 blocks (a height of 1,999). The tallest height ever reached was recorded separately and never cut, so give those players their real tower back */
+      const best=num(raw.calmBest,1e6); if(Array.isArray(T.b) && T.b.length===2000 && best>1999 && !raw.calmFix){ runs[runs.length-1][2]+=best+1-n; n=best+1; out.calmFix=1; }
+      if(n>=2) out.calmTower={r:runs,n:Math.min(n,1e6),secs:num(T.secs,1e8)}; } }
+  if(own(raw,'calmFix')) out.calmFix=1;
   if(own(raw,'rushBest')) out.rushBest=num(raw.rushBest,37); if(own(raw,'rushCp')) out.rushCp=num(raw.rushCp,30); if(own(raw,'rushTime')) out.rushTime=num(raw.rushTime,1e7);
   if(Array.isArray(raw.evWarn)) out.evWarn=raw.evWarn.filter(v=>typeof v==='string'&&/^[a-z0-9]{3,20}:(10|5|3|last)$/.test(v)).slice(-40);
   if(typeof raw.evSeen==='string' && /^[a-z0-9]{0,20}$/.test(raw.evSeen)) out.evSeen=raw.evSeen;
@@ -4676,7 +4684,8 @@ const CALM_LINES={10:'Nice and steady',25:'Above the trees',50:'Among the clouds
 const calmOn=()=>!SPLIT && !!S.calm;
 const calmLook=()=>!SPLIT && !!S.calm && (state==='menu' || mode==='calm');                 // the quiet look is on (the menu, and a Calm round)
 let calmSt={sec:0,s0:0,ending:false}, calmChoice='cont', calmNewArm=0;
-const calmTowerInfo=()=>{ const T=S.calmTower; return (T && T.b && T.b.length>=2) ? {n:T.b.length-1,min:Math.round((T.secs||0)/60)} : null; };
+const calmTowerInfo=()=>{ const T=S.calmTower; return (T && T.n>=2) ? {n:T.n-1,min:Math.round((T.secs||0)/60)} : null; };
+const calmTowerBlocks=T=>{ const out=[]; for(const [x,w,c] of T.r) for(let k=0;k<c;k++) out.push([x,w]); return out; };
 function applyCalmMode(){ const on=calmOn(); document.documentElement.classList.toggle('calmmode',on); document.body.classList.toggle('calmmode',on); }
 function calmSetOn(on){
   S.calm=!!on; save(); applyCalmMode(); if(typeof renderMenu==='function') renderMenu(); sfx.tap(); calmAudioSync();
@@ -4780,15 +4789,16 @@ if(!SPLIT) for(const k of Object.keys(calmSfx)){ const o=sfx[k]; sfx[k]=(...a)=>
 /* ---- a Calm round ---- */
 function calmFmt(s){ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
 function calmSaveTower(){
-  S.calmTower={b:stack.slice(0,2000).map(b=>[+(b.x/W).toFixed(4),+(b.w/W).toFixed(4)]),secs:Math.round(calmSt.sec)}; save();
+  const r=[]; for(const b of stack){ const x=+(b.x/W).toFixed(4), w=+(b.w/W).toFixed(4), L=r[r.length-1]; if(L && L[0]===x && L[1]===w) L[2]++; else r.push([x,w,1]); }
+  S.calmTower={r,n:stack.length,secs:Math.round(calmSt.sec)}; save();
 }
 function calmBegin(cont){
   if(!cont) S.calmTower=null;
   const T=cont?S.calmTower:null;
   calmSt={sec:T?(T.secs||0):0,s0:0,ending:false,petals:0}; calmSt.s0=calmSt.sec;
   startMode('calm');
-  if(T && T.b && T.b.length>=2){
-    stack=T.b.map((p,i)=>({x:p[0]*W,w:p[1]*W,y:i*BH,i,sq:0}));
+  if(T && T.n>=2 && T.r){
+    stack=calmTowerBlocks(T).map((p,i)=>({x:p[0]*W,w:p[1]*W,y:i*BH,i,sq:0}));
     cur=null; spawnCur(true); score=stack.length-1; setScore(score);
   }
   $('calmT').textContent=''; calmAudioSync();
@@ -6011,7 +6021,7 @@ function layoutInfo(){
 
 /* test hook: only with #debug in the URL */
 if(location.hash==='#debug' && ['','localhost','127.0.0.1'].includes(location.hostname)){
-  window.__sr={ GCAT, GROW, GAREAS, gAreaCost, gState, gBuy, gPlace, gCancel, gPutAway, gUnlockArea, gPick, gStage, gTap, gScreen, gWorld, get gHold(){ return gHold; }, set gCam(v){ gCam=v; }, get gCam(){ return gCam; }, gFeed, gAffordable, openGarden, closeGarden, gPetPos, calmPetals, CALM_SPEEDS, CALM_SPEED_NAMES, packToday, packPool, packFlip, packTake, packPrice, PACK_OFF, CALM_TRACKS, CALM_NATURE, CALM_LINES, calmSetOn, calmBegin, calmFinish, openCalm, get calmSt(){ return calmSt; }, get nat(){ return nat; }, natureStart, natureStop, calmAudioSync, calmTowerInfo, CALM_TH, hourToPhase, calmPhase, get calmSky(){ return calmSky; }, triRefundAll, TRI_ON, triPopupCheck, evGoalOf, evEntryCost, evMul, triEnter, evTriCheck, get evMercy(){ return evMercy; }, get evTri(){ return evTri; }, fillTower(n){ const t0=stack[stack.length-1]; for(let k=0;k<n;k++){ stack.push({x:t0.x,w:t0.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); } cur=null; spawnCur(true); }, RUN_POW, get evResizes(){ return evResizes; }, get held(){ return held; }, get evEase(){ return evEase; }, get stackTopW(){ return stack[stack.length-1].w; }, evResumeSaved, evSaved, evContinueNow, get evCont(){ return evCont; }, SPLIT_T, get SPL(){ return SPL; }, startSplit, openSplitIntro, splitIntroCheck, splitQuit, splitPause, spCfg, GIFTS, giftSha, redeemGift, seasonInfo, seasonTier, seasonReward, seasonAddXp, claimTier, claimAllTiers, buyPremium, ensureSeason, openSeason, rollBox, boxPools, openBoxFlow, BOX_TIERS, SEASONS, RUSH_X, RUSH_TOTAL, rushPay, set lowFx(v){ lowFx=!!v; }, SCENES3, view3On, PHOTO_FRAMES, openPhoto, startRush, get rush(){ return rush; }, rushBossDown, get look(){ return TH(); }, get petMood(){ return petMood; }, DAILY, dailyRecord, forceScore(v){ score=v; setScore(score); }, endNow(){ endRun('fail'); }, buyMore, buyEasy, evWarnCheck, evMod, evMax, itemActOf:itemAct, EVENTS, hat, activeEvent, openEvent, enterEvent, claimChest, startEvent, openHatch, setNow(v){ fakeNow=v; }, hatchBurst, evState, fmtLeft, HZ_LEVELS, bestGet, meltTest(){ const t=stack[stack.length-1]; stack.push({x:t.x,w:t.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); meltTwo(); }, get relicTaken(){ return relicTaken; }, get waterLeft(){ return waterLeft; }, async renderMusic(id,sec,level){                      // test/preview: render a music style offline to samples (no sound is played)
+  window.__sr={ calmTowerBlocks, cleanSave, GCAT, GROW, GAREAS, gAreaCost, gState, gBuy, gPlace, gCancel, gPutAway, gUnlockArea, gPick, gStage, gTap, gScreen, gWorld, get gHold(){ return gHold; }, set gCam(v){ gCam=v; }, get gCam(){ return gCam; }, gFeed, gAffordable, openGarden, closeGarden, gPetPos, calmPetals, CALM_SPEEDS, CALM_SPEED_NAMES, packToday, packPool, packFlip, packTake, packPrice, PACK_OFF, CALM_TRACKS, CALM_NATURE, CALM_LINES, calmSetOn, calmBegin, calmFinish, openCalm, get calmSt(){ return calmSt; }, get nat(){ return nat; }, natureStart, natureStop, calmAudioSync, calmTowerInfo, CALM_TH, hourToPhase, calmPhase, get calmSky(){ return calmSky; }, triRefundAll, TRI_ON, triPopupCheck, evGoalOf, evEntryCost, evMul, triEnter, evTriCheck, get evMercy(){ return evMercy; }, get evTri(){ return evTri; }, fillTower(n){ const t0=stack[stack.length-1]; for(let k=0;k<n;k++){ stack.push({x:t0.x,w:t0.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); } cur=null; spawnCur(true); }, RUN_POW, get evResizes(){ return evResizes; }, get held(){ return held; }, get evEase(){ return evEase; }, get stackTopW(){ return stack[stack.length-1].w; }, evResumeSaved, evSaved, evContinueNow, get evCont(){ return evCont; }, SPLIT_T, get SPL(){ return SPL; }, startSplit, openSplitIntro, splitIntroCheck, splitQuit, splitPause, spCfg, GIFTS, giftSha, redeemGift, seasonInfo, seasonTier, seasonReward, seasonAddXp, claimTier, claimAllTiers, buyPremium, ensureSeason, openSeason, rollBox, boxPools, openBoxFlow, BOX_TIERS, SEASONS, RUSH_X, RUSH_TOTAL, rushPay, set lowFx(v){ lowFx=!!v; }, SCENES3, view3On, PHOTO_FRAMES, openPhoto, startRush, get rush(){ return rush; }, rushBossDown, get look(){ return TH(); }, get petMood(){ return petMood; }, DAILY, dailyRecord, forceScore(v){ score=v; setScore(score); }, endNow(){ endRun('fail'); }, buyMore, buyEasy, evWarnCheck, evMod, evMax, itemActOf:itemAct, EVENTS, hat, activeEvent, openEvent, enterEvent, claimChest, startEvent, openHatch, setNow(v){ fakeNow=v; }, hatchBurst, evState, fmtLeft, HZ_LEVELS, bestGet, meltTest(){ const t=stack[stack.length-1]; stack.push({x:t.x,w:t.w,y:stack.length*BH,i:stack.length,sq:0}); runRec.blocks.push({x:0,w:0}); runRec.scores.push(score); runRec.ts.push(0); meltTwo(); }, get relicTaken(){ return relicTaken; }, get waterLeft(){ return waterLeft; }, async renderMusic(id,sec,level){                      // test/preview: render a music style offline to samples (no sound is played)
     const sr=22050, oldAc=ac, oldG=mus.gain, oldStep=mus.step, oldNext=mus.next, oldLvl=musLvl, oldEq=S.shop.equip.music;
     try{ ac=new OfflineAudioContext(2,sr*sec,sr); mus.gain=ac.createGain(); mus.gain.gain.value=.45; mus.gain.connect(ac.destination); noiseBuf=null; musLvl=level||0; S.shop.equip.music=id;
       const M=MUSIC[id], eighth=M.lofi?60/M.bpm/4:60/M.bpm/2; let t=.05, st=0; const key=0;
