@@ -237,4 +237,84 @@ module.exports=[
   assert.deepEqual(p.errs,[]); await L.close(p);
 }],
 
+['seasons follow the real date: blossom in spring, bare snowy trees in winter, and the label says which', async(e,L)=>{
+  const p=await L.open(e);
+  const r=await p.evaluate(()=>{ __sr.seasonForce=null; const at=m=>{ __sr.setNow(new Date(2026,m,15,12).getTime()); return __sr.gSeason(); }; return [0,3,6,9,11].map(at); });
+  assert.deepEqual(r,['winter','spring','summer','autumn','winter']);
+  const cap=await p.evaluate(()=>{ const c=__sr.gSnowCap('house'); if(!c) return 0; const d=c.cv.getContext('2d').getImageData(0,0,c.cv.width,c.cv.height).data; let n=0; for(let i=3;i<d.length;i+=4) if(d[i]>200) n++; return n; });
+  assert.ok(cap>300,'snow settles on the tea house roof: '+cap);
+  await p.evaluate(()=>__sr.setNow(new Date(2026,9,15,12).getTime())); await openG(p);
+  assert.match(await p.textContent('#gArea'),/Autumn/);
+  assert.deepEqual(p.errs,[]); await L.close(p);
+}],
+
+['wild visitors: they come to what you built, a new one gives a small gift once, and the list fills in', async(e,L)=>{
+  const p=await L.open(e);
+  const t=await p.evaluate(()=>{ for(let d=0;d<90;d++){ const ms=new Date(2026,6,1+d,13).getTime(); if(__sr.wxNow(ms).k==='clear') return ms; } return 0; });
+  await p.evaluate(t=>{ __sr.setNow(t); __sr.seasonForce='summer'; __sr.S.petals=100; const G=__sr.gState(); G.items=[{k:'pond',x:.5,y:.5}]; G.pets={}; G.gift=__sr.today(); },t);
+  await openG(p);
+  const spots=await p.evaluate(()=>{ const G=__sr.gState(); return Object.keys(__sr.VISITORS).filter(k=>__sr.gVisSpots(k,G,0,0,'summer','clear').length); });
+  assert.deepEqual(spots.sort(),['dragonfly','frog'],'a pond brings frogs and dragonflies');
+  assert.deepEqual(await p.evaluate(()=>__sr.gVisSpots('frog',__sr.gState(),0,0,'winter','clear').length),0,'frogs sleep in winter');
+  await p.evaluate(()=>{ const G=__sr.gState(); __sr.gVis={k:'frog',a:G.items[0],t0:performance.now()/1000-3,dur:999,seed:1,col:0}; }); await p.waitForTimeout(300);
+  const pos=await p.evaluate(()=>[__sr.gVis.sx,__sr.gVis.sy]); const b0=await p.evaluate(()=>__sr.S.petals);
+  await p.evaluate(([x,y])=>__sr.gVisTap(x,y),pos); assert.equal(await p.evaluate(()=>__sr.S.petals),b0+3,'+3 petals for a new visitor');
+  await p.evaluate(([x,y])=>__sr.gVisTap(x,y),pos); assert.equal(await p.evaluate(()=>__sr.S.petals),b0+3,'only the first time');
+  await p.evaluate(()=>{ __sr.gVis=null; __sr.gSheet='friends'; }); await p.waitForTimeout(300);
+  assert.match(await p.textContent('#gSheetBody'),/Visitors seen: 1 of 8/);
+  assert.equal(await p.locator('#gSheetBody .gcard.vis.own').count(),1);
+  assert.deepEqual(p.errs,[]); await L.close(p);
+}],
+
+['garden sounds are on by default (birds by day, crickets at night, rain in the rain) and can be turned off', async(e,L)=>{
+  const p=await L.open(e);
+  const at=await p.evaluate(()=>{ const f=(h,k)=>{ for(let d=0;d<120;d++){ const ms=new Date(2026,6,1+d,h,30).getTime(); if(__sr.wxNow(ms).k===k) return ms; } return 0; }; return {day:f(12,'clear'),night:f(23,'clear'),rain:f(12,'rain')}; });
+  await p.evaluate(()=>{ __sr.seasonForce='summer'; }); await openG(p);
+  for(const [k,want] of [['day','birds'],['night','night'],['rain','rain']]){ await p.evaluate(t=>__sr.setNow(t),at[k]); assert.equal(await p.evaluate(()=>__sr.gAmbKind()),want,k); }
+  await p.evaluate(t=>__sr.setNow(t),at.day); await p.waitForTimeout(1700);
+  assert.equal(await p.evaluate(()=>__sr.nat&&__sr.nat.kind),'birds','birdsong is playing');
+  assert.equal(await p.getAttribute('#gSnd','aria-pressed'),'true');
+  await p.click('#gSnd'); await p.waitForTimeout(300);
+  assert.equal(await p.evaluate(()=>__sr.gState().sound),false); assert.equal(await p.evaluate(()=>__sr.nat),null,'quiet now'); assert.equal(await p.getAttribute('#gSnd','aria-pressed'),'false');
+  assert.equal(await p.evaluate(()=>__sr.cleanSave(JSON.parse(JSON.stringify(__sr.S))).gd.sound),false,'the choice is saved');
+  await p.click('#gSnd'); await p.waitForTimeout(300); assert.notEqual(await p.evaluate(()=>__sr.gState().sound),false);
+  assert.deepEqual(p.errs,[]); await L.close(p);
+}],
+
+['names: give an animal a name; it is cleaned, shown on its card and saved', async(e,L)=>{
+  const p=await L.open(e); await p.evaluate(()=>{ __sr.S.petals=500; }); await openG(p);
+  await p.evaluate(()=>__sr.gBuy('cat')); await p.evaluate(()=>__sr.gSheet='pet:cat'); await p.waitForTimeout(300);
+  await p.fill('#gPetName','<img src=x>Mochi   the   cat'); await p.press('#gPetName','Enter'); await p.waitForTimeout(300);
+  const n=await p.evaluate(()=>__sr.gState().pets.cat.name); assert.equal(n,'img src=xMochi','no tags, 16 letters at most');
+  await p.evaluate(()=>__sr.gRename('cat','Mochi')); await p.evaluate(()=>__sr.gSheet='pet:cat'); await p.waitForTimeout(200);
+  assert.equal(await p.textContent('.petcard b'),'Mochi'); assert.equal(await p.evaluate(()=>__sr.cleanSave(JSON.parse(JSON.stringify(__sr.S))).gd.pets.cat.name),'Mochi');
+  assert.equal(await p.evaluate(()=>__sr.cleanSave({gd:{areas:1,pets:{cat:{name:'<b>x</b>'}}}}).gd.pets.cat.name),'bx/b');
+  await p.evaluate(()=>__sr.gRename('cat','  ')); assert.equal(await p.evaluate(()=>__sr.gState().pets.cat.name),undefined,'an empty name goes back to "Cat"');
+  assert.deepEqual(p.errs,[]); await L.close(p);
+}],
+
+['photo mode hides the buttons and makes a picture to save or share', async(e,L)=>{
+  const p=await L.open(e); await openG(p);
+  await p.click('#gShot'); await p.waitForTimeout(300);
+  assert.ok(await p.isHidden('#gBar') && await p.isHidden('#gTitle') && await p.isHidden('#gTools'),'buttons hidden');
+  assert.ok(await p.isVisible('#gPhSave') && await p.isVisible('#gPhShare'));
+  assert.ok(await p.evaluate(async()=>{ const b=await __sr.gPhotoBlob(); return b && b.size>5000; }),'a real picture');
+  await p.click('#gPhX'); await p.waitForTimeout(300); assert.ok(await p.isVisible('#gBar'),'back to normal');
+  await p.click('#gShot'); await p.waitForTimeout(200); await p.evaluate(()=>__sr.closeGarden()); await p.waitForTimeout(200);
+  assert.equal(await p.evaluate(()=>__sr.gPhotoOn),false,'back leaves photo mode first');
+  assert.deepEqual(p.errs,[]); await L.close(p);
+}],
+
+['a small daily gift: one a day, never piling up', async(e,L)=>{
+  const p=await L.open(e); await p.evaluate(()=>{ __sr.S.petals=10; delete __sr.gState().gift; }); await openG(p);
+  assert.ok(await p.evaluate(()=>!!__sr.gGift),'a gift is waiting'); await p.waitForTimeout(300);
+  const g=await p.evaluate(()=>[__sr.gGift.sx,__sr.gGift.sy]); await tapAt(p,g[0],g[1]); await p.waitForTimeout(200);
+  assert.equal(await p.evaluate(()=>__sr.S.petals),13); assert.equal(await p.evaluate(()=>__sr.gGift),null);
+  await p.evaluate(()=>{ __sr.closeGarden(); __sr.openGarden(); }); assert.equal(await p.evaluate(()=>__sr.gGift),null,'only one a day');
+  await p.evaluate(()=>{ __sr.closeGarden(); __sr.gState().gift='2020-01-01'; __sr.openGarden(); }); await p.waitForTimeout(300);
+  const g2=await p.evaluate(()=>[__sr.gGift.sx,__sr.gGift.sy]); await tapAt(p,g2[0],g2[1]); await p.waitForTimeout(200);
+  assert.equal(await p.evaluate(()=>__sr.S.petals),16,'days away do not pile up: still just one gift');
+  assert.deepEqual(p.errs,[]); await L.close(p);
+}],
+
 ];
