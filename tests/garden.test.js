@@ -22,7 +22,7 @@ module.exports=[
 }],
 
 ['garden: buy a piece, drag it into place, tap it later to move it or put it away (nothing is lost)', async(e,L)=>{
-  const p=await L.open(e); await p.evaluate(()=>{ __sr.S.petals=20; }); await openG(p);
+  const p=await L.open(e); await p.evaluate(()=>{ __sr.S.petals=20; __sr.gState().gift=__sr.today(); }); await openG(p);      // (today's gift already opened, so taps land on the pieces)
   assert.equal(await p.isVisible('#gcv'),true); assert.ok(await p.evaluate(()=>{ const r=document.getElementById('gcv').getBoundingClientRect(); return r.width>300 && r.height>400; }),'the garden fills the screen');
   await p.click('[data-gt="build"]'); await p.waitForTimeout(300);
   assert.ok(await p.locator('#gSheetBody canvas.gico').count()>=15,'every piece has a drawn picture');
