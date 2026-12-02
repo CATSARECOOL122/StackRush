@@ -1193,3 +1193,45 @@
 1193|Mulai lagi
 1194|Mulai lagi dari 0?
 1195|Menaramu yang {n} blok akan dihapus. Ini tidak bisa dibatalkan.
+1196|{x} masuk ke dalam.
+1197|{x} keluar ke taman.
+1198|Ruangan baru: {x}!
+1199|Kursi santai
+1200|Kamar mandi
+1201|Kamar tidur
+1202|Ranjang besar
+1203|Bangun rumah teh atau kabin dulu; barang dikirim ke sana.
+1204|Bangun rumah teh atau kabin, dan hewanmu bisa masuk.
+1205|Ranjang susun
+1206|Kabin
+1207|Menara kucing
+1208|Dikirim ke {x} dalam beberapa menit.
+1209|Jalan masuk
+1210|Perapian
+1211|Karpet bulu
+1212|Mangkuk makan
+1213|Untuk hewanmu
+1214|Kulkas
+1215|Masuk ke {x}
+1216|Keluar ke taman
+1217|Dapur
+1218|Bak cuci
+1219|Ruang tamu
+1220|Kabin kayu
+1221|Teras
+1222|Kamar hewan
+1223|Kursi goyang
+1224|Ruangan
+1225|Tiang garukan
+1226|Kompor
+1227|Ruang kerja
+1228|Ketuk ruangan untuk ke sana. Beli ruangan baru untuk memperbesar rumahmu.
+1229|Barang untuk {x}
+1230|Ruangan ini sudah paling besar.
+1231|Ruangan ini lebih besar! Sekarang muat {n} barang.
+1232|Ruangan ini penuh. Perbesar atau simpan sesuatu.
+1233|Bola mainan
+1234|Putar ponselmu agar lebih luas
+1235|Wastafel
+1236|Bak mandi kayu
+1237|Meja tulis

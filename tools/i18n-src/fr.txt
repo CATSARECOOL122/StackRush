@@ -1193,3 +1193,45 @@
 1193|Recommencer
 1194|Repartir de 0 ?
 1195|Ta tour de {n} blocs sera effacée. Impossible de revenir en arrière.
+1196|{x} est entré.
+1197|{x} est sorti dans le jardin.
+1198|Une nouvelle pièce : {x} !
+1199|Fauteuil
+1200|Salle de bain
+1201|Chambre
+1202|Grand lit
+1203|Construis d'abord une maison de thé ou une cabane ; c'est là qu'on livre.
+1204|Construis une maison de thé ou une cabane, et tes animaux pourront entrer.
+1205|Lits superposés
+1206|Cabane
+1207|Arbre à chat
+1208|Livré dans ta {x} dans quelques minutes.
+1209|Allée
+1210|Cheminée
+1211|Tapis tout doux
+1212|Gamelle
+1213|Pour tes animaux
+1214|Frigo
+1215|Entrer dans la {x}
+1216|Sortir au jardin
+1217|Cuisine
+1218|Évier
+1219|Salon
+1220|Cabane en rondins
+1221|Terrasse
+1222|Chambre des animaux
+1223|Rocking-chair
+1224|Pièces
+1225|Griffoir
+1226|Cuisinière
+1227|Bureau
+1228|Touche une pièce pour y aller. Achète de nouvelles pièces pour agrandir ta maison.
+1229|Des choses pour {x}
+1230|Cette pièce est aussi grande que possible.
+1231|Cette pièce est plus grande ! Place pour {n} objets.
+1232|Cette pièce est pleine. Agrandis-la ou range quelque chose.
+1233|Balle
+1234|Tourne ton téléphone pour plus d'espace
+1235|Lavabo
+1236|Bain en bois
+1237|Secrétaire

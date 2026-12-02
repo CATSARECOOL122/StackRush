@@ -1193,3 +1193,45 @@
 1193|Recomeçar
 1194|Recomeçar do 0?
 1195|Sua torre de {n} blocos será apagada. Isso não pode ser desfeito.
+1196|{x} entrou.
+1197|{x} saiu para o jardim.
+1198|Um cômodo novo: {x}!
+1199|Poltrona
+1200|Banheiro
+1201|Quarto
+1202|Cama grande
+1203|Construa primeiro uma casa de chá ou uma cabana; as coisas são entregues lá.
+1204|Construa uma casa de chá ou uma cabana e seus animais poderão entrar.
+1205|Beliche
+1206|Cabana
+1207|Arranhador torre
+1208|Entregue na sua {x} em alguns minutos.
+1209|Entrada de carro
+1210|Lareira
+1211|Tapete fofinho
+1212|Tigela de comida
+1213|Para seus animais
+1214|Geladeira
+1215|Entrar na {x}
+1216|Sair para o jardim
+1217|Cozinha
+1218|Pia
+1219|Sala de estar
+1220|Cabana de troncos
+1221|Pátio
+1222|Quarto dos pets
+1223|Cadeira de balanço
+1224|Cômodos
+1225|Arranhador
+1226|Fogão
+1227|Escritório
+1228|Toque num cômodo para ir até ele. Compre cômodos novos para aumentar sua casa.
+1229|Coisas para {x}
+1230|Este cômodo já está do maior tamanho.
+1231|Este cômodo cresceu! Agora cabem {n} coisas.
+1232|Este cômodo está cheio. Aumente-o ou guarde algo.
+1233|Bolinha
+1234|Vire o celular para ter mais espaço
+1235|Lavatório
+1236|Banheira de madeira
+1237|Escrivaninha

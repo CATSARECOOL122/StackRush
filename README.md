@@ -360,3 +360,10 @@ One pack a day: three cosmetics you don't own yet (300 to 1,100 coins in the sho
 
 ### Fix: Calm towers stuck at 1,999 (December 2026)
 Saved towers were cut to 2,000 blocks. Towers are now saved as compact runs with no reachable limit, and any tower that had been cut is restored once to the player's recorded best height.
+
+### Buildings, rooms, cabin, driveway and patio
+- **Tea house and log cabin**: tap either to go inside (or move it). Interiors are drawn in real perspective (a dollhouse view: back and side walls, a deep floor, a window onto the real sky, warm lights at night).
+- **Rooms**: every building starts with a living room and can buy a bedroom, kitchen, bathroom, study and pet room, each with its own walls and floor; each room can be made bigger (5 sizes). Furniture (33 pieces, including beds, a bunk bed, kitchen and bath pieces, a fireplace and things for animals) is delivered to the room it was ordered for.
+- **Animals**: tap one to feed it, send it inside a building (it naps on a bed at night or when hungry) or back out, and order things for it (cat tree, scratching post, toy ball, food bowl, pet bed).
+- **Driveway and patio** are new garden pieces.
+- **Phones sideways**: the garden and house use the whole screen sideways (the game itself still asks for portrait); upright, the room suggests turning the phone. The installed app is no longer locked to portrait.

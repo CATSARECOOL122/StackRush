@@ -1193,3 +1193,45 @@
 1193|Ricomincia
 1194|Ricominciare da 0?
 1195|La tua torre di {n} blocchi verrà cancellata. Non si può annullare.
+1196|{x} è entrato.
+1197|{x} è uscito in giardino.
+1198|Una nuova stanza: {x}!
+1199|Poltrona
+1200|Bagno
+1201|Camera da letto
+1202|Letto grande
+1203|Costruisci prima una casa del tè o una baita; le consegne arrivano lì.
+1204|Costruisci una casa del tè o una baita e i tuoi animali potranno entrare.
+1205|Letto a castello
+1206|Baita
+1207|Albero per gatti
+1208|Consegnato alla tua {x} tra pochi minuti.
+1209|Vialetto
+1210|Camino
+1211|Tappeto morbido
+1212|Ciotola
+1213|Per i tuoi animali
+1214|Frigorifero
+1215|Entra nella {x}
+1216|Esci in giardino
+1217|Cucina
+1218|Lavello
+1219|Soggiorno
+1220|Baita di tronchi
+1221|Patio
+1222|Stanza degli animali
+1223|Sedia a dondolo
+1224|Stanze
+1225|Tiragraffi
+1226|Fornello
+1227|Studio
+1228|Tocca una stanza per andarci. Compra nuove stanze per ingrandire la casa.
+1229|Cose per {x}
+1230|Questa stanza è grande al massimo.
+1231|Questa stanza è più grande! Ora c'è posto per {n} cose.
+1232|Questa stanza è piena. Ingrandiscila o metti via qualcosa.
+1233|Pallina
+1234|Gira il telefono per avere più spazio
+1235|Lavabo
+1236|Vasca di legno
+1237|Scrittoio

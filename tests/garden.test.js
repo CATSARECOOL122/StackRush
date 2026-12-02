@@ -139,7 +139,61 @@ module.exports=[
   await p.evaluate(()=>history.back()); await p.waitForTimeout(300); assert.equal(await p.evaluate(()=>__sr.gView),'garden','then leaves the house (not the garden)');
   assert.equal(await p.isVisible('#garden'),true);
   await p.reload(); await p.waitForFunction(()=>document.body.classList.contains('ready')); await p.waitForTimeout(300);
-  assert.equal(await p.evaluate(()=>__sr.S.gd.home.lvl),2,'the house is saved');
+  assert.equal(await p.evaluate(()=>__sr.S.gd.homes.house.rooms[0].lvl),2,'the house is saved');
+  assert.deepEqual(p.errs,[]); await L.close(p);
+}],
+
+['garden: buildings have rooms you can buy and visit; furniture goes to the room it was ordered for; a log cabin works the same; animals can go inside and out', async(e,L)=>{
+  const p=await L.open(e); await p.evaluate(()=>{ __sr.S.petals=3000; }); await openG(p);
+  await p.evaluate(()=>{ for(const [k,x,y] of [['cabin',.5,.3],['driveway',.2,.8],['patio',.8,.8]]){ __sr.gBuy(k); __sr.gHold.x=x; __sr.gHold.y=y; __sr.gPlace(); } __sr.gBuy('cat'); });
+  assert.deepEqual(await p.evaluate(()=>__sr.gState().items.map(i=>i.k)),['cabin','driveway','patio']);
+  const it=await p.evaluate(()=>__sr.gState().items.find(i=>i.k==='cabin')); const sp=await p.evaluate(i=>__sr.gScreen(i.x,i.y),it);
+  await tapAt(p,sp[0],sp[1]-35*sp[2]); await p.waitForTimeout(200); assert.match(await p.textContent('#gSheetBody'),/Log cabin/);
+  await p.click('[data-gb="enter"]'); await p.waitForTimeout(300);
+  assert.deepEqual(await p.evaluate(()=>[__sr.gView,__sr.gBld]),['house','cabin']); assert.match(await p.textContent('#gTitle'),/CABIN/i);
+  // rooms
+  await p.click('[data-gt="rooms"]'); await p.waitForTimeout(200);
+  const before=await p.evaluate(()=>__sr.S.petals); await p.click('[data-gb="buyroom"][data-id="bed"]'); await p.waitForTimeout(200);
+  assert.equal(await p.evaluate(()=>__sr.S.petals),before-120); assert.deepEqual(await p.evaluate(()=>[__sr.gB('cabin').rooms.map(r=>r.t),__sr.gB('cabin').cur]),[['living','bed'],1],'bought and moved into the bedroom');
+  assert.equal(await p.evaluate(()=>__sr.gBuyRoom('bed')),false,'one of each room');
+  const now=await p.evaluate(()=>Date.now()); await p.evaluate(t=>__sr.setNow(t),now);
+  await p.evaluate(()=>__sr.gOrder('bed')); await p.evaluate(()=>__sr.gGoRoom(0));
+  await p.evaluate(t=>{ __sr.setNow(t+19*60e3); __sr.gArrivals(); },now);
+  assert.deepEqual(await p.evaluate(()=>[__sr.gB('cabin').rooms[1].furn,__sr.gB('cabin').rooms[0].furn]),[['bed'],[]],'the bed went to the bedroom it was ordered for');
+  // animals: go inside, show up in that room, come back out
+  await p.evaluate(()=>__sr.gPetInside('cat','cabin'));
+  assert.deepEqual(await p.evaluate(()=>[__sr.gState().pets.cat.in,__sr.gState().pets.cat.room]),['cabin',0]);
+  await p.evaluate(()=>{ __sr.gSheet='pet:cat'; }); await p.waitForTimeout(150);
+  assert.match(await p.textContent('#gSheetBody'),/Go out to the garden/); assert.match(await p.textContent('#gSheetBody'),/Things for Cat/);
+  assert.ok(await p.locator('[data-gb="porder"]').count()>=4,'toys, a bowl, a bed and a cat tree to buy');
+  await p.click('[data-gb="porder"][data-id="toyball"]'); await p.waitForTimeout(150); assert.equal(await p.evaluate(()=>__sr.gB('cabin').orders.length),1,'delivered to the cabin the cat lives in');
+  await p.click('[data-gb="petout"]'); await p.waitForTimeout(150); assert.equal(await p.evaluate(()=>__sr.gState().pets.cat.in||null),null);
+  await p.reload(); await p.waitForFunction(()=>document.body.classList.contains('ready')); await p.waitForTimeout(300);
+  assert.deepEqual(await p.evaluate(()=>[__sr.S.gd.homes.cabin.rooms.length,__sr.S.gd.homes.cabin.rooms[1].furn[0],__sr.S.gd.homes.cabin.orders.length]),[2,'bed',1],'all saved');
+  assert.deepEqual(p.errs,[]); await L.close(p);
+}],
+
+['garden: a house from the previous version keeps its furniture, size and deliveries', async(e,L)=>{
+  const p=await L.open(e);
+  await p.evaluate(()=>{ localStorage.setItem('stackrush.v2',JSON.stringify({calm:true,petals:10,gd:{areas:1,items:[{k:'house',x:.5,y:.3}],plants:[],pets:{},inv:{},home:{lvl:3,furn:['kotatsu','lamp'],inv:{rug:1},orders:[{k:'tank',eta:9e13}]}}})); });
+  await p.reload(); await p.waitForFunction(()=>document.body.classList.contains('ready')); await p.waitForTimeout(300);
+  await p.evaluate(()=>{ __sr.S.tips.garden=1; __sr.openGarden('menu'); __sr.gEnterHouse('house'); }); await p.waitForTimeout(500);
+  assert.deepEqual(await p.evaluate(()=>{ const B=__sr.gB('house'); return [B.rooms[0].lvl,B.rooms[0].furn,B.inv.rug,B.orders.length]; }),[3,['kotatsu','lamp'],1,1]);
+  assert.deepEqual(p.errs,[]); await L.close(p);
+}],
+
+['garden: on a phone held upright the room suggests turning sideways; sideways, the garden and house use the whole screen while the game itself still asks for portrait', async(e,L)=>{
+  const p=await L.open(e,{ctx:{viewport:{width:390,height:844}}}); await p.evaluate(()=>{ __sr.S.petals=500; }); await openG(p);
+  await p.evaluate(()=>{ __sr.gBuy('house'); __sr.gPlace(); __sr.gEnterHouse('house'); }); await p.waitForTimeout(300);
+  assert.equal(await p.isVisible('#gRot'),true,'the hint is under the room'); assert.match(await p.textContent('#gRot'),/sideways/);
+  await p.click('[data-gt="furn"]'); await p.waitForTimeout(150); assert.equal(await p.isVisible('#gRot'),false,'hidden while a sheet is open');
+  await p.setViewportSize({width:844,height:390}); await p.waitForTimeout(700);
+  assert.equal(await p.isVisible('#rotate'),false,'no rotate prompt in the house');
+  assert.equal(await p.evaluate(()=>Math.round(document.getElementById('stage').getBoundingClientRect().width)),844,'the whole width is used');
+  assert.equal(await p.isVisible('#gRot'),false,'no hint when already sideways');
+  await p.evaluate(()=>{ __sr.gLeaveHouse(); __sr.closeGarden(); __sr.closeGarden(); }); await p.waitForTimeout(700);
+  assert.equal(await p.isVisible('#garden'),false); assert.equal(await p.isVisible('#rotate'),true,'back on the menu, sideways asks for portrait again');
+  assert.ok(await p.evaluate(()=>document.getElementById('stage').getBoundingClientRect().width)<=520,'and the game column is back to its normal width');
   assert.deepEqual(p.errs,[]); await L.close(p);
 }],
 

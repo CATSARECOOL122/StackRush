@@ -1193,3 +1193,45 @@
 1193|Neu anfangen
 1194|Wieder bei 0 anfangen?
 1195|Dein Turm aus {n} Blöcken wird gelöscht. Das kann nicht rückgängig gemacht werden.
+1196|{x} ist hineingegangen.
+1197|{x} ist in den Garten gegangen.
+1198|Ein neues Zimmer: {x}!
+1199|Sessel
+1200|Badezimmer
+1201|Schlafzimmer
+1202|Großes Bett
+1203|Bau zuerst ein Teehaus oder eine Hütte; dorthin wird geliefert.
+1204|Bau ein Teehaus oder eine Hütte, dann können deine Tiere hinein.
+1205|Etagenbett
+1206|Hütte
+1207|Kratzbaum
+1208|Wird in ein paar Minuten in dein {x} geliefert.
+1209|Einfahrt
+1210|Kamin
+1211|Flauschiger Teppich
+1212|Futternapf
+1213|Für deine Tiere
+1214|Kühlschrank
+1215|Ins {x} gehen
+1216|In den Garten gehen
+1217|Küche
+1218|Spüle
+1219|Wohnzimmer
+1220|Blockhütte
+1221|Terrasse
+1222|Tierzimmer
+1223|Schaukelstuhl
+1224|Zimmer
+1225|Kratzstamm
+1226|Herd
+1227|Arbeitszimmer
+1228|Tippe auf ein Zimmer, um hinzugehen. Kauf neue Zimmer, um dein Zuhause zu vergrößern.
+1229|Sachen für {x}
+1230|Dieses Zimmer ist so groß wie möglich.
+1231|Dieses Zimmer ist größer! Jetzt ist Platz für {n} Dinge.
+1232|Dieses Zimmer ist voll. Vergrößere es oder räum etwas weg.
+1233|Spielball
+1234|Dreh dein Handy für mehr Platz
+1235|Waschtisch
+1236|Holzbadewanne
+1237|Schreibtisch

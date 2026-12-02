@@ -1193,3 +1193,45 @@
 1193|Baştan başla
 1194|0 dan baştan başlansın mı?
 1195|{n} blokluk kulen silinecek. Bu geri alınamaz.
+1196|{x} içeri girdi.
+1197|{x} bahçeye çıktı.
+1198|Yeni bir oda: {x}!
+1199|Koltuk
+1200|Banyo
+1201|Yatak odası
+1202|Büyük yatak
+1203|Önce bir çay evi ya da kulübe yap; eşyalar oraya teslim edilir.
+1204|Bir çay evi ya da kulübe yap, hayvanların içeri girebilsin.
+1205|Ranza
+1206|Kulübe
+1207|Kedi ağacı
+1208|Birkaç dakika içinde {x} içine teslim edilir.
+1209|Garaj yolu
+1210|Şömine
+1211|Yumuşak halı
+1212|Mama kabı
+1213|Hayvanların için
+1214|Buzdolabı
+1215|{x} içine gir
+1216|Bahçeye çık
+1217|Mutfak
+1218|Evye
+1219|Oturma odası
+1220|Kütük kulübe
+1221|Veranda
+1222|Evcil hayvan odası
+1223|Sallanan sandalye
+1224|Odalar
+1225|Tırmalama direği
+1226|Ocak
+1227|Çalışma odası
+1228|Gitmek için bir odaya dokun. Evini büyütmek için yeni odalar al.
+1229|{x} için eşyalar
+1230|Bu oda olabilecek en büyük boyutta.
+1231|Bu oda büyüdü! Artık {n} eşyalık yer var.
+1232|Bu oda dolu. Büyüt ya da bir şey kaldır.
+1233|Oyuncak top
+1234|Daha fazla alan için telefonunu yan çevir
+1235|Lavabo
+1236|Ahşap küvet
+1237|Yazı masası

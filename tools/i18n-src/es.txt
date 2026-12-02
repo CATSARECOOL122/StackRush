@@ -1193,3 +1193,45 @@
 1193|Empezar de nuevo
 1194|¿Empezar de cero?
 1195|Tu torre de {n} bloques se borrará. No se puede deshacer.
+1196|{x} ha entrado.
+1197|{x} ha salido al jardín.
+1198|¡Una habitación nueva: {x}!
+1199|Sillón
+1200|Baño
+1201|Dormitorio
+1202|Cama grande
+1203|Construye primero una casa de té o una cabaña; allí se entregan las cosas.
+1204|Construye una casa de té o una cabaña y tus animales podrán entrar.
+1205|Litera
+1206|Cabaña
+1207|Torre para gatos
+1208|Se entrega en tu {x} en unos minutos.
+1209|Camino de entrada
+1210|Chimenea
+1211|Alfombra mullida
+1212|Comedero
+1213|Para tus animales
+1214|Nevera
+1215|Entrar en la {x}
+1216|Salir al jardín
+1217|Cocina
+1218|Fregadero
+1219|Salón
+1220|Cabaña de troncos
+1221|Patio
+1222|Cuarto de mascotas
+1223|Mecedora
+1224|Habitaciones
+1225|Rascador
+1226|Cocina de fuego
+1227|Estudio
+1228|Toca una habitación para ir a ella. Compra habitaciones nuevas para agrandar tu casa.
+1229|Cosas para {x}
+1230|Esta habitación ya es lo más grande posible.
+1231|¡Esta habitación es más grande! Ahora caben {n} cosas.
+1232|Esta habitación está llena. Amplíala o guarda algo.
+1233|Pelota de juguete
+1234|Gira el móvil para tener más espacio
+1235|Lavabo
+1236|Bañera de madera
+1237|Escritorio
