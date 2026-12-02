@@ -1235,3 +1235,9 @@
 1235|Lavabo
 1236|Bain en bois
 1237|Secrétaire
+1238|Caneton
+1239|Les canetons ont d'abord besoin d'un bassin.
+1240|Hérisson
+1241|Chouette
+1242|Panda roux
+1243|Chien shiba

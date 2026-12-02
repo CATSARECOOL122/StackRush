@@ -1235,3 +1235,9 @@
 1235|Lavatório
 1236|Banheira de madeira
 1237|Escrivaninha
+1238|Patinho
+1239|Os patinhos precisam de um lago primeiro.
+1240|Ouriço
+1241|Coruja
+1242|Panda-vermelho
+1243|Cão shiba

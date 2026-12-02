@@ -367,3 +367,8 @@ Saved towers were cut to 2,000 blocks. Towers are now saved as compact runs with
 - **Animals**: tap one to feed it, send it inside a building (it naps on a bed at night or when hungry) or back out, and order things for it (cat tree, scratching post, toy ball, food bowl, pet bed).
 - **Driveway and patio** are new garden pieces.
 - **Phones sideways**: the garden and house use the whole screen sideways (the game itself still asks for portrait); upright, the room suggests turning the phone. The installed app is no longer locked to portrait.
+
+### Better animals and buildings (December 2026)
+- All animals share a new soft, rounded style: shaded bodies, shiny eyes that blink, pink cheeks, walking legs and a proper tail for each kind (striped cat tail, curled shiba tail, bushy fox tail, ringed tanuki and red panda tails, puff tail for the bunny). Hungry animals lie down with sleepy eyes.
+- Six new animal friends: Hedgehog (100), Duckling (70, needs a pond), Shiba dog (140), Owl (150), Red panda (200), Panda (260), each with favourite foods.
+- The tea house and log cabin are redrawn: stone bases, a wooden porch, shaded walls, tiled or shingled roofs, a swaying lantern, window boxes with flowers, chimney smoke, warm windows at night.

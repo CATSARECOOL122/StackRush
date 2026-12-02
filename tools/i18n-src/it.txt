@@ -1235,3 +1235,9 @@
 1235|Lavabo
 1236|Vasca di legno
 1237|Scrittoio
+1238|Anatroccolo
+1239|Gli anatroccoli hanno prima bisogno di un laghetto.
+1240|Riccio
+1241|Gufo
+1242|Panda rosso
+1243|Cane shiba

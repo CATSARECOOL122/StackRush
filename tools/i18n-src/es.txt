@@ -1235,3 +1235,9 @@
 1235|Lavabo
 1236|Bañera de madera
 1237|Escritorio
+1238|Patito
+1239|Los patitos necesitan un estanque primero.
+1240|Erizo
+1241|Búho
+1242|Panda rojo
+1243|Perro shiba

@@ -1235,3 +1235,9 @@
 1235|Wastafel
 1236|Bak mandi kayu
 1237|Meja tulis
+1238|Anak bebek
+1239|Anak bebek butuh kolam dulu.
+1240|Landak
+1241|Burung hantu
+1242|Panda merah
+1243|Anjing shiba

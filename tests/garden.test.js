@@ -197,4 +197,18 @@ module.exports=[
   assert.deepEqual(p.errs,[]); await L.close(p);
 }],
 
+['garden: six more animal friends (shiba, panda, red panda, hedgehog, owl, duckling), every animal drawn with a picture, the duckling needs a pond', async(e,L)=>{
+  const p=await L.open(e); await p.evaluate(()=>{ __sr.S.petals=5000; }); await openG(p);
+  assert.equal(await p.evaluate(()=>__sr.gBuy('duck')),false,'ducklings need a pond');
+  await p.evaluate(()=>{ __sr.gBuy('pond'); __sr.gPlace(); });
+  for(const id of ['duck','shiba','panda','redpanda','hedgehog','owl']) assert.equal(await p.evaluate(id=>__sr.gBuy(id),id),true,id);
+  await p.click('[data-gt="friends"]'); await p.waitForTimeout(300);
+  const blank=await p.evaluate(()=>[...document.querySelectorAll('#gSheetBody canvas.gico')].filter(c=>!c.dataset.ico.startsWith('food')).filter(c=>{ const d=c.getContext('2d').getImageData(24,24,80,80).data; let n=new Set(); for(let i=0;i<d.length;i+=16) n.add(d[i]>>4<<8|d[i+1]>>4<<4|d[i+2]>>4); return n.size<8; }).map(c=>c.dataset.ico));
+  assert.deepEqual(blank,[],'no animal picture is blank');
+  await p.evaluate(()=>{ __sr.gBuy('house'); __sr.gPlace(); });
+  for(const id of ['shiba','panda','owl']) assert.equal(await p.evaluate(id=>__sr.gPetInside(id,'house'),id),true,id+' can go inside');
+  await p.evaluate(()=>__sr.gEnterHouse('house')); await p.waitForTimeout(400);
+  await p.waitForTimeout(400); assert.deepEqual(p.errs,[]); await L.close(p);
+}],
+
 ];

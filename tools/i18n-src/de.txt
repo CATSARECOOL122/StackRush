@@ -1235,3 +1235,9 @@
 1235|Waschtisch
 1236|Holzbadewanne
 1237|Schreibtisch
+1238|Entenküken
+1239|Entenküken brauchen zuerst einen Teich.
+1240|Igel
+1241|Eule
+1242|Roter Panda
+1243|Shiba-Hund

@@ -1235,3 +1235,9 @@
 1235|Lavabo
 1236|Ahşap küvet
 1237|Yazı masası
+1238|Ördek yavrusu
+1239|Ördek yavrularının önce bir havuza ihtiyacı var.
+1240|Kirpi
+1241|Baykuş
+1242|Kızıl panda
+1243|Shiba köpeği
