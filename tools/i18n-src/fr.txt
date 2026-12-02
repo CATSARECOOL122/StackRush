@@ -1255,3 +1255,41 @@
 1255|Gibbeuse décroissante
 1256|Premier croissant
 1257|Gibbeuse croissante
+1258|{x} te dit bonjour
+1259|Un petit cadeau de ton jardin
+1260|Un petit oiseau vert qui chante dans les arbres.
+1261|Un oiseau rosé qui visite les arbres en hiver.
+1262|L’automne est arrivé dans ton jardin
+1263|Bouvreuil
+1264|Papillon
+1265|Fermer le mode photo
+1266|Sort quand il pleut.
+1267|Impossible d’enregistrer
+1268|Virevolte au-dessus des étangs en été et en automne.
+1269|Libellule
+1270|Voltige près des lanternes la nuit.
+1271|Grenouille
+1272|Sons du jardin
+1273|Sons du jardin désactivés
+1274|Sons du jardin activés
+1275|Donne-lui un nom
+1276|Vit près des étangs et adore la pluie.
+1277|Regarde mon jardin dans Stack Rush !
+1278|Papillon de nuit
+1279|Nom
+1280|Nouveau visiteur : {x} !
+1281|Enregistrer l’image
+1282|Dis bonjour à {x} !
+1283|Escargot
+1284|Printemps
+1285|Le printemps est arrivé dans ton jardin
+1286|Écureuil
+1287|Été
+1288|L’été est arrivé dans ton jardin
+1289|Visiteurs vus : {a} sur {b}
+1290|Visite les grands arbres, sauf en hiver.
+1291|Visite les fleurs les jours ensoleillés du printemps et de l’été.
+1292|Zostérops
+1293|Des animaux sauvages passent de temps en temps. Touches-en un pour lui dire bonjour.
+1294|Hiver
+1295|L’hiver est arrivé dans ton jardin

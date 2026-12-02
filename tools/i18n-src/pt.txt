@@ -1255,3 +1255,41 @@
 1255|Gibosa minguante
 1256|Lua crescente
 1257|Gibosa crescente
+1258|{x} diz olá
+1259|Um presentinho do seu jardim
+1260|Um passarinho verde que canta nas árvores.
+1261|Um pássaro rosado que visita as árvores no inverno.
+1262|O outono chegou ao seu jardim
+1263|Dom-fafe
+1264|Borboleta
+1265|Fechar modo foto
+1266|Aparece quando chove.
+1267|Não foi possível salvar
+1268|Voa sobre os lagos no verão e no outono.
+1269|Libélula
+1270|Voa perto das lanternas à noite.
+1271|Sapo
+1272|Sons do jardim
+1273|Sons do jardim desligados
+1274|Sons do jardim ligados
+1275|Dê um nome
+1276|Vive perto dos lagos e adora chuva.
+1277|Veja meu jardim no Stack Rush!
+1278|Mariposa
+1279|Nome
+1280|Novo visitante: {x}!
+1281|Salvar imagem
+1282|Diga olá para {x}!
+1283|Caracol
+1284|Primavera
+1285|A primavera chegou ao seu jardim
+1286|Esquilo
+1287|Verão
+1288|O verão chegou ao seu jardim
+1289|Visitantes vistos: {a} de {b}
+1290|Visita árvores grandes, exceto no inverno.
+1291|Visita flores em dias de sol na primavera e no verão.
+1292|Olho-branco
+1293|Animais selvagens aparecem de vez em quando. Toque em um para dizer olá.
+1294|Inverno
+1295|O inverno chegou ao seu jardim

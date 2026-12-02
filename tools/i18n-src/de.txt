@@ -1255,3 +1255,41 @@
 1255|Abnehmender Mond
 1256|Zunehmende Sichel
 1257|Zunehmender Mond
+1258|{x} sagt Hallo
+1259|Ein kleines Geschenk aus deinem Garten
+1260|Ein kleiner grüner Vogel, der in Bäumen singt.
+1261|Ein rosiger Vogel, der im Winter Bäume besucht.
+1262|Der Herbst ist in deinem Garten angekommen
+1263|Gimpel
+1264|Schmetterling
+1265|Fotomodus schließen
+1266|Kommt heraus, wenn es regnet.
+1267|Speichern nicht möglich
+1268|Flitzt im Sommer und Herbst über Teiche.
+1269|Libelle
+1270|Flattert nachts um Laternen.
+1271|Frosch
+1272|Gartengeräusche
+1273|Gartengeräusche aus
+1274|Gartengeräusche an
+1275|Gib ihm einen Namen
+1276|Lebt an Teichen und liebt den Regen.
+1277|Schau dir meinen Garten in Stack Rush an!
+1278|Motte
+1279|Name
+1280|Neuer Besuch: {x}!
+1281|Bild speichern
+1282|Sag Hallo zu {x}!
+1283|Schnecke
+1284|Frühling
+1285|Der Frühling ist in deinem Garten angekommen
+1286|Eichhörnchen
+1287|Sommer
+1288|Der Sommer ist in deinem Garten angekommen
+1289|Besucher gesehen: {a} von {b}
+1290|Besucht große Bäume, außer im Winter.
+1291|Besucht Blumen an sonnigen Tagen im Frühling und Sommer.
+1292|Brillenvogel
+1293|Wilde Tiere schauen ab und zu vorbei. Tippe eins an, um Hallo zu sagen.
+1294|Winter
+1295|Der Winter ist in deinem Garten angekommen

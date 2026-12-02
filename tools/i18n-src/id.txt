@@ -1255,3 +1255,41 @@
 1255|Cembung akhir
 1256|Sabit awal
 1257|Cembung awal
+1258|{x} menyapamu
+1259|Hadiah kecil dari kebunmu
+1260|Burung hijau kecil yang bernyanyi di pohon.
+1261|Burung kemerahan yang mengunjungi pohon saat musim dingin.
+1262|Musim gugur telah tiba di kebunmu
+1263|Burung bullfinch
+1264|Kupu-kupu
+1265|Tutup mode foto
+1266|Keluar saat hujan.
+1267|Tidak bisa menyimpan
+1268|Melesat di atas kolam saat musim panas dan gugur.
+1269|Capung
+1270|Berterbangan di dekat lentera saat malam.
+1271|Katak
+1272|Suara kebun
+1273|Suara kebun mati
+1274|Suara kebun nyala
+1275|Beri nama
+1276|Tinggal di dekat kolam dan suka hujan.
+1277|Lihat kebunku di Stack Rush!
+1278|Ngengat
+1279|Nama
+1280|Pengunjung baru: {x}!
+1281|Simpan gambar
+1282|Sapa {x}!
+1283|Siput
+1284|Musim semi
+1285|Musim semi telah tiba di kebunmu
+1286|Tupai
+1287|Musim panas
+1288|Musim panas telah tiba di kebunmu
+1289|Pengunjung terlihat: {a} dari {b}
+1290|Mengunjungi pohon besar, kecuali saat musim dingin.
+1291|Mengunjungi bunga di hari cerah musim semi dan panas.
+1292|Kacamata
+1293|Hewan liar kadang mampir. Ketuk salah satunya untuk menyapa.
+1294|Musim dingin
+1295|Musim dingin telah tiba di kebunmu

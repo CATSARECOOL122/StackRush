@@ -1255,3 +1255,41 @@
 1255|Gibosa menguante
 1256|Luna creciente
 1257|Gibosa creciente
+1258|{x} te saluda
+1259|Un pequeño regalo de tu jardín
+1260|Un pajarito verde que canta en los árboles.
+1261|Un pájaro rosado que visita los árboles en invierno.
+1262|El otoño ha llegado a tu jardín
+1263|Camachuelo
+1264|Mariposa
+1265|Cerrar modo foto
+1266|Sale cuando llueve.
+1267|No se pudo guardar
+1268|Revolotea sobre los estanques en verano y otoño.
+1269|Libélula
+1270|Revolotea cerca de los faroles por la noche.
+1271|Rana
+1272|Sonidos del jardín
+1273|Sonidos del jardín desactivados
+1274|Sonidos del jardín activados
+1275|Ponle un nombre
+1276|Vive junto a los estanques y le encanta la lluvia.
+1277|¡Mira mi jardín en Stack Rush!
+1278|Polilla
+1279|Nombre
+1280|¡Nuevo visitante: {x}!
+1281|Guardar imagen
+1282|¡Saluda a {x}!
+1283|Caracol
+1284|Primavera
+1285|La primavera ha llegado a tu jardín
+1286|Ardilla
+1287|Verano
+1288|El verano ha llegado a tu jardín
+1289|Visitantes vistos: {a} de {b}
+1290|Visita árboles grandes, menos en invierno.
+1291|Visita las flores en días soleados de primavera y verano.
+1292|Anteojitos
+1293|Los animales salvajes pasan de vez en cuando. Toca uno para saludarlo.
+1294|Invierno
+1295|El invierno ha llegado a tu jardín

@@ -1255,3 +1255,41 @@
 1255|Küçülen şişkin ay
 1256|Büyüyen hilal
 1257|Büyüyen şişkin ay
+1258|{x} merhaba diyor
+1259|Bahçenden küçük bir hediye
+1260|Ağaçlarda şarkı söyleyen küçük yeşil bir kuş.
+1261|Kışın ağaçlara gelen pembe göğüslü bir kuş.
+1262|Bahçene sonbahar geldi
+1263|Şakrak kuşu
+1264|Kelebek
+1265|Fotoğraf modunu kapat
+1266|Yağmur yağınca ortaya çıkar.
+1267|Kaydedilemedi
+1268|Yazın ve sonbaharda göletlerin üstünde uçuşur.
+1269|Yusufçuk
+1270|Geceleri fenerlerin etrafında uçuşur.
+1271|Kurbağa
+1272|Bahçe sesleri
+1273|Bahçe sesleri kapalı
+1274|Bahçe sesleri açık
+1275|Bir isim ver
+1276|Göletlerin yanında yaşar ve yağmuru sever.
+1277|Stack Rush'taki bahçeme bak!
+1278|Güve
+1279|İsim
+1280|Yeni ziyaretçi: {x}!
+1281|Resmi kaydet
+1282|{x} ile selamlaş!
+1283|Salyangoz
+1284|İlkbahar
+1285|Bahçene ilkbahar geldi
+1286|Sincap
+1287|Yaz
+1288|Bahçene yaz geldi
+1289|Görülen ziyaretçiler: {a}/{b}
+1290|Kış hariç büyük ağaçlara gelir.
+1291|İlkbahar ve yazın güneşli günlerinde çiçeklere gelir.
+1292|Gözlükçü kuşu
+1293|Yabani hayvanlar ara sıra uğrar. Selam vermek için birine dokun.
+1294|Kış
+1295|Bahçene kış geldi

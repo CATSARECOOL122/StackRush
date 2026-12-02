@@ -1255,3 +1255,41 @@
 1255|Gibbosa calante
 1256|Falce crescente
 1257|Gibbosa crescente
+1258|{x} ti saluta
+1259|Un piccolo regalo dal tuo giardino
+1260|Un uccellino verde che canta sugli alberi.
+1261|Un uccello rosato che visita gli alberi d’inverno.
+1262|L’autunno è arrivato nel tuo giardino
+1263|Ciuffolotto
+1264|Farfalla
+1265|Chiudi modalità foto
+1266|Esce quando piove.
+1267|Impossibile salvare
+1268|Sfreccia sugli stagni d’estate e d’autunno.
+1269|Libellula
+1270|Svolazza vicino alle lanterne di notte.
+1271|Rana
+1272|Suoni del giardino
+1273|Suoni del giardino disattivati
+1274|Suoni del giardino attivati
+1275|Dagli un nome
+1276|Vive vicino agli stagni e ama la pioggia.
+1277|Guarda il mio giardino in Stack Rush!
+1278|Falena
+1279|Nome
+1280|Nuovo visitatore: {x}!
+1281|Salva immagine
+1282|Saluta {x}!
+1283|Lumaca
+1284|Primavera
+1285|La primavera è arrivata nel tuo giardino
+1286|Scoiattolo
+1287|Estate
+1288|L’estate è arrivata nel tuo giardino
+1289|Visitatori visti: {a} su {b}
+1290|Visita i grandi alberi, tranne d’inverno.
+1291|Visita i fiori nelle giornate di sole in primavera ed estate.
+1292|Occhialino
+1293|Gli animali selvatici passano ogni tanto. Toccane uno per salutarlo.
+1294|Inverno
+1295|L’inverno è arrivato nel tuo giardino

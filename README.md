@@ -379,3 +379,12 @@ Saved towers were cut to 2,000 blocks. Towers are now saved as compact runs with
 - **Northern lights**: on about 1 night in 7, and on most nights once you have been building in Calm for 10 minutes after dark with the moon up (with a quiet "look up" message).
 - **Art**: trees, pond, bridge, lanterns, torii, pagoda, bamboo, azaleas, rocks, moss, fence, basin and bench redrawn with light and shade; the plainer furniture redrawn in three-quarter view.
 - **Split screen**: a white outline icon like the other modes; the layout choice shows your device (phone or iPad) with the split.
+
+### Seasons, visitors, sounds and more (December 2026)
+- **Furniture**: the last 15 pieces redrawn (stove, fridge, sink, bath, wash stand, bookshelf, beds, bunk bed, fish tank, screen, scroll, bonsai pot, cat tree, scratching post, fireplace).
+- **Seasons** from the real date: spring blossom and little flowers; summer green; autumn red and gold leaves, on the trees and drifting down; winter bare branches, snow on every roof, lantern and bench, a frosty ground and snowy mountains. South of the equator the seasons are flipped (guessed from when the device's clock uses summer time; where there is no summer time it assumes the north). The garden label says the season, and a short message greets a new one.
+- **Wild visitors**: 8 kinds (butterfly, white-eye, frog, squirrel, dragonfly, snail, moth, bullfinch) drop by now and then, depending on what is built in the area you are looking at, the season, the hour and the weather. Tap one to say hello; the first time you meet each kind gives 3 petals, once. "Visitors seen" in Friends shows which you have met, with a hint for the others.
+- **Garden sounds** (on by default; speaker button on the right to turn them off): birdsong by day, crickets at night, rain in the rain, wind in the snow. They replace the Calm nature sound while the garden is open. Muting the game (Settings) silences them too.
+- **Names**: give any animal a name (16 letters at most) on its card; it shows on the card, under the animal and in messages. Names stay on the device.
+- **Photo mode** (camera button): hides the buttons, bars and signs, then saves or shares a picture with a small "Stack Rush · My garden" mark.
+- **Daily gift**: one small gift box (3 petals) waits in the garden each day. It never piles up and nothing is lost by missing a day.
