@@ -1943,6 +1943,8 @@ function sanitize(){
   if(!S.twist || S.twist.day !== today()) S.twist = {day:today(), done:false, best:0};
 }
 const save = () => store.set(S);
+/* ask the browser to keep this game's save (Calm on/off, the garden, settings) instead of clearing it when space runs low or the site sits unused. Browsers may say no; nothing changes then */
+let persistAsked=false; addEventListener('pointerup',()=>{ if(persistAsked) return; persistAsked=true; try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(ok=>{ if(!ok) navigator.storage.persist().catch(()=>{}); }).catch(()=>{}); }catch(e){} },{capture:true,passive:true});
 /* is a shop item usable? free ones always, scenes with their theme, the rest once bought */
 function ownsItem(slot,id){
   const it=SHOP[slot] && SHOP[slot][id];

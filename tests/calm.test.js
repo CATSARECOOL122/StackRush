@@ -170,4 +170,14 @@ module.exports=[
   assert.deepEqual(q.errs,[]); await L.close(q);
 }],
 
+['Calm on or off stays as you left it after a reload or closing the app', async(e,L)=>{
+  const p=await L.open(e); await p.evaluate(()=>{ __sr.S.tips.calm=1; });
+  await p.click('#calmCard'); await p.waitForTimeout(200); assert.equal(await p.evaluate(()=>__sr.S.calm),true);
+  const reopen=async()=>{ await p.reload(); await p.waitForFunction(()=>window.__sr); await p.waitForTimeout(300); return p.evaluate(()=>[__sr.S.calm,document.body.classList.contains('calmmode')]); };
+  assert.deepEqual(await reopen(),[true,true],'still on');
+  await p.click('#calmCard'); await p.waitForTimeout(200);
+  assert.deepEqual(await reopen(),[false,false],'still off');
+  assert.deepEqual(p.errs,[]); await L.close(p);
+}],
+
 ];
